@@ -12,14 +12,15 @@ The layout follows GitHub Spec Kit's conventions, so its commands work here, but
 | 002 | [Site data export](002-site-data/spec.md) | 1 | — | no | `site_data.json` is generated from the thesis results and validates against its schema |
 | 006 | [Results](006-results/spec.md) | 1 | 001, 002 | no | Results page renders every table and figure from `site_data.json` |
 | 007 | [About](007-about/spec.md) | 1 | 001 | no | About page with exact title, byline, BibTeX, credits |
-| 004 | [Home](004-home/spec.md) | 1→2 | 001, 002 (003 for live samples) | no | Hero with swipe comparison on precomputed samples or the upload-first fallback |
-| 003 | [Inference service](003-inference-service/spec.md) | 2 | — | yes | Runs on the lab PC's GPU; `POST /predict` on B0 works; parity check passes on 20 test images |
-| 005 | [Try it](005-try-it/spec.md) | 2 | 001, 003 | yes | Upload or sample → result with the inspector, downloads and wait states; phone layout |
-| 008 | [Component Lab](008-component-lab/spec.md) | 3 | 003, 005 | yes | Swipe, side-by-side and difference across trained variants |
+| 010 | [Predict (front door)](010-predict/spec.md) | 1→2 | 001, 002 (numbers), 003 (live) | 2 only | `/` takes a photo, runs any of the six trained models or two in Compare, and shows outlines, boxes and the list; built on a dev mock first |
+| 003 | [Inference service](003-inference-service/spec.md) | 2 | — | yes | Runs on the lab PC's GPU; `POST /predict` works for all six variants (contract v2); parity check passes on 20 test images |
+| 004 | [Home](004-home/spec.md) | — | — | — | **Superseded by 010** |
+| 005 | [Try it](005-try-it/spec.md) | later | 010 | yes | Partly superseded by 010; the rest (samples, threshold, ground truth, downloads) to be revised onto DS v5 |
+| 008 | [Component Lab](008-component-lab/spec.md) | later | 010 | yes | Partly superseded by 010; side by side and the difference view to be revised onto DS v5 |
 | 009 | [Explore](009-explore/spec.md) | 5 | 002, 003 | no | Gallery with filters and the JODD-Seg dataset table |
 
-**MVP (thesis milestone):** 001, 002, 003, 004, 005, 006, 007 — matches the handoff's first milestone
-(`WEBSITE_HANDOFF_SEABED_LENS.md` §7). 001, 002, 006 and 007 can proceed in parallel.
+**v1 / MVP (thesis milestone):** 001, 002, 003, 006, 007, 010. 010 replaced 004 and the core of 005 and 008 on
+2026-11-24, with the move to DS v5. 001, 002, 006, 007 and 010 (on its mock) can proceed in parallel.
 
 ## Workflow per feature
 
@@ -58,12 +59,12 @@ for example `001-foundation`.
 ## Open questions that block more than one feature
 
 1. **Showing JODD images** — the dataset is CC BY-NC-SA 4.0 (scientific or educational use; attribution; non-commercial;
-   derivatives share alike). Rolf to confirm the site will meet those terms, then `SAMPLES_ENABLED=true`. Affects 004,
-   005 samples and 009.
+   derivatives share alike). Rolf to confirm the site will meet those terms, then `SAMPLES_ENABLED=true`. Affects
+   samples on the predict page (010, later) and 009.
 2. ~~Hosting~~ — resolved 2026-10-29: **the lab PC** (RTX 4070 Ti). The site is deployed for the final defence, when
    training is over, so the GPU is dedicated to it. Still open: how visitors reach the lab PC (campus network only, or a
    public address) — 003.
 3. ~~Adviser's name~~ — resolved: John Paul T. Yusiong, PhD.
-4. **Upload retention** — how long a visitor's uploaded image and its results stay on the server before automatic
-   deletion (24 h proposed; "delete immediately after the result is sent" is the stricter option) — 003, 005.
+4. ~~Upload retention~~ — resolved 2026-11-24: **deleted as soon as the result is sent**; the browser re-sends the photo
+   when the visitor changes model (010 FR-016). Needs the matching change in 003 and constitution Art. VIII.1.
 5. **Public before the defence? Domain?** — deployment, after the MVP.

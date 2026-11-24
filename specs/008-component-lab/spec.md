@@ -1,6 +1,10 @@
 # 008 — Component Lab (internal)
 
-**Status:** Draft · **Phase:** 3 (4 for ablation variants) · **Depends on:** 003, 005 · **Design:** DS §10.6 ·
+> **Partly superseded by [010 — Predict](../010-predict/spec.md) (2026-11-24).** Comparing two models with a swipe on
+> one photo is now 010's Compare view on `/`, and `/lab` is removed. Side by side, the difference view and 3–4 variants
+> wait for a revision of this spec onto DS v5. Design references below point to DS v4.
+
+**Status:** Partly superseded · **Phase:** 3 (4 for ablation variants) · **Depends on:** 003, 005 · **Design:** DS §10.6 ·
 **Rules:** C-Art. I.6, IV.6
 
 ## Summary

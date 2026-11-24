@@ -1,6 +1,9 @@
 # 004 — Home
 
-**Status:** Ready for planning · **Phase:** 1 (static) → 2 (live samples) · **Depends on:** 001, 002; 003 for
+> **Superseded by [010 — Predict](../010-predict/spec.md) (2026-11-24).** `/` is now the predict page. Kept for history;
+> its samples and "where it works" examples return in a later spec. Design references below point to DS v4.
+
+**Status:** Superseded · **Phase:** 1 (static) → 2 (live samples) · **Depends on:** 001, 002; 003 for
 precomputed samples · **Design:** DS §10.1, §9.11, §8
 
 ## Summary

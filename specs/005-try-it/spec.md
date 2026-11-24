@@ -1,6 +1,11 @@
 # 005 — Try it
 
-**Status:** Ready for planning · **Phase:** 2 · **Depends on:** 001, 003 · **Design:** DS §10.2, §8, §9, §11, §12
+> **Partly superseded by [010 — Predict](../010-predict/spec.md) (2026-11-24).** Uploading, running and reading a
+> result (US1, US2 in part, the phone layout) now live in 010 on `/`; `/try` redirects there. US3–US5, samples,
+> downloads, the threshold slider and the class list wait for a revision of this spec onto DS v5 §10.1. Design
+> references below point to DS v4.
+
+**Status:** Partly superseded · **Phase:** 2 · **Depends on:** 001, 003 · **Design:** DS §10.2, §8, §9, §11, §12
 
 ## Summary
 
