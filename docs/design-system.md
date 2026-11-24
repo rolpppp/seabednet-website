@@ -1,11 +1,35 @@
-# SeaBed Lens — Design System (v4, "Quiet Scientific")
+# SeaBed Lens — Design System (v5, "Quiet Scientific")
 
-**Status:** approved direction, 2026-10-28. **Owner:** Rolf Genree L. Garces.
-**Interactive reference:** [`docs/design/wireframes-v4.html`](design/wireframes-v4.html) (open in a browser; its CSS is the
-source of the token values below). If this file and the HTML disagree, this file wins; fix the HTML.
+**Status:** draft for review, 2026-11-24 (replaces v4 of 2026-10-28). **Owner:** Rolf Genree L. Garces.
+**Visual reference:** the "SeaBed-Net Predict UI" design (claude.ai artifact `66zgMeR1NzvmVhZZakxXXS`; boards *First
+visit*, *Result*, *Compare two models*). This file translates that design into rules and tokens. Where the two
+disagree, this file wins, and the differences are deliberate (listed under "What v5 keeps from v4").
+`docs/design/wireframes-v4.html` is kept as history only; it no longer defines any value.
 
 This document is binding for every page and component. Specs in `specs/` reference its sections by number (for example
 "DS §6.2"). Change it only by editing this file in a reviewed commit; never fork values into code.
+
+### What changed from v4
+
+- **The predict page is the site's front door** (`/`, §10.1). It replaces v4's Home hero and the Try it workspace, and
+  its Compare view takes over the Lab's main job. `/try` redirects to `/`; `/lab` is gone.
+- **One sans family:** Host Grotesk replaces Inter and Source Serif 4. JetBrains Mono stays for file names and IDs.
+- **New palette:** a deeper blue-teal accent (`#086288`), a cool light page, and a dark navy sidebar (§6).
+- **Softer shape:** larger radii (§7) and one deep shadow under the image well.
+- **More expressive result motion:** outlines trace in, the photo comes into focus, rows rise in (§12).
+- **Light work area:** the predict page's controls and results sit on a light surface; only the sidebar and the image
+  well are dark.
+
+### What v5 keeps from v4 (where the visual reference is overridden)
+
+1. **The image well is neutral grey** `#17191B`, never tinted (§4, chromatic adaptation). The reference's navy well is
+   not used.
+2. **No glass.** Chrome on the image (labels, captions, status) is a solid translucent fill. No `backdrop-filter`.
+3. **No UI colour inside the image.** The accent and the sidebar cue colour never appear over a photo. Chrome on the
+   image is neutral white on dark. (Before a photo is chosen, the empty well may use the cue colour, §9.14.)
+
+Everything not listed in "What changed" carries over from v4: the design test, the evidence rules, tables, source
+lines, footnotes, nulls and pending, accessibility and copy rules.
 
 ---
 
@@ -40,15 +64,16 @@ product or an over-designed portfolio.
   with them.
 - Hierarchy comes from typography, spacing and alignment before containers.
 - At most three visible layers: **page background → content surface → emphasis**.
-- **One strong accent:** ocean teal for brand and primary action. Amber is rare.
+- **One strong accent:** blue-teal for brand and primary action. Everything else is neutral.
 - Controls are obvious when needed and quiet otherwise.
 - A visitor should think about *the organisms → the model → the result → the research*, and almost never about the UI.
+- **The first screen is the instrument.** A visitor can add a photo and see what the model finds without reading
+  anything first. The sidebar explains, in three steps, what to do.
 
-**Preserve from earlier versions:** the interactive demo as the homepage hero; swipe comparison; detection and
-segmentation visualisation; synchronized highlighting between image and class list; dark workspace for image work; light
-reading surface for research content; claim-first findings; source lines under figures and tables; clear separation of
-test / val / TTA; responsive layout; large touch targets; keyboard access; reduced-motion support; honest handling of
-pending or unavailable results.
+**Preserve from earlier versions:** swipe comparison; detection and segmentation visualisation; synchronized
+highlighting between image and list; a neutral well for every image; light reading surface for research content;
+claim-first findings; source lines under figures and tables; clear separation of test / val / TTA; responsive layout;
+large touch targets; keyboard access; reduced-motion support; honest handling of pending or unavailable results.
 
 ---
 
@@ -72,12 +97,15 @@ AI trying to demonstrate every modern UI pattern it knows.*
 
 | Family | Reject |
 |---|---|
-| Generic AI | purple/blue gradients, glowing borders, glassmorphism, gradient text, sparkle icons, futuristic copy |
-| SaaS dashboard | card grids everywhere, giant metric tiles, badge clutter, nested cards, chrome around simple information |
+| Generic AI | purple/blue gradients, glowing borders, glassmorphism and `backdrop-filter`, gradient text, sparkle icons, futuristic copy |
+| SaaS dashboard | card grids everywhere, metric tiles, badge clutter, nested cards, chrome around simple information |
 | Design-system showcase | every component visibly demonstrating a token, excessive labels, excessive semantic colours, decorative geometry |
 | Developer tool | monospace everywhere, terminal surfaces, too many technical IDs, tiny labels everywhere |
 | Dated academic site | dense paragraphs, Times-like type, paper clutter, footnotes on every sentence, walls of technical text |
-| Decoration | decorative gradients, glow, floating glass panels, blobs, illustrations that aren't data, heavy shadows |
+| Decoration | decorative gradients, glow, floating glass panels, blobs, illustrations that aren't data, shadows on things that neither float nor hold the image |
+
+The result count on the predict page ("7 animals found") is a sentence headline, not a metric tile: no box, no card,
+no icon.
 
 ---
 
@@ -87,49 +115,50 @@ The visual layer may change; these findings do not. If a later choice conflicts 
 
 | Finding | Rule on SeaBed Lens |
 |---|---|
-| **Chromatic adaptation** — the eye adapts to the surround, so a tinted frame shifts perceived image colour (reason for ISO 3664's neutral surround) | The well behind every image is neutral grey `#17191B` (OKLCH chroma ≈ 0.005). Teal chrome stays one step further out. The teal action colour never appears inside the image. |
-| **Positive polarity** — dark text on light is read more accurately (Piepenbrock et al., 2013) | Results, Explore and About are light by default. Try it and the Lab are dark, like a photo editor, because there the image is the content. |
-| **Halation** — pure white on black blurs for readers with astigmatism | Dark-surface text is `#E9EFED`, never `#FFF`; light-surface text is `#17211F`, never black. |
-| **Position is decoded best** (Cleveland & McGill, 1984) | Dot plots on one shared axis with direct labels. No pie, radar, 3D or truncated bars. |
-| **Pre-attentive pop-out** (Treisman & Gelade, 1980) | Inside the image, hue means class and nothing else. Selection dims everything else. Teal marks the one primary action per view. |
-| **Change blindness** (Simons & Rensink, 2005) | Compare in one place: swipe on Home, hold-to-flicker ground truth in Try it, swipe and difference views in the Lab. |
-| **Working memory ≈ 4 chunks** (Cowan, 2001) | The Try it inspector shows count, threshold and the top three classes; everything else expands on request. The Lab caps comparisons at 4 variants. |
-| **Fitts's law** | Targets ≥ 32 px with a pointer, ≥ 44 px on touch; controls low on phones. |
-| **Response-time limits** — 0.1 s / 1 s / 10 s (Miller, 1968; Card et al., 1991) | Filters re-render in < 0.1 s without animation. Runs keep the old result dimmed and show the step and elapsed time. Past 10 s show an estimate. |
-| **Peripheral motion captures attention** (Abrams & Christ, 2003) | Nothing moves unless the visitor caused it. Motion only reports a state change. |
-| **Recognition over recall / Jakob's law** | About follows a paper's first page; Try it follows the canvas-plus-inspector layout of vision tools. |
+| **Chromatic adaptation** — the eye adapts to the surround, so a tinted frame shifts perceived image colour (reason for ISO 3664's neutral surround) | The well behind every image is neutral grey `#17191B` (OKLCH chroma ≈ 0.005). Accent and cue colours never appear inside the image. The navy sidebar sits one step further out, never touching the photo. |
+| **Positive polarity** — dark text on light is read more accurately (Piepenbrock et al., 2013) | Controls, results and reading pages are dark text on light. The photo sits in its dark neutral well; the navy sidebar carries only short orientation text. |
+| **Halation** — pure white on black blurs for readers with astigmatism | Dark-surface text is `#E6EEF2`/`#F3F7F9`, never `#FFF`; light-surface text is `#13202A`, never black. (White text on the solid accent button is allowed; the accent is mid-dark, not black.) |
+| **Position is decoded best** (Cleveland & McGill, 1984) | Dot plots on one shared axis with direct labels. No pie, radar, 3D or truncated bars. Confidence meters start at 0 and share one scale. |
+| **Pre-attentive pop-out** (Treisman & Gelade, 1980) | Inside the image, hue means class and nothing else. Selection dims everything else. The accent marks the one primary action per view. |
+| **Change blindness** (Simons & Rensink, 2005) | Compare in one place: two models share one photo under a swipe divider, never two photos side by side on the predict page. |
+| **Working memory ≈ 4 chunks** (Cowan, 2001) | Labels on the image: the top 3 finds only. The sidebar has three steps. Compare is fixed at two models. Unsure finds are hidden until asked for. |
+| **Fitts's law** | Targets ≥ 32 px with a pointer, ≥ 44 px on touch; the Predict button is the largest target in its column. |
+| **Response-time limits** — 0.1 s / 1 s / 10 s (Miller, 1968; Card et al., 1991) | Toggles and hover re-render in < 0.1 s without a request. While running, the old photo stays visible (dimmed) and a status says what is happening. Past 10 s the status shows the elapsed time and an estimate. |
+| **Peripheral motion captures attention** (Abrams & Christ, 2003) | Nothing moves unless the visitor caused it. Motion only reports a state change (a result arriving, a step completing). |
+| **Recognition over recall / Jakob's law** | The predict page follows the upload → run → result order of familiar tools, numbered in the sidebar; About follows a paper's first page. |
 
 ---
 
 ## 5. Typography
 
-Three typefaces, maximum.
+Two typefaces. Both are self-hosted at build time; nothing loads from a font service at runtime (C-Art. III.3).
 
 | Role | Family | Use for | Never for |
 |---|---|---|---|
-| Interface / body | **Inter** (400, 500, 600) | navigation, body, buttons, controls, labels, tables, metadata, captions, numbers in tables (tabular figures) | — |
-| Editorial display | **Source Serif 4** (400–600, optical sizes) | page titles, the homepage statement, claim headlines on Results, About title | buttons, labels, the Try it workspace |
-| Data / technical | **JetBrains Mono** (400, 500) | run IDs, file names, model IDs, code, BibTeX | ordinary labels such as Source, Test, Dataset, Status, Updated |
+| Interface, body, headings | **Host Grotesk** (400, 500, 600) | everything: navigation, headings, body, buttons, labels, tables, captions, numbers (tabular figures) | — |
+| Data / technical | **JetBrains Mono** (400) | file names, run IDs, model IDs, code, BibTeX | ordinary labels such as Source, Test, Dataset, Model |
 
-Inter: enable `cv11` and `ss01` (single-storey a, open digits). Tables use `font-variant-numeric: tabular-nums`.
+Numbers that line up or update (counts, percentages, scores, tables) use `font-variant-numeric: tabular-nums`.
+Headings use negative tracking; body text uses none.
 
-### 5.1 Scale (size / line height, px)
+### 5.1 Scale (size / line height px, weight, tracking)
 
-| Token | Size / LH | Family, weight | Typical use |
+| Token | Size / LH | Weight, tracking | Typical use |
 |---|---|---|---|
-| `display` | 48 / 56 | Serif 400, −0.01em | Homepage statement only |
-| `h1` | 36 / 44 | Serif 400 | Page titles (About, doc pages) |
-| `h2` | 28 / 36 | Sans 500 or Serif 400 | Lead claim on Results; section titles |
-| `h3` | 21 / 28 | Sans 500 or Serif 400 | Section headings; secondary claims |
-| `h4` | 17 / 24 | Sans 600 | Group labels (Abstract, Citation) |
-| `body` | 16 / 25 | Sans 400 | Running text. Long-form paragraphs may use 17 / 28 |
-| `small` | 14 / 20 | Sans 400 | Inspector text, tables, nav |
-| `caption` | 12 / 17 | Sans 400 | Figure captions, footers, image captions |
-| `data` | 14 / 20 | Sans 400, tabular | Numbers in tables |
-| `code` | 13 / 19 | Mono 400 | IDs, file names, BibTeX |
+| `count` | 44 / 44 | 500, −0.04em, tabular | The result count on the predict page only (40 in Compare) |
+| `h1` | 36 / 40 | 500, −0.035em | Page titles on reading pages (About, Results) |
+| `title` | 30 / 32 | 500, −0.035em | The sidebar title "SeaBed-Net" (the predict page's h1) |
+| `h2` | 26 / 30 | 500, −0.03em | Results-column heading before a result; lead claim on Results |
+| `h3` | 22 / 26 | 500, −0.025em | Compare heading, the drop-zone line, section headings |
+| `h4` | 17 / 24 | 500, −0.01em | Group labels (Abstract, Citation), result unit ("animals found") |
+| `lead` | 16 / 24 | 400 | Sidebar tagline; primary button label (500) |
+| `body` | 15 / 23 | 400 | Running text and controls. Long-form paragraphs on reading pages use 17 / 28 |
+| `small` | 14 / 20 | 400 / 500 | List rows, menu options, step descriptions, nav |
+| `caption` | 13 / 20 | 400 | Notes, hints, source lines, sidebar footer |
+| `micro` | 12 / 17 | 400 / 500 | Labels on the image, picker slot labels, table headers, scores beside model names |
+| `code` | 12 / 18 | Mono 400 | File names (13 / 19 for BibTeX blocks) |
 
-Below 640 px container width: `display` → 36/44, `h1` → 28/36.
-Internal pages get progressively quieter than Home: only Home uses `display`.
+Below 720 px width: `count` → 34, `h1` → 30, `h2` → 22.
 
 ---
 
@@ -137,69 +166,95 @@ Internal pages get progressively quieter than Home: only Home uses `display`.
 
 A small palette. Nothing is coloured for decoration.
 
-### 6.1 Light (reading surfaces)
+### 6.1 Light (work area and reading surfaces)
 
 | Token | Hex | Role |
 |---|---|---|
-| `--bg` | `#F7F8F6` | Page background |
-| `--surface` | `#FFFFFF` | Popovers, inputs, secondary buttons |
-| `--subtle` | `#EEF1F0` | Hover fill, code blocks, frame chrome |
-| `--border` | `#D9DEDC` | Structure only (hairlines, table rows) |
-| `--text` | `#17211F` | Primary text |
-| `--text-2` | `#66716D` | Secondary text — the lightest text colour allowed |
-| `--muted` | `#8A9591` | Input / secondary-button boundaries, placeholders' frame, disabled. **Never text.** |
-| `--ocean` | `#087E8B` | Brand, primary action, links on hover, focus ring, active tab |
-| `--ocean-hover` | `#05616A` | Hover / pressed primary |
-| `--ocean-soft` | `#E3F2F3` | Selected rows |
-| `--amber` | `#E7A93B` | Attention (running state). Fill or dot only on light |
-| `--amber-soft` | `#FFF3D8` | "Processing" badge background |
-| `--success` | `#23845B` | Success only |
-| `--error` | `#C94B4B` | Errors only |
-| `--info` | `#3D7FC4` | Information only |
+| `--bg` | `#F6F8F9` | Page background |
+| `--surface` | `#FFFFFF` | Model picker, menus, popovers, inputs |
+| `--subtle` | `#F1F5F7` | Hover fill on rows and menu options |
+| `--track` | `#E8EDF0` | Segmented-control track; confidence-meter track; loading skeletons; disabled button fill |
+| `--border` | `#E3E9EC` | Hairlines (list rows, table rows, menu edge) |
+| `--control-border` | `#DCE3E7` | Resting edge of the model picker and inputs (the label and chevron identify the control) |
+| `--control-border-hover` | `#B9C7CE` | Hovered picker edge |
+| `--text` | `#13202A` | Primary text |
+| `--text-2` | `#4A5861` | Secondary text: sentences under headings, table row labels |
+| `--text-3` | `#5E6B73` | Tertiary text: hints, notes, captions, slot labels — **the lightest text colour allowed** |
+| `--accent` | `#086288` | Brand, primary action, links, focus ring, selected check |
+| `--accent-hover` | `#064E6C` | Hover / pressed primary and links |
+| `--accent-soft` | `#EAF2F5` | Selected or active rows, the checked menu option |
+| `--on-accent` | `#FFFFFF` | Text on the accent |
+| `--meter` | `#2F6F8C` | Confidence meter fill (sure) |
+| `--meter-unsure` | `#A9B7BF` | Confidence meter fill (unsure) |
+| `--found` | `#0E6B3E` | The result count; a positive change in Compare's score table |
+| `--worse` | `#9A3B2E` | A negative change in Compare's score table |
+| `--notice-bg` | `#FFF3D4` | Background of a problem message (bad file, server busy) |
+| `--notice-text` | `#5C4300` | Text and icon of a problem message |
 
-### 6.2 Dark workspace (Try it, Lab, Home hero; also the dark reading theme)
+### 6.2 Dark surfaces
+
+**Sidebar (predict page, both themes) and the dark reading theme**
 
 | Token | Hex | Role |
 |---|---|---|
-| `--ws-bg` | `#0B1516` | Background |
-| `--ws-surface` | `#101D1E` | Popovers, sheet |
-| `--ws-subtle` | `#172526` | Hover, chips |
-| `--ws-border` | `#263536` | Structure |
-| `--ws-text` | `#E9EFED` | Text |
-| `--ws-text-2` | `#9AA8A5` | Secondary text |
-| `--ws-muted` | `#74827E` | Disabled only; input boundaries |
-| `--ws-ocean` | `#55B8C0` | Primary action (text on it: `#0B1516`) |
-| `--ws-ocean-soft` | `#183638` | Selected rows |
-| `--ws-amber` | `#EAB45D` | Running indicator |
+| `--side-bg` | `#0A1E29` | Sidebar background; dark reading theme background |
+| `--side-surface` | `#0F2531` | Dark theme: menus, popovers, inputs |
+| `--side-subtle` | `#132C39` | Dark theme: hover |
+| `--side-border` | `#1F3946` | Step rail, sidebar divider; dark theme hairlines |
+| `--side-heading` | `#F3F7F9` | Sidebar title |
+| `--side-text` | `#E6EEF2` | Body text on navy |
+| `--side-text-2` | `#C3D1D8` | Tagline, step titles not yet reached, the metric line |
+| `--side-text-3` | `#8FA5B1` | Step descriptions, section label, footer — lightest text on navy |
+| `--side-done` | `#163241` | Fill of a completed step dot |
+| `--side-ring` | `#33505F` | Edge of a step dot not yet reached (decorative; the numeral carries the state) |
+| `--cue` | `#7ED0E0` | The current step dot (text on it: `--side-bg`); focus ring on dark surfaces; dark theme accent. **Never over a photo.** |
+
+**Image well and chrome on the image**
+
+| Token | Hex | Role |
+|---|---|---|
 | `--well` | `#17191B` | **Neutral image well** — the only surface that touches an image |
-
-The dark reading theme (system preference) reuses the workspace values. Try it and the Lab are dark in both themes.
+| `--well-hover` | `#1E2124` | The empty well (drop zone) on hover or while a file is dragged over it; still neutral |
+| `--chrome` | `rgb(6 18 26 / .78)` | Solid translucent fill for labels, captions, the on-image toggles and the run status. No blur. |
+| `--chrome-text` | `#EEF4F6` | Text on chrome |
+| `--chrome-text-2` | `#9DB0BA` | Secondary text on chrome and in the empty well |
+| `--chrome-active` | `rgb(233 241 244 / .16)` | Pressed state of an on-image toggle |
+| `--halo` | `#06121A` | Dark halo under outlines and boxes (§8) |
+| `--on-well` | `#F3F7F9` | Swipe divider and handle; the drop-zone heading |
+| `--well-button` | `#E9F1F4` | "Choose a photo" button inside the empty well (text `--side-bg`); hover `#FFFFFF` |
 
 ### 6.3 Colour rules
 
-- Ocean teal = brand + primary interaction. Amber = attention, rare (the running indicator; the lamp dot in the logo).
-- Green = success only. Red = error only. Blue = information only.
+- Accent = brand + primary interaction. `--cue` = "you are here" on dark surfaces. Neither appears over a photo.
+- `--found` and `--worse` appear only in the result count and Compare's change column. Each carries a sign or a word,
+  never colour alone.
+- Problem messages use the notice pair with an icon and a sentence. There is no red in v5; nothing on the predict page
+  is destructive.
 - No accent colour is used decoratively. No near-duplicate shades: if a new value seems needed, reuse an existing token
   or change this document.
 - TTA results are distinguished **structurally** (own column group and header), not by a colour.
 
-### 6.4 Contrast rules (measured, WCAG 2.x relative luminance)
+### 6.4 Contrast (measured, WCAG 2.x relative luminance)
 
 | Pair | Ratio | Rule |
 |---|---|---|
-| `--text` on `--bg` | 15.48 | — |
-| `--text-2` on `--bg` | 4.75 | Lightest text allowed |
-| `--text-2` on `--subtle` | 4.45 | **Fails AA for small text.** Secondary text never sits on Subtle |
-| `--muted` on `--bg` | 2.90 | **Never text** |
-| `--muted` on white | 3.09 | OK as a control boundary (WCAG 1.4.11 needs 3:1) |
-| `--ocean` on white / bg | 4.81 / 4.51 | OK for links and the active tab |
-| white on `--ocean` | 4.81 | Primary button text |
-| `--amber` on white | 2.07 | **Never text on light.** Use as a fill under `--text` (7.96) or as a dot beside a label |
-| `--info` on white | 4.17 | Pair with an icon, or use at ≥ 18 px |
-| `--ws-text` on `--ws-bg` | 15.92 | — |
-| `--ws-text-2` on `--ws-surface` / `--ws-subtle` | 7.00 / 6.41 | — |
-| `--ws-muted` on `--ws-surface` | 4.30 | **Disabled states only** |
-| `--ws-bg` on `--ws-ocean` | 7.95 | Primary button text in dark |
+| `--text` on `--bg` | 15.55 | — |
+| `--text-2` on `--bg` | 6.89 | — |
+| `--text-3` on `--bg` / white / `--subtle` / `--accent-soft` | 5.15 / 5.49 / 5.00 / 4.84 | Lightest text allowed on light |
+| `--accent` on `--bg` / white | 6.33 / 6.75 | Links, text buttons |
+| `--on-accent` on `--accent` | 6.75 | Primary button |
+| `--found` on `--bg` | 6.18 | — |
+| `--worse` on `--bg` | 6.49 | — |
+| `--notice-text` on `--notice-bg` | 8.42 | — |
+| `--meter` on `--track` | 4.67 | Meter fill is distinguishable from its track |
+| `--side-text-2` / `--side-text-3` on `--side-bg` | 10.91 / 6.65 | — |
+| `--side-text-3` on `--side-surface` / `--side-subtle` | 6.16 / 5.66 | Dark reading theme |
+| `--side-bg` on `--cue` | 9.74 | Current step numeral; text on the dark theme's primary button |
+| `--cue` on `--side-bg` / `--well` | 9.74 / 10.06 | Focus ring on dark |
+| `--chrome-text-2` on `--well` / `--well-hover` | 7.85 / 7.20 | Empty-well secondary text |
+| `--chrome-text` on `--chrome` (over the darkest photo) | ≥ 14 | — |
+| `--control-border` on white | 1.30 | Below 3:1, accepted because the picker is identified by its text and chevron (WCAG 1.4.11 applies to boundaries needed to identify the control). Focus and open states use the accent. |
+| `#8A979E` on `--bg` | 2.82 | **Not allowed as text.** (The reference's grey "vs" uses `--text-3` instead.) |
 
 ---
 
@@ -207,12 +262,12 @@ The dark reading theme (system preference) reuses the workspace values. Try it a
 
 | Property | Rule |
 |---|---|
-| Radius | tags 5 px · controls and inputs 7 px · cards 10 px · image wells 12 px. **No pill-shaped controls.** Pills only for status. |
-| Borders | 1 px `--border` (light) / `--ws-border` (dark), for structure only. No double, thick or decorative borders, no nested bordered boxes, no border around every section. |
-| Shadow | None by default. Only for things that physically float: popovers, menus, tooltips, the swipe handle. Token `--pop-shadow: 0 1px 2px rgb(23 33 31/.06), 0 8px 24px rgb(23 33 31/.12)` (dark: `0 8px 24px rgb(0 0 0/.45)`). |
-| Spacing scale | 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 px |
-| Section rhythm | major sections 64–96 · related content 16–24 · control groups 8–12 |
-| Cards | Only for genuinely independent objects (a dataset, an experiment, a content preview). Never for every paragraph, section, control group or metric. |
+| Radius | `--r-tag` 7 px (labels on the image, tags, status badges) · `--r-item` 9 px (segmented items, menu options, on-image toggles, list-row hover) · `--r-control` 12 px (buttons, the model picker, the segmented track, problem messages, the drop-zone edge) · `--r-menu` 14 px (menus, popovers) · `--r-well` 18 px (the image well on the predict page; 12 in grids, 7 for thumbnails) · `999px` for the run-status pill only. **No pill-shaped controls.** |
+| Borders | 1 px `--border` (light) / `--side-border` (dark), for structure only. No double, thick or decorative borders, no nested bordered boxes, no border around every section. A 1 px `--text` rule sits under table headers; a 2 px `--text` rule tops each count in Compare. |
+| Shadow | Only for things that float or hold the image. `--well-shadow: 0 1px 2px rgb(10 30 41/.08), 0 28px 56px -24px rgb(10 30 41/.45)` (the predict page's well only) · `--pop-shadow: 0 1px 2px rgb(10 30 41/.05), 0 16px 40px -16px rgb(10 30 41/.28)` (menus, popovers) · `--raise: 0 1px 2px rgb(10 30 41/.1), 0 2px 8px -2px rgb(10 30 41/.08)` (the active segment; the resting picker uses its first layer only) · `--button-shadow: 0 1px 2px rgb(6 78 108/.18)`, hover `0 1px 2px rgb(6 78 108/.2), 0 10px 24px -10px rgb(6 78 108/.55)` (the primary button) · `--handle-shadow: 0 2px 6px rgb(6 18 26/.35), 0 10px 24px -8px rgb(6 18 26/.5)` (swipe handle). |
+| Spacing scale | 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 px. The predict page also uses 14, 18, 22, 28, 36, 44 and 56 for its rhythm (§10.1); those are the only additions. |
+| Section rhythm | major sections 56–96 · related content 16–28 · control groups 8–14 |
+| Cards | Only for genuinely independent objects (a dataset, an experiment, a content preview). Never for every paragraph, section, control group or metric. The model picker is a control, not a card. |
 
 ---
 
@@ -229,18 +284,21 @@ annotation file (see constitution).
 **Colour-blind preset (Okabe–Ito, lightened for dark water; cycles, so labels carry identity):**
 `#F5A623` `#5DB8F0` `#2FC59A` `#F2E35C` `#4F9BE0` `#F07D3C` `#E58BC2` `#FFFFFF`
 
-| Element | Spec |
+Coordinates are drawn in the 640 × 480 inference frame and scaled with the photo.
+
+| Element | Spec (at 640-px image scale) |
 |---|---|
-| Mask | fill at 30 % opacity (user-adjustable 10–90 %), 1.5 px outline in class colour, 3.5 px dark halo `#0B1516` at 70 % under the outline |
-| Box | 2 px stroke in class colour, no fill |
-| Label | Inter 500, 13 px at 640-px image scale; class-colour fill, `#0B1516` text, 2 px radius; placed above the object, kept inside the image edges (flip below when near the top) |
-| Label visibility | top 3 detections by score, plus whatever is hovered or isolated. Never all labels at once |
-| Selection | hovering a class or instance dims everything else to 12 % opacity; the hovered mask gains +25 % fill and a 3 px outline |
-| Ground truth | dashed outline (5/3), 25 % fill |
-| Lab difference view | missed by variant: white dashed outline; found only by variant: white 3 px outline + 15 % white fill; found by both: neutral grey `#55595B` at 50 % |
+| Mask | Fill in class colour at 24 % (46 % when active); 2 px outline in class colour (3 px when active) over a 4.5 px `--halo` at 65 % |
+| Box | Corner brackets only, not a full rectangle: each corner arm min(14 px, ¼ of the side), 2.25 px in class colour over a 4.5 px `--halo` at 60 %, round caps. No fill |
+| Label | `--chrome` fill, `--r-tag`, 3 × 8 px padding, `micro` 500 in `--chrome-text`: a 7 px dot in class colour, "{Class} {n}", then the score in `--chrome-text-2`. Placed above the object's top-left (flipped below when near the top edge; right-aligned when near the right edge); kept inside the image |
+| Label visibility | The top 3 finds by score while nothing is active; only the active find while one is hovered or pinned. Never all labels at once. No labels in Compare (the side captions name the models) |
+| Selection | Hovering or pinning a find dims every other find to 16 % opacity |
+| Unsure finds | Drawn the same way, but only when "Show unsure finds" is on (§9.17) |
+| Ground truth (reserved) | Dashed outline (5/3), 25 % fill |
 
 **Correctness note:** detection (TOOD) and segmentation (SOLOv2) are separate heads. Boxes and masks are separate
-predictions with their own scores and counts. Never pair a box with a mask as "one instance".
+predictions with their own scores and counts. Never pair a box with a mask as "one instance" (C-Art. IV.5). See
+spec 010 for how the result list handles this.
 
 ---
 
@@ -249,145 +307,211 @@ predictions with their own scores and counts. Never pair a box with a mask as "o
 Built on shadcn/ui, restyled until it no longer looks like shadcn. Each component communicates what it does, whether it
 is active and whether it can be used — nothing more.
 
-### 9.1 Buttons (three levels)
+Hover styles apply only under `(hover:hover) and (pointer:fine)`. Press feedback is a scale, never a colour flash.
+
+### 9.1 Buttons
 
 | Level | Look | Use |
 |---|---|---|
-| Primary | Solid `--ocean`, text `--on-ocean`, 7 px radius, 40 px high (44 on touch), Inter 500 14 px | The one primary action per view (Try your own image, Upload a photo) |
-| Secondary | `--surface` fill, 1 px `--muted` border | Rare; a second real action (Download CSV) |
-| Text | No fill, underline in `--muted` (offset 4 px), optional trailing → that nudges 2 px on hover | Everything else: Read the results, Hold to show ground truth, downloads in the inspector |
+| Primary | Solid `--accent`, text `--on-accent`, `--r-control`, `lead` 500, `--button-shadow`. Default 44 px high; **54 px** for the predict page's Predict button. Hover `--accent-hover`. Disabled: `--track` fill, `--text-3` text, no shadow, `not-allowed` cursor | The one primary action per view |
+| Well button | `--well-button` fill, `--side-bg` text, `--r-control`, 44 px, body 500 | "Choose a photo" inside the empty well |
+| Text | No fill, `--accent` text, body/small 500; on hover `--accent-hover` with a 1 px underline offset 4 px. Min 40 px hit height | Everything else: Choose another photo, Show unsure finds, links in prose |
 
-Small size: 32 px high (44 on touch). Press: `scale(.97)` over 120 ms. Hover only under `(hover:hover) and (pointer:fine)`.
+Press: primary `scale(.98)`, others `scale(.97)`, over 120 ms. A spinner (17 px, 2.4 px stroke) replaces nothing; it sits
+before the label while running ("Predicting…").
 
-### 9.2 Input
+### 9.2 Segmented control (view switch)
 
-40 px high, 7 px radius, 1 px `--muted` border, `--surface` fill, placeholder `--text-2`. Focus: border `--ocean` plus a
-1 px `--ocean` box-shadow (reads as a 2 px border). **No glow.**
+A `--track` track, `--r-control`, 3 px padding, 2 px gap. Items 38 px high (44 on touch), 16 px side padding,
+`--r-item`, small 500. Active: `--surface` fill, `--text`, `--raise`, `aria-pressed="true"`. Inactive: transparent,
+`--text-2`, hover `--text`. Used once: "One model · Compare two models". Not a tab list and not a pill.
 
-### 9.3 Tabs (understated)
+### 9.3 Model picker
 
-Text buttons, 24 px apart, a 1 px `--border` baseline; the active tab has a 2 px `--ocean` underline and `--text` colour;
-inactive is `--text-2`. 40 px hit height (44 on touch). Used for: figure views (Chart / Table / Sources), the inspector's
-view switch (Detection / Segmentation / Both), the Lab's compare modes, Explore filters. No pill tabs.
+A button that opens the model menu (§9.4) in the flow beneath it. 60 px min height, `--r-control`, `--surface`,
+1 px `--control-border` (hover `--control-border-hover`), first layer of `--raise`. Inside: a slot label (`micro`,
+`--text-3`: "Model", or "Left side" / "Right side" in Compare), the model name (body 500, truncates), the model's
+headline score on the right (`micro`, tabular, `--text-3`), and a 16 px chevron that turns 180° when open. Open: border
+`--accent` plus a 3 px `rgb(8 98 136/.12)` ring; `aria-expanded="true"`. In Compare two pickers sit side by side,
+splitting the width.
 
-### 9.4 Badges — status only
+### 9.4 Model menu
 
-5 px radius, 12 px Inter 500, 3 × 8 px padding, a 6 px dot in the status colour. Allowed: Ready, Processing (amber-soft
-fill), Failed, Dataset, "No detectable difference" (null result). **Not** for labels like Model, Detection, Research,
-test, val. Each badge has a word; never colour alone.
+Opens in the flow under the picker(s), not as a floating layer: `--surface`, 1 px `--border`, `--r-menu`,
+`--pop-shadow`, 8 px padding. It is a `radiogroup` labelled "Model", "Model for the left side" or "Model for the right
+side". Options are grouped under quiet headings (`micro` 500, `--text-3`); the first group has no heading. Each option is
+a `role="radio"` button, 10 px padding, `--r-item`: an 18 px check column (visible only on the chosen model, `--accent`),
+the name (small 500) over a one-line description (caption, `--text-2`), and the model's headline score on the right.
+Checked: `--accent-soft`. Hover: `--subtle`. In Compare, the model already on the other side is disabled with the
+description "Already on the other side." A model without a trained checkpoint is disabled with "Pending ablation"
+(C-Art. I.6). Choosing closes the menu.
 
 ### 9.5 Tables (editorial)
 
 No card around a table. Hairline row separators (`--border`); a 1 px `--text` rule under the header; column-group headers
 with their own rule; 16 px horizontal cell gap (24 px between a numeric and a text column); numbers right-aligned in
-tabular figures; bold only the winning or important value. Splits (test / val) are plain text in their own column. TTA
-sits in its own column group, values in `--text-2`.
+tabular figures; bold (600) only the winning or important value. Header cells `micro` 500 `--text-3`; row labels
+`--text-2`. Splits (test / val) are plain text in their own column. TTA sits in its own column group, values in
+`--text-2`. Tables scroll inside their own container on narrow screens.
 
 ### 9.6 Source line
 
-One quiet sentence under every table and figure, 13 px `--text-2`:
+One quiet sentence under every table and figure, 13 px `--text-3`:
 `Source: ab_vitl_acc_s3 · 3 seeds · JODD test split` followed by `Sources & data →`. Run and file IDs in mono; nothing
 else in mono.
 
 ### 9.7 Footnotes
 
-Inline superscript numeral in `--ocean`, 0.7 em. Provenance appears on hover, focus or tap in a popover (10 px radius,
+Inline superscript numeral in `--accent`, 0.7 em. Provenance appears on hover, focus or tap in a popover (`--r-menu`,
 `--pop-shadow`, 280 px wide): a bold one-line summary, then run IDs in mono. Below 560 px the popover docks to the
 bottom of the viewport (16 px inset). Popovers are removed from layout when closed (`display:none`), so they never cause
-horizontal scroll. A short notes list may repeat the summaries under the paragraph. Use sparingly — one marker per
-claim, not per number.
+horizontal scroll. Use sparingly — one marker per claim, not per number.
 
 ### 9.8 Nulls and pending
 
-A null result is a result: show the "No detectable difference" badge, never a blank cell. Values not yet exported show
-as a dashed-underline placeholder (`.ph`). Pending variants stay visible and disabled, with what they need
-("Pending ablation").
+A null result is a result: show the "No detectable difference" badge, never a blank cell. A value a model cannot have
+(for example mask AP for the detection-only model) is an em dash "—" with a note under the table saying why. **Values
+not yet exported** show as the placeholder `.ph`: an em dash with a 1 px dashed `--text-3` underline and the accessible
+name "not yet available". Pending variants stay visible and disabled, with what they need ("Pending ablation").
 
 ### 9.9 Collapsible
 
-Summary row 40 px, Inter 500 14 px, a chevron at the end that rotates 180°. Opens with height + opacity
+Summary row 40 px, small 500, a chevron at the end that rotates 180°. Opens with height + opacity
 (`::details-content`, 220 ms) where supported; snaps elsewhere.
 
-### 9.10 Slider, switch
+### 9.10 Badges — status only
 
-Native range input with `accent-color: --ocean`, 24 px high (40 on touch); label row shows the value in tabular figures.
-Switch: 32 × 18 track in `--muted`, `--ocean` when on.
+`--r-tag`, `micro` 500, 3 × 8 px padding, a 6 px dot. Allowed: Processing, Failed, Dataset, "No detectable difference",
+"Pending ablation". Each badge has a word; never colour alone.
 
 ### 9.11 Swipe comparison
 
-Full-height 2 px `--ws-text` divider with a 34 px circular handle (`--ws-text` fill, ‹ › chevrons in `--ws-bg`, small
-shadow). The whole image is a transparent range input, so drag, touch and arrow keys all work. Captions "Image" /
-"Model output" (or variant names) top-left and top-right, Inter 500 12 px on `rgb(11 21 22/.7)`.
+The whole image is a transparent range input (0–100, step 1), so drag, touch and arrow keys all work. A full-height
+2 px `--on-well` divider with a 1 px `rgb(6 18 26/.25)` edge, and a 36 px circular handle (`--on-well` fill, ‹ ›
+chevrons in `--side-bg`, `--handle-shadow`) centred on it. The range input's thumb is 44 px wide. Each side is clipped to
+its own model's overlay. Model names sit in `--chrome` captions, `small` 500, top-left and top-right, 12 px inset. The
+input's label names both sides: "Divider between {A} on the left and {B} on the right". Focus shows a 2 px `--cue` ring
+around the handle.
 
 ### 9.12 Charts
 
 Clean and research-oriented: direct labels, clear axis, restrained grid in `--border`, consistent units, no legend when
 direct labels suffice, no gradients, 3D or glow. Series are distinguished by **shape and colour** (boxes: circles in
-`--ocean`; masks: diamonds in `--text`). Captions describe by shape, never by colour alone.
+`--accent`; masks: diamonds in `--text`). Captions describe by shape, never by colour alone.
 
 ### 9.13 Navigation
 
-`SeaBed Lens` wordmark (Inter 600, 15 px, with the lens mark whose small dot is amber) · Explore · Try it · Results ·
-About, and on the right GitHub · Thesis. Links in `--text-2`; the current page in `--text` with a 2 px `--ocean`
-underline. Below 760 px container width the links collapse to a "Menu" text button. The Component Lab and any style
-guide are **not** in the public nav.
+Reading pages only. `SeaBed Lens` wordmark (600, 15 px, links to `/`) · Results · About, and on the right GitHub ·
+Thesis. Links in `--text-2`; the current page in `--text` with a 2 px `--accent` underline. Below 760 px container width
+the links collapse to a "Menu" text button. The predict page has no top bar; its sidebar ends with a quiet link row
+(Results · About · GitHub, `caption`, `--side-text-3`, hover `--side-text`). A link whose target isn't public yet is
+left out, not shown dead. Internal pages (`/design`) are never linked.
 
 ### 9.14 Image well
 
-Neutral `--well`, 12 px radius (10 in compact grids, 7 for thumbnails, 50 % for sample dots), 4:3, `isolation:isolate`.
-Canvas for the image, an SVG layer for overlays. While a run is in progress, the overlay dims to 30 %.
+`--well`, `--r-well`, 4:3, `isolation:isolate`, `--well-shadow` on the predict page. The photo fills it
+(`object-fit: cover` in the 4:3 frame, matching the 640 × 480 inference frame); an SVG layer for overlays sits on top.
+
+**Empty (drop zone):** the whole well is a `<label>` wrapping a visually hidden file input. Centered: a 64 px circle
+(`rgb(126 208 224/.1)`) with an upload icon in `#BFE9F1`, the line "Drop a seafloor photo here" (`h3`, `--on-well`),
+the sub-line "JPG or PNG, up to 10 MB" (small, `--chrome-text-2`), and the well button "Choose a photo". A 1 px dashed
+edge (`rgb(233 241 244/.16)`, `--r-control`) sits 16 px inside. Hover: `--well-hover`. While a file is dragged over it:
+`--well-hover`, the edge moves to 10 px and turns `rgb(126 208 224/.9)`, the icon lifts 4 px, and the line reads "Let go
+to add it". Focus within: 2 px `--cue` outline at −6 px. These cue colours are allowed only because no photo is in the
+well yet.
+
+**With a photo:** while dragging another file over it, a `--chrome` layer covers the photo with a 1 px dashed
+`rgb(233 241 244/.6)` edge 10 px inside and the line "Let go to use this photo instead". Neutral, never the cue colour.
+
+**Running:** the photo dims to 50 % and scales to 0.985; the run status (§9.15) sits at the bottom centre.
+
+### 9.15 Run status
+
+A `--chrome` pill (`999px`), 8 × 14 px padding, small 500 `--chrome-text`, `role="status"`, centred 18 px above the
+well's bottom edge. A 7 px dot in `--chrome-text` breathes (opacity 1 → 0.4, 1.2 s) while running. Text: "Looking for
+animals…" or "Running both models…"; after 10 s it adds the elapsed time and the estimate ("· 12 s · usually about
+9 s"). The only pill on the site.
+
+### 9.16 Step list (sidebar)
+
+An `<ol>` of three steps on navy. Each step: a 24 px dot on a 1 px `--side-border` rail, then a title (body 500) and a
+one-line description (small, `--side-text-3`). States: **current** — dot filled `--cue` with its numeral in
+`--side-bg`, title `--side-heading`, `aria-current="step"`; **done** — dot `--side-done` with a check in `--cue`;
+**not yet** — transparent dot, 1 px `--side-ring` edge, numeral in `--side-text-3`, title `--side-text-2`. State never by
+colour alone: the check and the numeral carry it.
+
+### 9.17 Result list
+
+A `<ul>` with hairlines between rows, no card. Each row is a button (`aria-pressed` = pinned) spanning the column with
+−10 px side bleed, 12 px vertical padding, `--r-item` on hover (`--subtle`) and when active (`--accent-soft`). Row grid:
+an 8 px class-colour dot (1 px dark edge) · "{Class} {n}" (body 500, truncates) and a note (`micro`, `--text-3`:
+"12.4% of photo", "box only", prefixed "unsure ·" when unsure) · the score (body 500, tabular; `--text-3` when unsure).
+Under them, spanning the text columns, a 3 px confidence meter: `--track` track, `--meter` fill (`--meter-unsure` when
+unsure), width = score. Hover or focus on a row highlights its find on the image and vice versa; click pins. Its
+accessible name reads the whole row ("Sea cucumber 1, 94 percent sure, covers 4.1 percent of the photo").
+
+Under the list: a text button "Show {n} unsure finds" / "Hide unsure finds" when any exist, and one caption explaining
+the numbers.
+
+### 9.18 Problem message
+
+`--notice-bg`, `--notice-text`, `--r-control`, 12 × 14 px padding, small; an 18 px circled "!" icon and one plain
+sentence saying what happened and what to do. `role="alert"`. Shown under the file row.
+
+### 9.19 Loading skeleton
+
+Four hairline-separated rows of `--track` bars (an 8 px dot, a bar of varying width, a short bar) under the results
+heading before a result exists. `aria-hidden`. While running, the rows breathe (opacity 1 → 0.4, 1.8 s).
 
 ---
 
 ## 10. Page layouts
 
-Interactive versions of each are in `docs/design/wireframes-v4.html`.
+### 10.1 Predict `/` (the front door)
 
-### 10.1 Home `/`
+Full-height two-column layout that wraps on narrow screens: a navy **sidebar** (`flex: 1 1 290px`) and a light **work
+area** (`flex: 999 1 560px`). No top nav, no footer bar.
 
 ```
-[ nav ]                                                     (dark workspace)
-Explore underwater life with SeaBed-Net.                    display, serif
-20 classes · detection and segmentation · deep-sea ROV imagery   small, text-2
-┌──────────────────────────────────────────────────┐
-│            image  ⟷  model output (swipe)          │     the image takes most of the hero
-└──────────────────────────────────────────────────┘
-[ Try your own image ]                     Sample images ● ○ ○ ○ ○   (circular thumbnails)
-Full model (B0) · threshold 0.30 · …                        caption
-───────────────────────────────────────────────────── (light reading surface below)
-Where it works, and where it doesn't                        h3
-[ clear ]  [ typical ]  [ fails ]                           three images with one-line captions
-One short paragraph with the headline numbers and footnotes¹ ²
-Read the results →   About the thesis →                     text buttons
-footer: credits
+┌───────────────┬─────────────────────────────────────────────────────────────────┐
+│ SeaBed-Net    │ [ One model | Compare two models ]                              │
+│ Finds every   │ ┌────────────────────────────────────┐   7 animals found        │
+│ animal in a … │ │                                    │   3 sea cucumbers, 2 …   │
+│               │ │        image well 4:3              │   ───────────────────    │
+│ How it works  │ │  (drop zone / photo + overlays)    │   ● Sea cucumber 1  94%  │
+│ ① Add a photo │ │                    [Outlines|Boxes]│   ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬     │
+│ ② Press …     │ └────────────────────────────────────┘   ● Brittle star 1  83%  │
+│ ③ See what …  │ seafloor_0142.jpg 1.8 MB   Choose another   …                    │
+│               │ [ Model: Final model        63.9 box AP ⌄ ]   Show 2 unsure finds│
+│ architecture  │ [            Predict                    ]   The percentage is …  │
+│ metric line   │   Add a photo to turn on Predict.                                │
+│ byline        │                                                                  │
+│ Results·About │                                                                  │
+└───────────────┴─────────────────────────────────────────────────────────────────┘
 ```
 
-No statistics tiles, marketing copy, gradients or paper title block on Home.
+- **Sidebar** (44 / 36 / 36 px padding, 44 px gaps): title "SeaBed-Net" (`title`, the page's h1) and a one-line tagline
+  (`lead`, `--side-text-2`, max 30 ch) → "How it works" (`caption` 500, `--side-text-3`, h2) with the step list (§9.16)
+  → pushed to the bottom: the architecture sentence and the metric line (caption, `--side-text-3` / `--side-text-2`,
+  tabular), a 1 px `--side-border` rule, the byline, and the link row (§9.13).
+- **Work area** (36 / 56 / 56 px padding, 28 px gap): the segmented control (§9.2), then a row that wraps: the **photo
+  column** (`flex: 1.55 1 440px`, max 720 px) and the **results column** (`flex: 1 1 300px`, max 400 px), 56 px apart.
+- **Photo column**, top to bottom, 14 px gaps: image well (§9.14) → file row (file name in `code`, size in `micro`
+  tabular, "Choose another photo" text button on the right) → problem message if any (§9.18) → model picker(s) (§9.3)
+  and the menu (§9.4) → Predict button (§9.1) → a centred hint line (caption, `--text-3`, reserves its height).
+- **Results column:** before a result, a heading and a sentence telling the visitor what to do, over the loading
+  skeleton (§9.19); after a result, the count headline, the result list and notes (spec 010 has the content).
+- **On the image (single model):** the "Outlines | Boxes" toggle group, top-right (`--chrome`, `--r-control`, items
+  32 px / 44 on touch, `micro` 500, `aria-pressed`). A toggle is disabled when the chosen model can't draw that layer,
+  and the last layer on can't be turned off. **In Compare:** only the swipe (§9.11) and the side captions.
 
-### 10.2 Try it `/try`
-
-Dark workspace. Desktop: canvas (flexible) + inspector (300 px) separated by a 1 px border.
-
-- **Canvas column:** the image (nothing floats on it except the run status); a line under it with the image caption on
-  the left and two text buttons on the right (Hold to show ground truth · Thesis figure layout); the sample strip with an
-  Upload tile; one hint line about uploads and retention.
-- **Inspector (a column of text, not cards):** view tabs (Detection · Segmentation · Both) → count line ("8 boxes ·
-  9 masks" + one-line note that heads are separate) → score threshold → class list (top 3 by count, colour dot, name,
-  count; click hides, hover isolates; "Show all N classes") → collapsible Instances (count) → collapsible More options
-  (mask opacity, flip TTA, colour-blind palette) → Download text links (Overlay PNG, COCO JSON, CSV, API call) →
-  "Compare with other model variants →".
-- **Thesis figure layout:** a 2 × 2 grid (Image, Ground truth, Detection, Segmentation) matching the thesis figures,
-  with "← Single view".
-- **Drop anywhere:** dragging a file over the page shows a full-frame overlay "Drop to run on the full model".
-
-### 10.3 Results `/results` (includes Benchmarks)
+### 10.2 Results `/results` (includes Benchmarks)
 
 Light reading surface. Three columns on desktop: an "On this page" list (150 px, sticky, text only) · content · margin
 notes (190 px). Margin notes move under their section on narrow screens.
 
-Sections, each led by a serif sentence that states the finding:
-1. Headline (h2): "SeaBed-Net reaches 0.645 box AP and 0.638 mask AP on the held-out JODD test split." → table (JODD
-   test, mean of 3 seeds | with flip TTA) → source line.
+Sections, each led by a sentence (`h2`/`h3`) that states the finding, with values from `site_data.json`:
+1. Headline (h2) → table (JODD test, mean of n seeds | with flip TTA) → source line.
 2. Object size (h3): dot plot, with Chart / Table / Sources tabs.
 3. Benchmarks (h3): RUOD and UIIS10K vs best published, with parameter counts.
 4. Config changes (h3): baseline row first, null results as badges, dropped components kept and labelled.
@@ -395,25 +519,24 @@ Sections, each led by a serif sentence that states the finding:
 
 No metric tiles. No tables inside cards.
 
-### 10.4 About `/about` (target of "Thesis")
+### 10.3 About `/about` (target of "Thesis")
 
-Single editorial column, max 720 px: title "SeaBed-Net" (h1 serif) → subtitle (h3 serif, `--text-2`) → byline (author;
+Single editorial column, max 720 px: title "SeaBed-Net" (`h1`) → subtitle (`h3`, `--text-2`) → byline (author;
 programme · university · year; adviser) → text links Paper (PDF) → · Code → · Dataset → → Abstract → How it works (one
 paragraph + the architecture diagram drawn with hairlines, no filled boxes) → Citation (BibTeX in mono on `--subtle`,
 "Copy BibTeX" text button) → Acknowledgements as a paragraph. No cards.
 
-### 10.5 Explore `/explore` (gallery + dataset, later phase)
+### 10.4 Explore `/explore` (gallery + dataset, later phase, not in the nav until built)
 
-Serif lead sentence → filter tabs (All · Clear · Typical · Fails) → image grid (each failure carries one line on why;
-opening an image takes it into Try it) · beside it a JODD-Seg class table (class, instances, reviewed) and how the
-masks were made.
+Lead sentence → filter tabs (All · Clear · Typical · Fails) → image grid (each failure carries one line on why;
+opening an image takes it into the predict page) · beside it a JODD-Seg class table (class, instances, reviewed) and how
+the masks were made.
 
-### 10.6 Component Lab `/lab` (internal)
+### 10.5 Retired layouts
 
-Reached from Try it and Results, not in the nav. Bar: "← Try it" · variant chips (7 px radius, `--ws-subtle`, removable
-except B0) · "Add variant" (menu lists trained variants and disabled pending ablations; max 4) · compare-mode tabs
-(Swipe · Side by side · Difference). Below: the comparison, a legend line, a table (variant, what changed, test AP
-box/mask, counts on this image) and a source line. One hint explains that each variant is its own trained checkpoint.
+v4's Home hero (§10.1), Try it workspace (§10.2) and Component Lab (§10.6) are replaced by §10.1. Their unbuilt
+features (samples, threshold slider, ground truth, thesis figure layout, downloads, side-by-side and difference views)
+wait for later specs and will be designed onto §10.1's layout when they return.
 
 ---
 
@@ -423,9 +546,9 @@ Don't shrink desktop UI; prioritise the task.
 
 | Width | Behaviour |
 |---|---|
-| Desktop | Try it: canvas + inspector. Results: three columns. |
-| Tablet (< 880 px container) | Image first; inspector stacks below. Results margin notes move under their section (< 980), contents list hides (< 700). |
-| Phone (≤ 640 px) | Image edge to edge, nothing floats on it; sample dots under it; a bottom sheet (shadcn Drawer, 360 ms on `--ease-drawer`) holds view tabs, count, threshold, "Show N classes" and the primary Upload button. Nav collapses to Menu. Footnote popovers dock to the bottom. |
+| Desktop (≥ 1100 px) | Sidebar beside the work area; photo and results columns side by side. |
+| Tablet (720–1100 px) | Sidebar beside the work area; the results column wraps under the photo column. |
+| Phone (< 720 px) | **Compact header, image first.** A navy header with the title and tagline only (20 px side padding). Then the work area (24 / 16 / 40 px padding, 32 px gaps): segmented control, image well (`--r-control` radius), file row, picker, Predict, results. The steps, architecture, metric line, byline and links follow in a navy block at the bottom. `count` → 34 px. All targets ≥ 44 px. |
 
 All pages: no horizontal page scroll at 320 px; 16 px minimum side gutter; tables scroll inside their own container.
 
@@ -433,29 +556,36 @@ All pages: no horizontal page scroll at 320 px; 16 px minimum side gutter; table
 
 ## 12. Motion
 
-Motion reports a state change and never delays a scientific interaction. Animate `transform` and `opacity` only.
+Motion reports a state change and never delays a scientific interaction. Allowed properties: `transform`, `opacity`,
+`filter: blur()` (entrances only), `stroke-dashoffset` (outline tracing). Nothing animates layout.
 
-Tokens: `--ease-out: cubic-bezier(0.23,1,0.32,1)` · `--ease-drawer: cubic-bezier(0.32,0.72,0,1)` ·
-`--d-press: 120ms` · `--d-micro: 160ms` · `--d-ui: 220ms` · `--d-sheet: 360ms`.
+**Tokens:** `--ease-out: cubic-bezier(0.23,1,0.32,1)` (controls) · `--ease-expo: cubic-bezier(0.16,1,0.3,1)`
+(entrances, state) · `--ease-trace: cubic-bezier(0.65,0,0.35,1)` (outline tracing) ·
+`--d-press: 120ms` · `--d-micro: 160ms` · `--d-ui: 220ms` · `--d-menu: 240ms` · `--d-reveal: 360ms` ·
+`--d-enter: 520ms` · `--d-focus: 720ms` · `--d-trace: 760ms`.
 
 | Moment | Purpose | Motion |
 |---|---|---|
-| Run status pill (Try it) | Prevent a jarring change at the peak moment | Fade in + lift 4 px over 160 ms via `@starting-style`; fade out over 120 ms |
-| Result arrives | State change | Overlay fades in over 220 ms; old result stays dimmed at 30 % while running |
-| Sample image changes | Prevent a jarring change | New image crossfades over the old over 220 ms, in step with its overlay; opacity only |
-| Add variant menu | Spatial: came from its trigger | Scale from 0.97 at top-left + fade, 150 ms |
+| Button / toggle / segment press | Feedback | `scale(.97)` (primary `.98`) over 120 ms |
+| Colour changes on hover, toggles, rows | State | 160–200 ms, `--ease-out` |
+| Drop zone: file dragged over | Feedback | Background 220 ms; edge inset 320 ms; icon lifts 4 px and scales 1.04 over 320 ms |
+| Photo chosen | The photo arrives | Focus in: opacity 0 → 1, blur 14 → 0 px, scale 1.035 → 1, 720 ms `--ease-expo` |
+| Run starts | State | Photo to 50 % opacity and scale .985 over 360 ms; run status fades in and rises 3 px over 200 ms; skeleton breathes |
+| Result arrives (per find, staggered 90 ms from 80 ms) | Show what the model found, one find at a time | Outline traces in (`stroke-dashoffset`, 760 ms `--ease-trace`) → fill fades in (420 ms, +420 ms) → box corners fade in (360 ms, +520 ms; +120 ms for box-only models) → label rises 3 px and fades in (360 ms, +620 ms) |
+| Result list | State | Heading rises 8 px from 4 px blur (560 ms); rows do the same (520 ms) staggered with their finds; meters grow from 0 (760 ms) |
+| On-image toggles / captions | State | Fade in 300 ms (toggles after 900 ms, once the outlines have traced) |
+| Model menu | Spatial: came from its trigger | Rise 6 px and scale from .985 + fade, 240 ms, origin top |
+| Picker chevron | State | Rotate 180° over 260 ms |
+| Compare divider appears | State | Scale Y from .4 + fade, 640 ms |
 | Collapsibles | State | Height + opacity over 220 ms (`::details-content`); snaps where unsupported |
-| File dragged over Try it | Feedback | Overlay fades in over 150 ms |
 | Footnote popover | State | Fade + 2 px over 160 ms |
-| Button press | Feedback | `scale(.97)` over 120 ms |
-| Phone sheet | Spatial | Drawer curve, 360 ms |
 
-**Deliberately still:** threshold and opacity sliders (data being read), hold-for-ground-truth (must be an instant cut —
-the flicker is the point), hover linking between list and image, Lab compare-mode switches, figure tabs, theme switch.
-No ambient motion, parallax, counting numbers, scroll-triggered effects, springs or bouncing.
+**Deliberately still:** the swipe divider while dragged, hover linking between list and image, the unsure toggle,
+Outlines / Boxes toggles (instant show/hide; the fade is only on first arrival), theme switch. No ambient motion,
+parallax, counting numbers, scroll-triggered effects, springs or bouncing.
 
-`prefers-reduced-motion: reduce`: drop movement (transforms), shorten fades to ≤ 120 ms, stop the status pulse, disable
-smooth scroll.
+`prefers-reduced-motion: reduce`: every entrance becomes a plain fade of ≤ 120 ms; no transforms, no blur, no tracing
+(outlines appear drawn), meters appear filled, breathing and spinning stop, smooth scroll is off.
 
 ---
 
@@ -463,73 +593,88 @@ smooth scroll.
 
 Target **WCAG 2.2 AA**. Accessibility is part of the visual design, not a separate pass.
 
-- Contrast per §6.4; non-text boundaries ≥ 3:1.
+- Contrast per §6.4; non-text boundaries ≥ 3:1 where they identify a control or state.
 - Targets ≥ 44 × 44 px on coarse pointers (24 × 24 minimum everywhere, WCAG 2.5.8).
-- Visible focus on every interactive element: 2 px `--ocean` outline, 2 px offset. Never remove focus styles.
-- State never by colour alone: hidden classes are dimmed **and** struck through with a hollow dot; badges carry words;
-  chart series differ by shape.
-- Semantic HTML: real `<button>`, `<a>`, `<table>`, `<details>`, landmarks, one `<h1>` per page.
-- Keyboard: the swipe divider is a range input (arrow keys); hold-for-ground-truth works with Space/Enter held; tabs use
-  arrow keys (shadcn Tabs); class list items are buttons with `aria-pressed`.
-- Images: every image well has a text alternative describing the scene and the counts; decorative canvases are
-  `aria-hidden` with the description on the container.
-- Live regions: run status is `role="status"`; result counts update politely.
+- Visible focus on every interactive element: 2 px `--accent` outline with 2 px offset on light; 2 px `--cue` on dark
+  and on the image. Never remove focus styles.
+- State never by colour alone: steps carry a check or numeral; toggles and rows expose `aria-pressed`; unsure finds say
+  "unsure"; score changes carry a sign; badges carry words.
+- Semantic HTML: real `<button>`, `<a>`, `<label>` + `<input type=file>`, `<table>`, `<ol>`, landmarks (`<aside>`,
+  `<main>`), one `<h1>` per page.
+- Keyboard: every control in visual order; the swipe divider is a range input (arrow keys); the model menu is a radio
+  group; Escape closes the menu and returns focus to its picker; the drop zone opens the file picker with Enter/Space.
+- Images: the well has a text alternative that describes the result ("Your photo with 7 animals marked. 3 sea
+  cucumbers, 2 brittle stars, …"; in Compare, both sides' counts). Overlay SVGs are `aria-hidden`.
+- Live regions: run status is `role="status"`; the result column is `aria-live="polite"`; problem messages are
+  `role="alert"`.
 - Reduced motion per §12. Test with axe-core in CI and a manual keyboard + VoiceOver pass per page.
 
 ---
 
 ## 14. Content and copy rules
 
-- Sentence case everywhere. Plain words; no "AI-powered", "revolutionary", "unlock", sparkles.
+- Sentence case everywhere. Plain words a non-specialist understands on the predict page ("animals", "outline", "how
+  sure"); technical terms (AP, mIoU, TOOD) only where the reader chose to look deeper (sidebar footer, Compare's score
+  table, Results, About).
+- No "AI-powered", "revolutionary", "unlock", sparkles.
 - Headlines on Results state the finding as a sentence.
-- Every number comes from `site_data.json` (see constitution, Article I) and carries its provenance via a source line or
-  footnote.
+- Every number comes from `site_data.json` (see constitution, Article I) and carries its provenance via a source line,
+  footnote or note. A number not yet exported shows the `.ph` placeholder.
 - "test" and "val" are always written out; TTA is always "with flip TTA (test-time augmentation)" on first mention.
 - Ablations that changed nothing say "No detectable difference".
-- Describe the model as built (B0: colour stems, convex fusion, no DAPFT), not as in the proposal-era abstract.
+- Describe the model as built (B0: colour stems on RGB · RedComp · Shades-of-Gray, ConvNeXt-T ‖ DINOv2 ViT-L, TOOD for
+  boxes, SOLOv2 for masks), not as in the proposal-era abstract.
 
 ---
 
 ## 15. Build mapping (tokens for `globals.css`)
 
-Tailwind v4 + shadcn. Teal maps to shadcn's `--primary`. Workspace layouts wrap in `.ws`, which remaps the same variables
-so components need no variants.
+Tailwind v4 + shadcn. The accent maps to shadcn's `--primary`. The sidebar wraps in `.side`, which remaps the same
+variables to the navy palette so components need no variants; the dark reading theme reuses `.side`'s values.
 
 ```css
 /* frontend/app/globals.css */
-:root {             /* reading, light */
-  --background:#F7F8F6; --foreground:#17211F; --card:#FFFFFF; --popover:#FFFFFF;
-  --primary:#087E8B; --primary-foreground:#FFFFFF; --ring:#087E8B;
-  --secondary:#EEF1F0; --muted:#EEF1F0; --muted-foreground:#66716D; --accent:#EEF1F0;
-  --border:#D9DEDC; --input:#8A9591; --destructive:#C94B4B; --radius:7px;
-  --warning:#E7A93B; --success:#23845B; --info:#3D7FC4; --chart-1:#087E8B; --chart-2:#17211F;
-  --well:#17191B;
+:root {             /* light: work area and reading pages */
+  --background:#F6F8F9; --foreground:#13202A; --card:#FFFFFF; --popover:#FFFFFF;
+  --primary:#086288; --primary-hover:#064E6C; --primary-foreground:#FFFFFF; --ring:#086288;
+  --secondary:#F1F5F7; --muted:#E8EDF0; --muted-foreground:#5E6B73; --text-2:#4A5861;
+  --accent:#EAF2F5; --accent-foreground:#13202A;
+  --border:#E3E9EC; --input:#DCE3E7; --input-hover:#B9C7CE; --radius:12px;
+  --meter:#2F6F8C; --meter-unsure:#A9B7BF; --found:#0E6B3E; --worse:#9A3B2E;
+  --notice:#FFF3D4; --notice-foreground:#5C4300;
+  --well:#17191B; --well-hover:#1E2124; --chrome:rgb(6 18 26/.78); --chrome-foreground:#EEF4F6;
+  --chrome-muted:#9DB0BA; --halo:#06121A; --on-well:#F3F7F9; --cue:#7ED0E0;
 }
-.dark, .ws {        /* reading dark and the fixed workspace share one palette */
-  --background:#0B1516; --foreground:#E9EFED; --card:#101D1E; --popover:#101D1E;
-  --primary:#55B8C0; --primary-foreground:#0B1516; --ring:#55B8C0;
-  --secondary:#172526; --muted:#172526; --muted-foreground:#9AA8A5; --accent:#172526;
-  --border:#263536; --input:#74827E; --warning:#EAB45D; --well:#17191B;
+.dark, .side {      /* the sidebar and the dark reading theme share one palette */
+  --background:#0A1E29; --foreground:#E6EEF2; --card:#0F2531; --popover:#0F2531;
+  --primary:#7ED0E0; --primary-hover:#A6E0EB; --primary-foreground:#0A1E29; --ring:#7ED0E0;
+  --secondary:#132C39; --muted:#132C39; --muted-foreground:#8FA5B1; --text-2:#C3D1D8;
+  --accent:#163241; --accent-foreground:#E6EEF2; --border:#1F3946; --input:#33505F;
 }
 ```
 
-- **Fonts:** `next/font/google` — `Inter`, `Source_Serif_4` (with `opsz` axis), `JetBrains_Mono`; self-hosted at build
-  time, no runtime calls to Google.
+(`--accent` in shadcn's sense is the selected-row fill, `--accent-soft` above; the brand accent is `--primary`.)
+
+- **Fonts:** `next/font/google` — `Host_Grotesk` (400, 500, 600) and `JetBrains_Mono` (400); self-hosted at build
+  time, no runtime calls to Google. Inter and Source Serif 4 are removed.
 - **Strip from shadcn defaults:** card shadows, pill-shaped ToggleGroup, focus-ring glow, Badge on non-status labels,
-  bordered Table wrapper.
-- **Components used:** Tabs · Slider · Switch · Collapsible · Drawer (phone) · DropdownMenu (Add variant) · HoverCard /
-  Popover (footnotes) · Table + TanStack Table · Sonner (errors only).
-- **Canvas:** image on `<canvas>`; masks and boxes on an SVG layer whose paths carry instance ids that drive hover in both
-  directions; filters re-render on the client.
+  bordered Table wrapper, `backdrop-blur` anywhere.
+- **Components used:** Collapsible · Popover (footnotes) · Table · Sonner (errors on reading pages only). The predict
+  page's segmented control, picker, menu and list are small custom components; they need no shadcn primitive.
+- **Overlays:** the photo is an `<img>`; masks and boxes are on one SVG layer in the 640 × 480 frame whose paths carry
+  find ids that drive hover in both directions; toggles and the unsure filter re-render on the client.
 
 ---
 
 ## 16. Open design questions
 
 1. **JODD image licence.** The dataset is CC BY-NC-SA 4.0, copyright JAMSTEC, for scientific or educational use.
-   Pages that show JODD images credit "Takaki Nishio, Yuki Kawae (2025). J-EDI Organism Detection Dataset (JODD). JAMSTEC. https://doi.org/10.17596/0004035" and the licence. Until Rolf confirms, Home falls back to an
-   upload-first hero on the same layout and samples sit behind a flag that defaults to off.
+   Pages that show JODD images credit "Takaki Nishio, Yuki Kawae (2025). J-EDI Organism Detection Dataset (JODD). JAMSTEC. https://doi.org/10.17596/0004035" and the licence. Until Rolf confirms, the predict page is upload-only
+   and samples stay behind a flag that defaults to off.
 2. **Explore's scope:** gallery and dataset on one page, or the gallery alone first.
 3. ~~Adviser's name~~ — John Paul T. Yusiong, PhD.
 4. **Placeholder imagery** if the licence isn't cleared: much NOAA Ocean Exploration ROV imagery is US-government work,
    but check each image's credit line before use.
+5. **Dark theme on the predict page.** The reading pages follow the system theme. Proposal: the predict page keeps its
+   light work area in both themes (the sidebar and the well are already dark), so the image's surround never changes.
+   Rolf to confirm (spec 010).
