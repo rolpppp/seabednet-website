@@ -54,7 +54,9 @@ export is the single source of truth.
   headline), `benchmarks` (RUOD under UDINO and EDB-Net protocols, UIIS10K box and mask; best published value, its model
   and parameter count; ours with 352 M), `config_changes` (rows from `RUNS_2026-09-28_TO_2026-10-09.md` comparison
   tables: change, split, n, Δ box AP, Δ mask AP, reading), `variants` (from `backend/variants.yaml`: id, name, what
-  changed, component, status, test box/mask AP when trained), `classes` (20 names and ids from the annotation file
+  changed, component, status, group, description, draws_boxes, draws_masks and menu_order copied as they are, with
+  menu_order set only for the six predict variants of 010; test box AP, mask AP and mIoU when trained, test_miou
+  exported the same way as test_box_ap and test_mask_ap), `classes` (20 names and ids from the annotation file
   `categories`), `dataset` (counts and review coverage from `JODD_DATASET_ANN.md`, when available).
 - **FR-003** Every metric object follows the schema's `Metric` definition: `value`, `unit`, `split`, `n`, `runs[]`,
   `source`, `source_mtime`, optional `sd`, `per_seed[]`, `tta` flag.

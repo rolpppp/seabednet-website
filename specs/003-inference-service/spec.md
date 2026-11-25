@@ -18,8 +18,8 @@ defence, when training has finished, so the GPU belongs to the site.
 1. **Given** a JPEG or PNG ≤ 10 MB, **When** the client calls `POST /predict` with `variant=b0`, **Then** it receives a
    `job_id` immediately and `GET /jobs/{id}` reports `queued` → `running` (with `step` and `elapsed_ms`) → `done`.
 2. **Given** a finished job, **When** the result is fetched, **Then** it contains detections (class, score, box) and
-   masks (class, score, RLE, polygon, area) as **separate lists**, per-class counts for each, image size, timing, and
-   URLs for the overlay PNG, COCO JSON and CSV.
+   masks (class, score, RLE, polygon, area) as **separate lists**, per-class counts for each, image size and timing.
+   Download files (overlay PNG, COCO JSON, CSV) are later work (005); contract v2 returns no `files` links.
 3. **Given** a file that is not JPEG/PNG, larger than 10 MB, or undecodable, **When** posted, **Then** the API returns
    a 4xx with a plain-language message and no job is created.
 
@@ -56,15 +56,20 @@ defence, when training has finished, so the GPU belongs to the site.
 - Box and mask counts differ → valid; never reconciled (C-Art. IV.5).
 - Flip TTA requested → two passes, merged exactly as `eval_tta_flip.py` does; flagged `tta: true` in the result.
 - Variant requested that is pending → 409 with `status: "pending"`.
+- Request while models are still loading at start-up → `503 not_ready` with a plain message; nothing is queued.
 - Worker crash mid-job → job becomes `failed` with a message; the next job reloads the model.
-- Uploaded file retention → deleted after `UPLOAD_RETENTION_HOURS` along with its outputs.
+- Uploaded file retention → the upload and its result are deleted as soon as the response for the finished job
+  (`done` or `failed`) is sent; later requests for that job return 404 (C-Art. VIII.1). To run another model, the
+  browser sends the photo again.
 
 ## Functional requirements
 
-- **FR-001** Endpoints per `contracts/api.md`: `GET /health`, `GET /variants`, `GET /samples`, `POST /predict`,
-  `GET /jobs/{id}`, `GET /jobs/{id}/files/{name}`, `POST /compare`.
-- **FR-002** Variants come from `backend/variants.yaml` (id, name, what changed, component, checkpoint path relative to
-  `SEABEDNET_REPO` or a checkpoints directory, status). Adding a trained checkpoint is a one-entry change.
+- **FR-001** Endpoints per `contracts/api.md` (v2): `GET /health`, `GET /variants`, `GET /samples`, `POST /predict`,
+  `GET /jobs/{id}`, `POST /compare`. `GET /jobs/{id}/files/{name}` is later work (005).
+- **FR-002** Variants come from `backend/variants.yaml` (id, name, group, menu_order, description, draws_boxes,
+  draws_masks, what changed, component, checkpoint path relative to `SEABEDNET_REPO` or a checkpoints directory,
+  status). The predict variants are `b0`, `rgb_only`, `cnn_only`, `vit_only`, `det_only` and `seg_only` (010). A variant
+  that doesn't draw a layer returns an empty list for it. Adding a trained checkpoint is a one-entry change.
 - **FR-003** Model loading follows C-Art. IV.2 exactly and asserts zero skipped tensors; config is never hand-written.
 - **FR-004** Decoding uses the namespace's `decode_detections` / `decode_masks` unchanged (C-Art. IV.3).
 - **FR-005** Inference in bf16 autocast on the GPU. The DINOv2 hub offline fallback is included (C-Art. IV.4). A CPU
@@ -72,10 +77,11 @@ defence, when training has finished, so the GPU belongs to the site.
 - **FR-006** An in-process job queue with a single worker; an LRU cache holds at most 2–3 loaded variants (configurable).
 - **FR-007** Masks are returned as COCO RLE and as simplified polygons (for the SVG overlay); boxes as `[x, y, w, h]` in
   the 640 × 480 frame. Class ids and names come from the annotation file's `categories`.
-- **FR-008** Files per job: `overlay.png` (drawn like the thesis figures), `coco.json` (detections and segmentations as
-  COCO results), `counts.csv` (class, boxes, masks).
+- **FR-008** Later (005), not in contract v2: files per job, `overlay.png` (drawn like the thesis figures), `coco.json`
+  (detections and segmentations as COCO results), `counts.csv` (class, boxes, masks). They will need their own
+  retention rule under C-Art. VIII.1.
 - **FR-009** Uploads are validated by content (magic bytes and decode), not only by extension; EXIF is stripped; files
-  live under `data/uploads/` and are purged on schedule.
+  live under `data/uploads/` only while their job runs and are deleted as soon as its response is sent.
 - **FR-010** Device is set by configuration (`DEVICE=cuda|cpu`, default `cuda`). With `cuda`, the service refuses to
   start if CUDA is unavailable, rather than silently falling back to CPU.
 - **FR-011** `scripts/parity_check.py`: 20 fixed test image IDs; compares per image the sorted detections (label exact,
@@ -104,7 +110,8 @@ defence, when training has finished, so the GPU belongs to the site.
 - **SC-002** B0 single image ≤ 1 s end to end at p95 on the RTX 4070 Ti (evaluation ran at about 0.1 s per image);
   with flip TTA ≤ 2 s.
 - **SC-003** Precomputed sample results return in ≤ 100 ms p95.
-- **SC-004** Uploads are absent from disk within retention + 1 h.
+- **SC-004** An upload and its result are absent from disk and from the job store as soon as the response for the
+  finished job has been sent (a test checks `data/uploads/` and `GET /jobs/{id}` → 404 right after).
 
 ## Out of scope
 
@@ -115,7 +122,8 @@ Video input, accounts, persistent galleries of user uploads, horizontal scaling,
 - [NEEDS CLARIFICATION: how visitors reach the lab PC — campus network only, or a public address (for example a
   tunnel or a university-provided domain)? This decides HTTPS, CORS origins and rate limits.]
 - [NEEDS CLARIFICATION: should the site stay up after the defence, and on the same machine?]
-- [NEEDS CLARIFICATION: upload retention period (24 h proposed)]
+- ~~Upload retention period~~ — resolved 2026-11-25: deleted as soon as the response is sent (C-Art. VIII.1 v1.2.0,
+  010 FR-016).
 - [NEEDS CLARIFICATION: where checkpoints live for the service — read in place from `SEABEDNET_REPO`, or copied to a
   checkpoints directory?]
 - [NEEDS CLARIFICATION: the 20 parity image IDs — choose now so they never change]

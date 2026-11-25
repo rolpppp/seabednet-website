@@ -99,7 +99,13 @@
           "status": { "enum": ["trained", "pending"] },
           "checkpoint_id": { "type": ["string", "null"] },
           "test_box_ap": { "$ref": "#/$defs/MetricOrNull" },
-          "test_mask_ap": { "$ref": "#/$defs/MetricOrNull" }
+          "test_mask_ap": { "$ref": "#/$defs/MetricOrNull" },
+          "test_miou": { "$ref": "#/$defs/MetricOrNull" },
+          "group": { "type": ["string", "null"], "description": "Heading in the predict menu (010), e.g. \"Without multicolor input\". Null for the final model." },
+          "description": { "type": "string", "description": "One-line description shown in the predict menu (010 Key entities)." },
+          "draws_boxes": { "type": "boolean", "description": "The variant outputs detections (TOOD). False for seg_only." },
+          "draws_masks": { "type": "boolean", "description": "The variant outputs instance masks (SOLOv2). False for det_only." },
+          "menu_order": { "type": ["integer", "null"], "minimum": 1, "description": "Position in the predict menu on / (010). Only the six variants offered there have one; model-progression entries used by 006 keep it null and never appear on /." }
         }
       }
     },

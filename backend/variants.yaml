@@ -1,0 +1,78 @@
+# The single registry of the SeaBed-Net variants offered on the predict page (/).
+#
+# Read by 002's exporter (scripts/export_site_data.py copies these fields into site_data.json) and by 003's inference
+# service (ids, draw flags and checkpoints). Names, groups and descriptions are the UI copy from
+# specs/010-predict/spec.md, Key entities. Edit them here only, never in the frontend.
+#
+# Each variant is its own trained checkpoint (constitution Art. IV.6). checkpoint_id stays null until Rolf registers
+# the checkpoint; a variant without one is reported as `status: pending` by the API.
+#
+# what_changed and component are required by 002's schema but aren't stated in the specs yet. They are left as
+# TODO(Rolf) comments, not invented.
+
+variants:
+  - id: b0
+    name: Final model
+    group: null
+    menu_order: 1
+    description: Multicolor input, hybrid CNN–ViT, boxes and outlines together.
+    draws_boxes: true
+    draws_masks: true
+    checkpoint_id: null
+    # what_changed: TODO(Rolf)
+    # component: TODO(Rolf)
+
+  - id: rgb_only
+    name: RGB-only
+    group: Without multicolor input
+    menu_order: 2
+    description: Sees only the plain photo, without the two color-corrected versions.
+    draws_boxes: true
+    draws_masks: true
+    checkpoint_id: null
+    # what_changed: TODO(Rolf)
+    # component: TODO(Rolf)
+
+  - id: cnn_only
+    name: CNN-only
+    group: One branch only
+    menu_order: 3
+    description: Only the ConvNeXt-T branch, without the ViT.
+    draws_boxes: true
+    draws_masks: true
+    checkpoint_id: null
+    # what_changed: TODO(Rolf)
+    # component: TODO(Rolf)
+
+  - id: vit_only
+    name: ViT-only
+    group: One branch only
+    menu_order: 4
+    description: Only the DINOv2 ViT-L branch, without the CNN.
+    draws_boxes: true
+    draws_masks: true
+    checkpoint_id: null
+    # what_changed: TODO(Rolf)
+    # component: TODO(Rolf)
+
+  - id: det_only
+    name: Detection-only
+    group: One task only
+    menu_order: 5
+    description: Trained only to draw boxes. No outlines.
+    draws_boxes: true
+    draws_masks: false
+    checkpoint_id: null
+    # what_changed: TODO(Rolf)
+    # component: TODO(Rolf)
+
+  - id: seg_only
+    name: Segmentation-only
+    group: One task only
+    menu_order: 6
+    description: Trained only to trace outlines. No boxes.
+    draws_boxes: false
+    draws_masks: true
+    checkpoint_id: null
+    # what_changed: TODO(Rolf)
+    # component: TODO(Rolf)

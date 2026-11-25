@@ -36,40 +36,40 @@
 
 ## Phase 0 — Prerequisites
 
-- [ ] T001 Confirm G1–G3: read Art. II.1 and VIII.1 for the new wording; `git status --short` shows no changes. If a
+- [x] T001 Confirm G1–G3: read Art. II.1 and VIII.1 for the new wording; `git status --short` shows no changes. If a
   gate is open, stop and report — files: none — satisfies: gates
-- [ ] T002 Run `pnpm check` on the baseline and record the counts (unit, Playwright, backend) here under "Notes" —
+- [x] T002 Run `pnpm check` on the baseline and record the counts (unit, Playwright, backend) here under "Notes" —
   files: `specs/010-predict/tasks.md` — satisfies: plan §9
-- [ ] T003 Read the Next guides for route groups and layouts, `redirects`, `rewrites`, `next/font/google`, metadata and
+- [x] T003 Read the Next guides for route groups and layouts, `redirects`, `rewrites`, `next/font/google`, metadata and
   static rendering (`dynamic`). Record under "Notes" anything that differs from plan §2 and §6.1, including whether
   `rewrites()` is read at build or at start. If a difference changes the plan, stop and report — files:
   `specs/010-predict/tasks.md` — satisfies: `frontend/AGENTS.md`, plan §2
 
 ## Phase A — Contracts and registry (documents only)
 
-- [ ] T004 [P] Add to `variants.items.properties` in the 002 schema, none required, `additionalProperties: false`
+- [x] T004 [P] Add to `variants.items.properties` in the 002 schema, none required, `additionalProperties: false`
   kept: `group` (string | null), `description` (string), `draws_boxes` and `draws_masks` (boolean), `test_miou`
   (`$ref` MetricOrNull), `menu_order` (integer ≥ 1 | null, with the plan §4.1 description) — files:
   `specs/002-site-data/contracts/site-data.schema.json` — satisfies: plan §4.1, FR-012, FR-013
-- [ ] T005 [P] In the 002 spec, extend the `variants` line with the new fields: copied from `backend/variants.yaml`;
+- [x] T005 [P] In the 002 spec, extend the `variants` line with the new fields: copied from `backend/variants.yaml`;
   `test_miou` exported the same way as `test_box_ap` and `test_mask_ap`; `menu_order` only for the six predict
   variants — files: `specs/002-site-data/spec.md` — satisfies: plan §4.1
-- [ ] T006 [P] Write contract v2 per plan §4.2: version line and a short changelog; `GET /variants` with `draws_boxes`,
+- [x] T006 [P] Write contract v2 per plan §4.2: version line and a short changelog; `GET /variants` with `draws_boxes`,
   `draws_masks`, `status`, `loaded`; empty `masks` for `det_only` and empty `detections` for `seg_only`; the resize
   statement marked "to be confirmed against the evaluation pipeline in 003's plan"; retention (deleted when the
   response is sent; no `files` links in v1, `/jobs/{id}/files/*` marked later); score floor 0.05 and "the client
   decides"; `503 not_ready`; `POST /compare` kept but marked unused by 010 — files:
   `specs/003-inference-service/contracts/api.md` — satisfies: FR-005, FR-013, FR-015, FR-016, plan §4.2
-- [ ] T007 [P] In the 003 spec, match contract v2: the retention edge case, SC-004 and the retention open question
+- [x] T007 [P] In the 003 spec, match contract v2: the retention edge case, SC-004 and the retention open question
   become "deleted as soon as the response is sent"; FR-002's registry fields gain `group`, `menu_order`,
   `description`, `draws_boxes`, `draws_masks`; the six ids; a `503 not_ready` edge case — files:
   `specs/003-inference-service/spec.md` — satisfies: FR-016, plan §4.2–4.3
-- [ ] T008 [P] Create the registry with the six variants from the spec's Key entities table (exact names, groups and
+- [x] T008 [P] Create the registry with the six variants from the spec's Key entities table (exact names, groups and
   descriptions; `menu_order` 1–6 in table order; draw flags; `checkpoint_id: null`). A header comment says it is the
   single registry, read by 002's exporter and 003's service. `what_changed` and `component` (required by 002's schema)
   are left as `# TODO(Rolf)` comments, not invented — files: `backend/variants.yaml` — satisfies: plan §4.3, FR-013,
   C-Art. IV.6
-- [ ] T009 Cross-check ids, names and draw flags across the spec, schema, contract and registry; record the result
+- [x] T009 Cross-check ids, names and draw flags across the spec, schema, contract and registry; record the result
   under "Notes" — files: `specs/010-predict/tasks.md` — satisfies: FR-013
 
 ## Phase B — DS v5 across the site (after G2; parallel with C and D)
@@ -334,3 +334,31 @@ Page, test first:
 ## Notes
 
 (Filled in by T002, T003 and T009.)
+
+**T001 (2026-11-25).** G1: constitution v1.2.0, Art. II.1 names DS v5, Art. VIII.1 deletes the upload as soon as the
+result is sent. G2: About committed (`4bb26e6`). G3: `HANDOFF.local.md` retired; `git status --short` was clean.
+
+**T002 baseline.** `pnpm check` green on the tree of `4bb26e6`: 67 unit (9 files); Playwright 109 passed, 18 skipped;
+backend ruff clean, 2 pytest. `next` is 16.4.5 (upgraded from 16.4.3 for security advisories), not the 16.4.3 in plan §2.
+
+**T003 Next guides** (`frontend/node_modules/next/dist/docs/`, Next 16.4.5):
+- `export const dynamic` ('error' | 'force-static') is still supported because `cacheComponents` is not enabled in
+  `next.config.ts`; with Cache Components it would be removed. Plan §2 says `dynamic = "error"` and §6.1 says
+  `force-static`; both are valid. Use `"error"` (it fails the build on any request-time API, which is what we want).
+- `rewrites()` is evaluated **at build**: production reads them from `routes-manifest.json`
+  (`server/lib/router-utils/filesystem.js`); only `next dev` re-reads `next.config.ts`. So `API_BASE_URL` is fixed by
+  the build: the e2e build must set it to the mock (`http://localhost:8001`), and the production build must be made
+  with the final API address. Changing the address needs a rebuild. No plan change.
+- `redirects()` with `permanent: true` returns 308. Fine for `/try` → `/`.
+- Route groups: a group layout under the root layout is fine (one root layout, no full reload between groups).
+- `next/font/google` has Host Grotesk (`wght` 300–800) and JetBrains Mono (`wght` 100–800). Fonts are downloaded at
+  build, so builds need the network (tag those tasks **(network)**).
+- Nothing here changes the plan.
+
+**T009 cross-check.** Ids `b0, rgb_only, cnn_only, vit_only, det_only, seg_only`: names, groups, descriptions,
+`menu_order` 1–6 and draw flags match across the spec's Key entities, `backend/variants.yaml` and contract v2
+`GET /variants`; the schema has all six new fields. No mismatch.
+- T006/T007 went slightly past the listed items so 003 doesn't contradict v2: the `step` list drops "Drawing overlay"
+  (no server overlay in v1); 003 US1-2, FR-001, FR-008 and FR-009 now mark download files as later (005) and delete
+  uploads when the response is sent. The `503` message in the contract is an example, not fixed copy.
+
