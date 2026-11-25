@@ -34,7 +34,8 @@ test.describe("shell", () => {
     });
   }
 
-  for (const route of NAV_PAGES) {
+  // /about is built (007); the other nav pages are still placeholders.
+  for (const route of NAV_PAGES.filter((r) => r !== "/about")) {
     test(`${route}: placeholder note`, async ({ page }) => {
       await page.goto(route);
       await expect(page.getByText(/coming in feature \d{3}/)).toHaveCount(1);
