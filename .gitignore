@@ -11,8 +11,12 @@
 .specify/
 CLAUDE.md
 
-# Local-only notes (e.g. HANDOFF.local.md, the agents' git hand-over log)
+# Local-only notes, including GIT_COMMIT.md (the pending commit list for Rolf)
 *.local.md
+GIT_COMMIT.md
+
+# Written by `next dev` on every run; kept local like CLAUDE.md
+frontend/AGENTS.md
 
 # Secrets
 .env
