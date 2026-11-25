@@ -297,8 +297,8 @@ Coordinates are drawn in the 640 × 480 inference frame and scaled with the phot
 | Ground truth (reserved) | Dashed outline (5/3), 25 % fill |
 
 **Correctness note:** detection (TOOD) and segmentation (SOLOv2) are separate heads. Boxes and masks are separate
-predictions with their own scores and counts. Never pair a box with a mask as "one instance" (C-Art. IV.5). See
-spec 010 for how the result list handles this.
+predictions with their own scores and counts. Never pair a box with a mask as "one instance" (C-Art. IV.5). On the
+predict page a "find" is a mask; boxes are a separate layer with their own count (spec 010 FR-009).
 
 ---
 
@@ -409,8 +409,10 @@ left out, not shown dead. Internal pages (`/design`) are never linked.
 
 ### 9.14 Image well
 
-`--well`, `--r-well`, 4:3, `isolation:isolate`, `--well-shadow` on the predict page. The photo fills it
-(`object-fit: cover` in the 4:3 frame, matching the 640 × 480 inference frame); an SVG layer for overlays sits on top.
+`--well`, `--r-well`, 4:3, `isolation:isolate`, `--well-shadow` on the predict page. The photo is shown whole
+(`object-fit: contain`): a 4:3 photo fills the well; any other shape is letterboxed on the neutral well, never cropped
+or distorted. The overlay SVG (viewBox 640 × 480, `preserveAspectRatio="none"`) covers exactly the photo's displayed
+rectangle, so the model's 640 × 480 frame maps back onto the photo and every outline lines up.
 
 **Empty (drop zone):** the whole well is a `<label>` wrapping a visually hidden file input. Centered: a 64 px circle
 (`rgb(126 208 224/.1)`) with an upload icon in `#BFE9F1`, the line "Drop a seafloor photo here" (`h3`, `--on-well`),
@@ -675,6 +677,6 @@ variables to the navy palette so components need no variants; the dark reading t
 3. ~~Adviser's name~~ — John Paul T. Yusiong, PhD.
 4. **Placeholder imagery** if the licence isn't cleared: much NOAA Ocean Exploration ROV imagery is US-government work,
    but check each image's credit line before use.
-5. **Dark theme on the predict page.** The reading pages follow the system theme. Proposal: the predict page keeps its
-   light work area in both themes (the sidebar and the well are already dark), so the image's surround never changes.
-   Rolf to confirm (spec 010).
+5. ~~Dark theme on the predict page~~ — resolved 2026-11-24: the predict page keeps its light work area in both themes
+   (the sidebar and the well are already dark), so the image's surround never changes. Reading pages follow the system
+   theme.
