@@ -1,6 +1,6 @@
 # 010 — Predict (the front door)
 
-**Status:** Draft for review · **Phase:** 1 (UI on a development mock) → 2 (live, once 003 passes parity) ·
+**Status:** Ready for planning · **Phase:** 1 (UI on a development mock) → 2 (live, once 003 passes parity) ·
 **Depends on:** 001 (shell, restyled to DS v5), 002 (numbers; placeholders until exported), 003 (live inference, API
 contract v2) · **Design:** DS §10.1, §8, §9.1–9.4, §9.11, §9.14–9.19, §11, §12 · **Visual reference:** "SeaBed-Net
 Predict UI" (boards *First visit*, *Result*, *Compare two models*) ·
@@ -47,7 +47,7 @@ downloads and the threshold slider return in later specs.
 3. **Given** the result arrives, **When** shown, **Then** step 3 is current; each find's outline traces in on the photo,
    then its fill, its box corners and (for the top 3) its label; the results column shows the count headline ("7
    animals found", "1 animal found"), one sentence naming the kinds ("3 sea cucumbers, 2 brittle stars, 1 sea anemone
-   and 1 crab."), the result list (DS §9.17) and the note "The percentage is how sure the model is. Size is how much of
+   and 1 crab."), the caption on separate boxes (FR-009), the result list (DS §9.17) and the note "The percentage is how sure the model is. Size is how much of
    the photo the outline covers."
 4. **Given** a result, **When** the visitor hovers or focuses a row, **Then** that find is highlighted and labelled on
    the photo and every other find dims; hovering a find on the photo highlights its row; clicking either pins it until
@@ -161,10 +161,15 @@ downloads and the threshold slider return in later specs.
   of first appearance with counts and plurals. Class names come from the result (C-Art. IV.9).
 - **FR-008** The unsure threshold is 50 %, held in one configuration value. Filtering, the Outlines/Boxes toggles,
   hover and pinning run on the client in < 100 ms with no request.
-- **FR-009** Detection and segmentation stay separate predictions (C-Art. IV.5): see Open question 1 for how a find is
-  defined. The page never claims a box and a mask belong to one animal unless the spec's resolution allows it.
+- **FR-009** Detection and segmentation stay separate predictions (C-Art. IV.5). **A find is a mask** (from SOLOv2):
+  the list, the count, the kinds sentence, labels, hover and pinning all follow the masks, with each mask's own score
+  and size. Boxes (from TOOD) are drawn as their own layer with their own scores and are never linked to a row. When
+  the model draws both, a caption under the kinds sentence reads "Boxes are found separately from outlines, so their
+  count can differ: {n} boxes on this photo." ({n} = boxes at or above the unsure threshold; "1 box"). For
+  Detection-only, a find is a box (rows note "box only", no size). The page never says a box and a mask belong to the
+  same animal.
 - **FR-010** Compare matching: two finds match when they have the same class and IoU ≥ 0.5 — mask IoU when both models
-  produce masks, box IoU otherwise. Finds without a match are listed under "Different on this photo". Each model's
+  produce masks; otherwise box IoU, taking a mask's tight bounding box when only one side has masks. Finds without a match are listed under "Different on this photo". Each model's
   count uses the same threshold as single view.
 - **FR-011** Compare's score table: rows Box AP, Mask AP, mIoU; columns left model, right model, Change (right − left,
   signed, `--found` when higher, `--worse` when lower, `--text-3` when equal or unavailable); the better value in each
@@ -193,6 +198,7 @@ downloads and the threshold slider return in later specs.
 - **FR-020** Responsive per DS §11 (phone: compact header, image first).
 - **FR-021** The page's `<title>` is "SeaBed Lens" with the description from the tagline; Open Graph tags name the
   site "SeaBed Lens".
+- **FR-022** `/` looks the same in light and dark system themes; only the reading pages follow the system theme.
 
 ## Key entities
 
@@ -210,7 +216,7 @@ downloads and the threshold slider return in later specs.
 
   Each is its own trained checkpoint (C-Art. IV.6); Rolf supplies the checkpoints.
 - **Detection** (TOOD) — class, score, box. **Mask** (SOLOv2) — class, score, polygon(s), area as a share of the photo.
-- **Find** — one row in the result list; defined by Open question 1.
+- **Find** — one row in the result list: a Mask, or a Detection for Detection-only (FR-009).
 - **ViewState** — mode (single | compare), chosen model(s), photo, status (empty | ready | running | done | error),
   layers shown, unsure shown, hovered / pinned find, divider position.
 
@@ -225,7 +231,8 @@ downloads and the threshold slider return in later specs.
 - **SC-005** `/` stays within the 150 KB gzip JS budget (001).
 - **SC-006** The token and literal checks (001) pass: no colour, radius, duration or metric literals in the page code.
 - **SC-007** Usability check with 5 people (panel-like and non-technical): ≥ 4 get a result on their own photo without
-  help, and ≥ 4 can say what Compare's "Different on this photo" list means.
+  help, ≥ 4 can say what Compare's "Different on this photo" list means, and ≥ 4 understand that the box and outline
+  counts can differ.
 
 ## Out of scope (later specs)
 
@@ -233,19 +240,9 @@ Sample images and the JODD licence work; the threshold slider; hold-to-show grou
 downloads and the API call; flip TTA; side-by-side and difference views; more than two models at once; paste from the
 clipboard; dropping a file anywhere on the page (v1 drops on the well only).
 
-## Open questions
+## Resolved questions
 
-1. [NEEDS CLARIFICATION: **What is one "find" in the list, given that boxes and masks come from separate heads?** The
-   visual reference shows each animal as one row with an outline, a box and one score. In the real model, TOOD's boxes
-   and SOLOv2's masks are separate predictions with their own scores and counts, and C-Art. IV.5 forbids pairing them
-   into one instance. Options:
-   (a) **The list follows the masks.** One row per mask (score and size from SOLOv2); boxes are drawn as their own
-       layer and are not linked to rows. A line under the count says "8 boxes from the detection head; boxes and
-       outlines are found separately, so their counts can differ." Detection-only lists boxes instead. Compare matches
-       masks when both models make them.
-   (b) **Two lists:** "Outlines (7)" and "Boxes (8)", each with its own rows, following the Outlines/Boxes toggles.
-   (c) **Pair them on screen** by class and IoU ≥ 0.5 and show one row per pair — needs a constitution amendment to
-       IV.5, and unpaired boxes or masks still need their own rows.
-   Recommendation: (a). It keeps the design's single list and count, stays honest, and the extra line teaches the one
-   thing 005's SC-004 wanted visitors to learn.]
-2. [NEEDS CLARIFICATION: **Dark theme on `/`.** Proposal: the work area stays light in both themes (DS §16.5).]
+1. **One "find" in the list** — resolved 2026-11-24: a find is a mask; boxes are their own layer with a caption giving
+   their count (FR-009). Detection-only lists boxes.
+2. **Dark theme on `/`** — resolved 2026-11-24: the work area stays light in both themes; the sidebar and the well are
+   dark anyway (FR-022, DS §16.5).
