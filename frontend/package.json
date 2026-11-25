@@ -7,7 +7,12 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "check:frontend": "tsc --noEmit && eslint . && vitest run && next build && playwright test --pass-with-no-tests"
+    "lint": "eslint .",
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "check:static": "node scripts/check-static.mjs",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "check:frontend": "tsc --noEmit && eslint . && node scripts/check-tokens.mjs && vitest run && next build && node scripts/check-static.mjs && playwright test"
   },
   "dependencies": {
     "@next/env": "16.4.3",

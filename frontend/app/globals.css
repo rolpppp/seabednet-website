@@ -322,12 +322,20 @@
     ::before,
     ::after {
       transform: none !important;
-      translate: none !important;
-      scale: none !important;
       transition-duration: 120ms !important;
       animation-duration: 120ms !important;
       animation-iteration-count: 1 !important;
       scroll-behavior: auto !important;
+    }
+
+    /* Separate rule on purpose: in one block the minifier folds these into `transform: translate(0) scale(1)`,
+       which leaves Tailwind v4's own `translate` and `scale` properties (active:scale-97 etc.) in effect. */
+    html *,
+    html ::before,
+    html ::after {
+      translate: none !important;
+      scale: none !important;
+      rotate: none !important;
     }
   }
 }
