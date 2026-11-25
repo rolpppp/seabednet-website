@@ -236,148 +236,162 @@ Tests first (T027 to T030), then the code (T031 to T039), then the run (T040).
 Tests first (T041 to T045), then components (T046 to T058), then the style page (T059), then the run (T060).
 `components.json` is created by the shadcn CLI in T048; the CLI must not overwrite `globals.css` (see T048).
 
-- [ ] T041 [P] Write failing test `frontend/tests/unit/footnote.test.tsx`: closed popover is not in the accessibility
+- [x] T041 [P] Write failing test `frontend/tests/unit/footnote.test.tsx`: closed popover is not in the accessibility
   tree and has `display:none`; opens on click, on keyboard focus plus Enter, and on hover; Esc closes and returns focus
   to the marker — files: `frontend/tests/unit/footnote.test.tsx` — satisfies: FR-005 (Footnote), Art. III
-- [ ] T042 [P] Write failing test `frontend/tests/unit/swipe-compare.test.tsx`: renders a range input with an accessible
+- [x] T042 [P] Write failing test `frontend/tests/unit/swipe-compare.test.tsx`: renders a range input with an accessible
   name; ArrowRight changes the value and the `--pos` variable — files: `frontend/tests/unit/swipe-compare.test.tsx` —
   satisfies: FR-005 (SwipeCompare)
-- [ ] T043 [P] Write failing test `frontend/tests/unit/badge-table.test.tsx`: Badge without children is a type error
+  Note (2026-10-29): jsdom does not step a range input on keys, so `SwipeCompare` handles ArrowLeft/ArrowRight itself (step 1, default cancelled) to behave the same everywhere.
+- [x] T043 [P] Write failing test `frontend/tests/unit/badge-table.test.tsx`: Badge without children is a type error
   (`@ts-expect-error` case) and renders its word for all five statuses; Table requires `label` and renders a
   `role="region"` scroll container with `tabindex=0` and that `aria-label`; `TableHead group` and `TableCell muted`
   render their variants; Tabs arrow keys move between triggers — files: `frontend/tests/unit/badge-table.test.tsx` —
   satisfies: FR-005 (Badge, Table, Tabs), plan §10 (Table group/muted)
-- [ ] T044 [P] Write failing test `frontend/tests/unit/research.test.tsx` (addition to plan §6.3): `SourceLine` renders
+- [x] T044 [P] Write failing test `frontend/tests/unit/research.test.tsx` (addition to plan §6.3): `SourceLine` renders
   "Source: <runs> · <n> seeds · JODD <split> split" with runs in mono and the "Sources & data →" link defaulting to
   `/results#sources`; `Pending` renders its `children` text in the `.ph` span and sets `aria-disabled` when `disabled`;
   `Collapsible` toggles open and closed — files: `frontend/tests/unit/research.test.tsx` — satisfies: FR-005
   (SourceLine, Collapsible), plan §10 (Pending)
-- [ ] T045 [P] Write failing test `frontend/tests/e2e/design.spec.ts`. Project `dev`: `/design` renders every component
+- [x] T045 [P] Write failing test `frontend/tests/e2e/design.spec.ts`. Project `dev`: `/design` renders every component
   in its states; computed-style checks: no `box-shadow` on button and card-like surfaces, tablist and trigger radius 0
   (no pills), focused input shadow has 0 blur, table wrapper has no border; the type utilities' size and line-height
   match DS §5.1 (read from tokens) and the < 640 px reductions at 320 px; the footnote popover docks to the bottom under
   560 px and is absent from layout when closed; the `/design` table scrolls inside its own region at 320 px. Project
   `prod`: `/design` returns 404 and no nav link points to it — files: `frontend/tests/e2e/design.spec.ts` — satisfies:
   US2-2, US2-3, US4-1, FR-004, FR-005, edge: 320 px
-- [ ] T046 [P] Create `frontend/components/ui/button.tsx`: `cva` variants primary / secondary / text, sizes default (40) /
+- [x] T046 [P] Create `frontend/components/ui/button.tsx`: `cva` variants primary / secondary / text, sizes default (40) /
   sm (32), 44 on coarse pointers, press `scale(.97)` over `--ds-d-press`, `arrow` variant (`::after` arrow, 2 px
   hover nudge), `asChild`; no shadow, no ring glow — files: `frontend/components/ui/button.tsx` — satisfies: FR-005,
   US2-3
-- [ ] T047 [P] Create `frontend/components/ui/input.tsx`: 40 px, 7 px radius (via token), 1 px `--input` border, focus =
+- [x] T047 [P] Create `frontend/components/ui/input.tsx`: 40 px, 7 px radius (via token), 1 px `--input` border, focus =
   border `--ring` plus 1 px `--ring` box-shadow, no glow — files: `frontend/components/ui/input.tsx` — satisfies:
   FR-005, US2-3
-- [ ] T048 Run `pnpm dlx shadcn@4.23.0` to seed Tabs **(network)**; keep `components.json` (css file =
+- [x] T048 Run `pnpm dlx shadcn@4.23.0` to seed Tabs **(network)**; keep `components.json` (css file =
   `app/globals.css`, record the shadcn version in its notes); if the CLI touched `globals.css`, revert that change by
   hand and re-run `tokens.test.ts`. Restyle `frontend/components/ui/tabs.tsx` to underline only (1 px baseline, 2 px
   `--primary` active underline, no pills, no `rounded-full`); `forceMount` passes through `TabsContent` — files:
   `frontend/components.json`, `frontend/components/ui/tabs.tsx`, `frontend/package.json` (only if the CLI changed it) —
   satisfies: FR-005 (Tabs), US2-3, plan §10 (Tabs forceMount)
-- [ ] T049 [P] Create `frontend/components/ui/badge.tsx`: `status` prop required (`ready`, `processing`, `failed`,
+  Result (2026-10-29): shadcn 4.23.0. The CLI refuses `add` without a `components.json` and offers to create one (init), so `frontend/components.json` was written by hand (new-york, `css: app/globals.css`, `utils: @/lib/cn`, no tailwind config) and `add tabs` then ran without init. `globals.css` and `tsconfig.json` were untouched. The CLI wrote `import { cn } from "cn"` and added a stray npm package `cn@0.5.0` to `frontend/package.json` and the lockfile; the package was removed (`pnpm remove cn`; `package.json` and `pnpm-lock.yaml` match their pre-CLI content) and the import fixed to `@/lib/cn`. No dependency was added: `radix-ui` was already present.
+- [x] T049 [P] Create `frontend/components/ui/badge.tsx`: `status` prop required (`ready`, `processing`, `failed`,
   `neutral`, `null`), `children: string` required, 6 px dot, 5 px radius — files: `frontend/components/ui/badge.tsx` —
   satisfies: FR-005 (Badge)
-- [ ] T050 [P] Create `frontend/components/ui/table.tsx`: `Table` (needs `label`; `role="region"` scroll container with
+- [x] T050 [P] Create `frontend/components/ui/table.tsx`: `Table` (needs `label`; `role="region"` scroll container with
   `tabIndex=0`), `TableHeader/Body/Row/Head/Cell`; header rule `--foreground`, hairline rows, `numeric` right-aligned in
   tabular figures, `TableHead group` with colSpan and its own rule, `TableCell muted` and `strong`; no card, no bordered
   wrapper — files: `frontend/components/ui/table.tsx` — satisfies: FR-005 (Table), US2-3, plan §10 (Table group/muted),
   edge: 320 px
-- [ ] T051 [P] Create `frontend/components/ui/collapsible.tsx`: native `<details>`, 40 px summary, chevron rotates,
+- [x] T051 [P] Create `frontend/components/ui/collapsible.tsx`: native `<details>`, 40 px summary, chevron rotates,
   `::details-content` height and opacity over 220 ms (token) where supported; props `summary`, `count?`, `defaultOpen?` —
   files: `frontend/components/ui/collapsible.tsx` — satisfies: FR-005 (Collapsible)
-- [ ] T052 [P] Create `frontend/components/ui/slider.tsx`: native `<input type=range>` with `accent-color`; props
+- [x] T052 [P] Create `frontend/components/ui/slider.tsx`: native `<input type=range>` with `accent-color`; props
   `label`, `value`, `onChange(value)`, `min`, `max`, `step`, `format?`; value shown in tabular figures — files:
   `frontend/components/ui/slider.tsx` — satisfies: FR-005 (Slider)
-- [ ] T053 [P] Create `frontend/components/ui/switch.tsx`: native checkbox with `role="switch"` styled 32 × 18; props
+- [x] T053 [P] Create `frontend/components/ui/switch.tsx`: native checkbox with `role="switch"` styled 32 × 18; props
   `label`, `checked`, `onCheckedChange` — files: `frontend/components/ui/switch.tsx` — satisfies: FR-005 (Switch)
-- [ ] T054 [P] Create `frontend/components/research/pending.tsx`: `children: string`, `disabled?`; dashed-underline
+- [x] T054 [P] Create `frontend/components/research/pending.tsx`: `children: string`, `disabled?`; dashed-underline
   `.ph` span per DS §9.8; text comes from `children` (not fixed to "Pending ablation") — files:
   `frontend/components/research/pending.tsx` — satisfies: plan §10 (Pending), FR-005, Art. I.8
-- [ ] T055 [P] Create `frontend/components/research/source-line.tsx`: props `runs`, `split`, `seeds?`, `dataset?`
+- [x] T055 [P] Create `frontend/components/research/source-line.tsx`: props `runs`, `split`, `seeds?`, `dataset?`
   (default "JODD"), `href?` (default `/results#sources`); runs in mono; "Sources & data →" link — files:
   `frontend/components/research/source-line.tsx` — satisfies: FR-005 (SourceLine)
-- [ ] T056 Seed Popover with the shadcn CLI **(network)** and create `frontend/components/research/footnote.tsx`
+- [x] T056 Seed Popover with the shadcn CLI **(network)** and create `frontend/components/research/footnote.tsx`
   (`"use client"`): props `marker`, `summary`, `runs?`; popover opens on hover, focus and tap; Esc closes and returns
   focus to the marker; closed state is `display:none` (removed from layout); docks to the bottom under 560 px. Check
   `globals.css` is untouched (T048 rule) — files: `frontend/components/ui/popover.tsx`,
   `frontend/components/research/footnote.tsx` — satisfies: FR-005 (Footnote), Art. III, plan R9
-- [ ] T057 [P] Create `frontend/components/media/image-well.tsx`: neutral `--well`, 4:3, `isolation:isolate`; props
+  Result (2026-10-29): same CLI behaviour as T048 (`add popover`, `cn` package removed again, `globals.css` untouched). Closed state is `display:none` through `hidden` on a force-mounted content; the bottom docking under 560 px is done with variants on the portal host, because Radix positions the content with an inline transform that only an important utility can override.
+- [x] T057 [P] Create `frontend/components/media/image-well.tsx`: neutral `--well`, 4:3, `isolation:isolate`; props
   `description` (required, applied as `role="img" aria-label`), `children?` (canvas layer), `overlay?` (SVG layer),
   `running?` (dims overlay via a utility, no decimal literal), `radius?: "well" | "compact" | "thumb" | "dot"`; no teal
   inside — files: `frontend/components/media/image-well.tsx` — satisfies: FR-005 (ImageWell), Art. II
-- [ ] T058 Create `frontend/components/media/swipe-compare.tsx`: transparent range input over the image, 2 px divider,
+- [x] T058 Create `frontend/components/media/swipe-compare.tsx`: transparent range input over the image, 2 px divider,
   34 px handle using the handle icons, `--pos` variable; props `before`, `after`, `beforeLabel?` ("Image"),
   `afterLabel?` ("Model output"), `label`, `defaultValue?` (50); uses `ImageWell` — files:
   `frontend/components/media/swipe-compare.tsx` — satisfies: FR-005 (SwipeCompare)
-- [ ] T059 Create `frontend/app/(reading)/design/page.dev.tsx`: the style reference showing every base component in its
+- [x] T059 Create `frontend/app/(reading)/design/page.dev.tsx`: the style reference showing every base component in its
   states, every type utility, the token swatches (read from variables, no literals), and a `.ws` sample; exists only
   when `NODE_ENV !== "production"`; not linked from nav — files: `frontend/app/(reading)/design/page.dev.tsx` —
   satisfies: US4-1, US2-2, FR-005
-- [ ] T060 Run all unit tests and `design.spec.ts` on both projects; fix until green — files: whichever of T046 to T059
+- [x] T060 Run all unit tests and `design.spec.ts` on both projects; fix until green — files: whichever of T046 to T059
   failed — satisfies: US2-2, US2-3, US4-1, FR-005, FR-004
 
+  Result (2026-10-29): `pnpm check` exits 0: Vitest 8 files, 25 + 21 tests; Playwright 66 tests across both projects, 53 passed and 13 skipped by design (12 dev-only `/design` tests skipped in `prod`, 1 prod-only test skipped in `dev`).
 ## Phase 5 — Accessibility, budget, motion and static checks
 
-- [ ] T061 [P] Write `frontend/tests/e2e/a11y.spec.ts`: for every route in `routes.ts` x {light OS, dark OS} (`/try` and
+- [x] T061 [P] Write `frontend/tests/e2e/a11y.spec.ts`: for every route in `routes.ts` x {light OS, dark OS} (`/try` and
   `/lab` are always dark) run `AxeBuilder` with tags `wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa`; fail on any
   `serious` or `critical` violation; also check `scrollWidth <= innerWidth` at 320 px per route; include the negative
   control: run the same helper against an inline page with an `<img>` lacking alt and assert it reports a violation —
   files: `frontend/tests/e2e/a11y.spec.ts` — satisfies: SC-001, US3-2, SC-005, edge: 320 px, Art. III.2
-- [ ] T062 [P] Write `frontend/tests/e2e/budget.spec.ts`: sum the gzip size of JS responses on `/`, `/results`, `/about`
+- [x] T062 [P] Write `frontend/tests/e2e/budget.spec.ts`: sum the gzip size of JS responses on `/`, `/results`, `/about`
   (excluding fonts) and fail above 150 KB — files: `frontend/tests/e2e/budget.spec.ts` — satisfies: SC-003, plan R9
-- [ ] T063 [P] Write `frontend/tests/e2e/motion-focus.spec.ts`: Tab through the nav and assert computed
+- [x] T063 [P] Write `frontend/tests/e2e/motion-focus.spec.ts`: Tab through the nav and assert computed
   `outline-width: 2px` and `outline-offset: 2px` on each focused element; with `emulateMedia({reducedMotion:
   "reduce"})` computed transition durations are ≤ 120 ms and a pressed button has no transform — files:
   `frontend/tests/e2e/motion-focus.spec.ts` — satisfies: FR-008, FR-009, edge: reduced motion
-- [ ] T064 Write failing test `frontend/tests/unit/check-tokens.test.ts` (addition): `check-tokens.mjs` exports
+- [x] T064 Write failing test `frontend/tests/unit/check-tokens.test.ts` (addition): `check-tokens.mjs` exports
   `scan(text, filename)`; it flags colour literals (`#abc`, `rgb(`, `rgba(`, `hsl(`, `oklch(`), `[#`, `rounded-[`,
   `duration-[`, `ease-[`, `cubic-bezier(`, `\b\d+ms\b`, and metric-looking decimals (`\b0\.\d{2,}\b`); it passes clean
   text — files: `frontend/tests/unit/check-tokens.test.ts` — satisfies: SC-002, Art. I.1, Art. II
-- [ ] T065 Create `frontend/scripts/check-tokens.mjs`: exports `scan`; CLI scans `frontend/app` and
+- [x] T065 Create `frontend/scripts/check-tokens.mjs`: exports `scan`; CLI scans `frontend/app` and
   `frontend/components` only (not `globals.css`, not tests), prints file:line, exits 1 on any hit. Run it on the repo;
   fix real hits in components (use tokens or utilities, no `0.30`-style literals) — files:
   `frontend/scripts/check-tokens.mjs` — satisfies: SC-002, Art. I.1, Art. II
-- [ ] T066 [P] Create `frontend/scripts/check-static.mjs`: reads `NEXT_DIST_DIR` (default `.next`) and asserts
+- [x] T066 [P] Create `frontend/scripts/check-static.mjs`: reads `NEXT_DIST_DIR` (default `.next`) and asserts
   `<distDir>/server/app/results.html`, `about.html`, `explore.html` exist (adjust to the folder layout the build
   actually produces; note it below this line) — files: `frontend/scripts/check-static.mjs` — satisfies: FR-012,
   plan §10 (NEXT_DIST_DIR)
-- [ ] T067 Add ESLint rules to `frontend/eslint.config.mjs`: `no-restricted-syntax` banning inline-style colour
+  Build layout found (T066): Next 16.4.3 emits `<distDir>/server/app/results.html`, `about.html`, `explore.html` (also `index.html`, `try.html`, `lab.html`), so no adjustment was needed.
+- [x] T067 Add ESLint rules to `frontend/eslint.config.mjs`: `no-restricted-syntax` banning inline-style colour
   properties and any `outline-none` / `outline: none` class or string. Verify with a throwaway file that the rule
   fires, then delete it — files: `frontend/eslint.config.mjs` — satisfies: FR-008, SC-002
-- [ ] T068 Wire the final scripts and remove the stub: `frontend/package.json` `check:frontend` = `tsc --noEmit` ->
+- [x] T068 Wire the final scripts and remove the stub: `frontend/package.json` `check:frontend` = `tsc --noEmit` ->
   `eslint .` -> `node scripts/check-tokens.mjs` -> `vitest run` -> `next build` -> `node scripts/check-static.mjs` ->
   `playwright test` (both projects); add `typecheck`, `lint`, `check:tokens`, `check:static`, `test:unit`, `test:e2e`;
   delete `tests/unit/sanity.test.ts` — files: `frontend/package.json`, `frontend/tests/unit/sanity.test.ts` (delete) —
   satisfies: FR-010, US3-1
-- [ ] T069 Run `pnpm check`; fix failures from T061 to T067. If `budget.spec.ts` fails and the cause is the framework
+- [x] T069 Run `pnpm check`; fix failures from T061 to T067. If `budget.spec.ts` fails and the cause is the framework
   floor (not our code), stop and report to the orchestrator: the fix may be a spec change (plan R9). Do not raise the
   limit — files: whichever file failed — satisfies: SC-001, SC-002, SC-003, SC-004, SC-005, US3-1, US3-2, FR-008, FR-009
+  Result: `pnpm check` exits 0. JS budget is 143.9 KB gzip on each of `/`, `/results`, `/about` (6 KB headroom). Reduced-motion fix: in one declaration block the minifier folds `transform`/`translate`/`scale: none` into `transform: translate(0) scale(1)`, which leaves Tailwind v4's own `translate` and `scale` properties active. `globals.css` now sets `translate`, `scale` and `rotate: none` in a separate rule (`html *, html ::before, html ::after`) inside the reduced-motion block, so the minifier can't merge it. This covers every component; T063 passes with no per-component workaround (orchestrator, 2026-10-29).
 
 ## Phase 6 — CI and docs
 
-- [ ] T070 Open check: look up the current major version tags of `actions/checkout`, `pnpm/action-setup`,
+- [x] T070 Open check: look up the current major version tags of `actions/checkout`, `pnpm/action-setup`,
   `actions/setup-node`, `astral-sh/setup-uv` and `actions/upload-artifact` from their GitHub release pages. Note them
   below this line. **(network)** — files: none — satisfies: plan R15, FR-010
-- [ ] T071 Write failing test `frontend/tests/unit/ci-config.test.ts`: `.github/workflows/ci.yml` exists, contains
+  Looked up 2026-10-29 via the public GitHub API (`api.github.com/repos/<owner>/<repo>/releases/latest` and the tag
+  refs), which mirrors the release pages:
+  - `actions/checkout` latest v7.0.1 -> pin `@v7` (https://github.com/actions/checkout/releases/tag/v7.0.1)
+  - `pnpm/action-setup` latest v6.1.0 -> pin `@v6` (https://github.com/pnpm/action-setup/releases/tag/v6.1.0)
+  - `actions/setup-node` latest v7.1.0 -> pin `@v7` (https://github.com/actions/setup-node/releases/tag/v7.1.0)
+  - `actions/upload-artifact` latest v7.0.2 -> pin `@v7` (https://github.com/actions/upload-artifact/releases/tag/v7.0.2)
+  - `astral-sh/setup-uv` latest v10.3.3. This repo publishes no moving `v10` tag (only exact `v10.x.y` tags exist),
+    so it is pinned to the exact tag `@v10.3.3` (https://github.com/astral-sh/setup-uv/releases/tag/v10.3.3).
+- [x] T071 Write failing test `frontend/tests/unit/ci-config.test.ts`: `.github/workflows/ci.yml` exists, contains
   `permissions:` with `contents: read` only, no `contents: write`, no `git push`, `git tag`, `gh `, or comment step,
   `persist-credentials: false`, triggers `push` and `pull_request`, and runs `pnpm check` — files:
   `frontend/tests/unit/ci-config.test.ts` — satisfies: US3-3, FR-010, Art. V
-- [ ] T072 Create `.github/workflows/ci.yml`: triggers `push` and `pull_request`; `permissions: contents: read`;
+- [x] T072 Create `.github/workflows/ci.yml`: triggers `push` and `pull_request`; `permissions: contents: read`;
   `concurrency` cancels superseded runs; `timeout-minutes: 20`; steps: checkout (`persist-credentials: false`) -> pnpm
   setup (version from `packageManager`) -> setup-node (Node 24, pnpm cache) -> setup-uv -> `pnpm install
   --frozen-lockfile` -> `pnpm setup:browsers:ci` -> `pnpm check`; on failure upload `frontend/playwright-report`.
   Use the majors from T070 — files: `.github/workflows/ci.yml` — satisfies: US3-3, FR-010
-- [ ] T073 [P] Edit `README.md`: add a "Run it" section (prerequisites, `pnpm install`, `pnpm setup:browsers`, `pnpm dev`
+- [x] T073 [P] Edit `README.md`: add a "Run it" section (prerequisites, `pnpm install`, `pnpm setup:browsers`, `pnpm dev`
   for frontend, the uv command for the backend, `pnpm check`, `NEXT_DIST_DIR`, `.env.example` copy step). Do not
   touch other sections — files: `README.md` — satisfies: FR-001
-- [ ] T074 [P] Edit `CLAUDE.md` §4 **only** (approved by Rolf): replace "Filled in by feature 001..." with the real
+- [x] T074 [P] Edit `CLAUDE.md` §4 **only** (approved by Rolf): replace "Filled in by feature 001..." with the real
   commands (install, dev, check, backend run, browser setup). No other section changes — files: `CLAUDE.md` —
   satisfies: FR-001, plan R7
 
 ## Phase 7 — Verification and hand-over
 
-- [ ] T075 Prove a clean run: remove `node_modules`, `frontend/.next`, `backend/.venv` and test output folders in the
+- [x] T075 Prove a clean run: remove `node_modules`, `frontend/.next`, `backend/.venv` and test output folders in the
   working tree (these are git-ignored build artefacts), then `pnpm install --frozen-lockfile`, `pnpm setup:browsers`,
   `pnpm check`. All green. **(network)** — files: none — satisfies: US3-1, FR-010, all SC
-- [ ] T076 Read-only repo review: `git status` and `git ls-files` show no real `.env*` file tracked or staged-eligible,
+- [x] T076 Read-only repo review: `git status` and `git ls-files` show no real `.env*` file tracked or staged-eligible,
   no `node_modules`/`.next` content, and `pnpm-lock.yaml` and `backend/uv.lock` present — files: none — satisfies:
   FR-011
 - [ ] T077 **(Rolf)** Manual keyboard pass on `pnpm dev` and on the production build, light and dark OS: Tab order on
@@ -393,7 +407,7 @@ Tests first (T041 to T045), then components (T046 to T058), then the style page 
   `frontend/lib/site.ts` and update `shell.spec.ts` and T028's placeholder assertion. Spec question stays open until
   then — files: `frontend/lib/site.ts`, `frontend/tests/e2e/shell.spec.ts` (after URL is known) — satisfies:
   FR-006, plan R2
-- [ ] T081 Final bookkeeping: confirm every task above is ticked or has a stated reason; list every file created or
+- [x] T081 Final bookkeeping: confirm every task above is ticked or has a stated reason; list every file created or
   edited (from `git status`, read-only) for the orchestrator's single hand-over, one line per file saying what changed.
   Do not output a git block — files: none — satisfies: CLAUDE.md §1
 

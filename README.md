@@ -66,14 +66,20 @@ comes from the `SEABEDNET_REPO` environment variable.
 ## Running it
 
 Requirements: Node 24 or later, pnpm 12, [uv](https://docs.astral.sh/uv/) (it fetches Python 3.12 for the backend).
-These commands become available as feature 001 lands. Its last task fills in this section with the final commands.
+All commands run from the repository root.
 
 ```sh
-pnpm install            # frontend dependencies (one workspace, one lockfile)
-pnpm setup:browsers     # once per machine: Playwright's Chromium
-cp .env.example .env    # then set SEABEDNET_REPO and the other values
-pnpm check              # everything: types, lint, token checks, unit tests, build, Playwright + axe, backend tests
+pnpm install                          # frontend dependencies (one workspace, one lockfile)
+pnpm setup:browsers                   # once per machine: Playwright's Chromium
+uv sync --directory backend           # backend dependencies into backend/.venv
+cp .env.example .env                  # then set SEABEDNET_REPO and the other values
+pnpm --filter frontend dev            # frontend dev server on http://localhost:3000
+uv run --directory backend uvicorn app.main:app --port 8000   # backend on http://localhost:8000 (GET /health)
+pnpm check                            # everything: types, lint, token checks, unit tests, build, Playwright + axe, backend tests
 ```
+
+`pnpm check` builds into `frontend/.next` by default. Set `NEXT_DIST_DIR` to build into another folder, for example
+`NEXT_DIST_DIR=.next-e2e pnpm check`. The build, the static-output check and Playwright all read the same variable.
 
 `next build` downloads the three typefaces at build time and serves them from the site itself, so the build needs
 internet access.
