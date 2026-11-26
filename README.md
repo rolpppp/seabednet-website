@@ -78,8 +78,12 @@ uv run --directory backend uvicorn app.main:app --port 8000   # backend on http:
 pnpm check                            # everything: types, lint, token checks, unit tests, build, Playwright + axe, backend tests
 ```
 
-`pnpm check` builds into `frontend/.next` by default. Set `NEXT_DIST_DIR` to build into another folder, for example
-`NEXT_DIST_DIR=.next-e2e pnpm check`. The build, the static-output check and Playwright all read the same variable.
+Every number on the site comes from `data/site_data.json`, written by `scripts/export_site_data.py` (feature 002).
+Until that file exists, a plain `next build` stops with "site_data.json not found", by design. `pnpm check`
+therefore builds with the test fixture instead (`pnpm --filter frontend build:e2e`, into `frontend/.next-e2e`), runs
+the static-output check and Playwright against that folder, and ends with `check-no-fixture`. Once 002 delivers real
+data, a real `pnpm --filter frontend build` followed by `pnpm --filter frontend check:no-fixture` joins `pnpm check`;
+it must pass before any deploy. `pnpm --filter frontend check:site-data` validates a data file on its own.
 
 `next build` downloads the three typefaces at build time and serves them from the site itself, so the build needs
 internet access.
