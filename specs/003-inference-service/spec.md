@@ -95,14 +95,15 @@ defence, when training has finished, so the GPU belongs to the site.
   (`/api/v1/*`, 010), so it allows no CORS origins. No authentication and no per-IP rate limiting: the site is never
   on a public address, and the queue cap (US4) is the only load limit.
 - **FR-014** Structured logs record job ids, timings and errors, never image contents.
-- **FR-015** Hosting is the lab PC (Ubuntu Server, RTX 4070 Ti). The API, the worker and the built frontend run there,
-  bound to `127.0.0.1`, and are started with one command for a recording session (the demo video); they are not
-  boot services and have no public address. Rolf opens the site from his laptop through an SSH port forward to the
-  frontend's port. Checkpoints are read from the lab PC's local disk. B0 stays loaded and is warmed with one inference
-  at start-up, so the first request gets full GPU speed.
+- **FR-015** Hosting: the API and the worker run on the lab PC (Ubuntu Server, RTX 4070 Ti), bound to `127.0.0.1`,
+  started with one command for a recording session (the demo video); they are not boot services and have no public
+  address. The built frontend runs on Rolf's laptop (MacBook) with `API_BASE_URL=http://127.0.0.1:8000`, and an SSH
+  port forward carries the laptop's port 8000 to the lab PC's API. Running the frontend on the lab PC as well stays
+  possible. Checkpoints are read from the lab PC's local disk. B0 stays loaded and is warmed with one inference at
+  start-up, so the first request gets full GPU speed.
 - **FR-016** `quickstart.md` (written with the plan) includes a recording checklist: confirm no training is running
-  (`nvidia-smi`), start the services, run the parity check, open the SSH port forward, and load the site in the
-  laptop's browser.
+  (`nvidia-smi`), start the API, run the parity check, open the SSH port forward from the laptop, start the laptop's
+  frontend build, and load the site in the laptop's browser.
 
 ## Key entities
 
