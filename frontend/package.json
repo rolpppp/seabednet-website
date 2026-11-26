@@ -14,7 +14,8 @@
     "gen:site-data-types": "node scripts/gen-site-data-types.mjs",
     "check:site-data": "node scripts/check-site-data.mjs",
     "check:no-fixture": "node scripts/check-no-fixture.mjs",
-    "build:e2e": "SITE_DATA_PATH=tests/fixtures/site_data.fixture.json SITE_DATA_ALLOW_FIXTURE=1 NEXT_DIST_DIR=.next-e2e next build",
+    "build:e2e": "API_BASE_URL=http://localhost:8001 SITE_DATA_PATH=tests/fixtures/site_data.fixture.json SITE_DATA_ALLOW_FIXTURE=1 NEXT_DIST_DIR=.next-e2e next build",
+    "mock:api": "node scripts/mock-api.mjs",
     "test:e2e": "NEXT_DIST_DIR=.next-e2e playwright test",
     "test:release": "RELEASE=1 playwright test about.release --project=prod",
     "check:frontend": "tsc --noEmit && eslint . && node scripts/check-tokens.mjs && node scripts/gen-site-data-types.mjs --check && vitest run && pnpm run build:e2e && NEXT_DIST_DIR=.next-e2e node scripts/check-static.mjs && NEXT_DIST_DIR=.next-e2e playwright test && NEXT_DIST_DIR=.next-e2e node scripts/check-no-fixture.mjs"

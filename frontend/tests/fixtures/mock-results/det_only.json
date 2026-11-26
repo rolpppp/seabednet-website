@@ -1,0 +1,97 @@
+{
+  "_marker": "MOCK-API-DO-NOT-SHIP",
+  "_note": "Invented shapes for the development mock (010 FR-017). Not a model output.",
+  "variant": "det_only",
+  "tta": false,
+  "image": {
+    "width": 640,
+    "height": 480,
+    "original_width": 640,
+    "original_height": 480,
+    "source": "upload"
+  },
+  "detections": [
+    {
+      "id": "d1",
+      "class_id": 1,
+      "class_name": "sea cucumber",
+      "score": 0.93,
+      "box": [116.7, 317.7, 104.9, 53.1]
+    },
+    {
+      "id": "d2",
+      "class_id": 2,
+      "class_name": "brittle star",
+      "score": 0.88,
+      "box": [405.6, 114.1, 89.3, 92.4]
+    },
+    {
+      "id": "d3",
+      "class_id": 3,
+      "class_name": "sea anemone",
+      "score": 0.84,
+      "box": [264.1, 193.1, 70.8, 70.8]
+    },
+    {
+      "id": "d4",
+      "class_id": 1,
+      "class_name": "sea cucumber",
+      "score": 0.8,
+      "box": [482, 355.3, 81.6, 51.2]
+    },
+    {
+      "id": "d5",
+      "class_id": 4,
+      "class_name": "crab",
+      "score": 0.77,
+      "box": [63.3, 109.5, 64.4, 46]
+    },
+    {
+      "id": "d6",
+      "class_id": 1,
+      "class_name": "sea cucumber",
+      "score": 0.56,
+      "box": [354.6, 399.4, 77.3, 28.8]
+    },
+    {
+      "id": "d7",
+      "class_id": 2,
+      "class_name": "brittle star",
+      "score": 0.45,
+      "box": [213.5, 57.8, 69.4, 70.2]
+    },
+    {
+      "id": "d8",
+      "class_id": 4,
+      "class_name": "crab",
+      "score": 0.3,
+      "box": [306.1, 312.6, 46.8, 35.8]
+    }
+  ],
+  "masks": [],
+  "counts": {
+    "sea cucumber": {
+      "boxes": 3,
+      "masks": 0
+    },
+    "brittle star": {
+      "boxes": 2,
+      "masks": 0
+    },
+    "sea anemone": {
+      "boxes": 1,
+      "masks": 0
+    },
+    "crab": {
+      "boxes": 2,
+      "masks": 0
+    }
+  },
+  "timing_ms": {
+    "preprocess": 12,
+    "model": 104,
+    "postprocess": 30,
+    "total": 146
+  },
+  "ground_truth": null
+}

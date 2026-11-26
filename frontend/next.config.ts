@@ -20,6 +20,14 @@ const nextConfig: NextConfig = {
     : ["tsx", "ts", "jsx", "js", "dev.tsx"],
   // FR-001: the Try it workspace became the predict page at /. permanent: true answers 308.
   redirects: async () => [{ source: "/try", destination: "/", permanent: true }],
+  // FR-005, FR-017: the browser calls /api/v1/* on the app origin and Next proxies it to the inference API, so no
+  // CORS and no third-party request. `next build` writes these into routes-manifest.json and `next start` serves them
+  // from there (tasks.md T003): API_BASE_URL is fixed by the build, and a new address needs a rebuild. Unset, there
+  // is no proxy and the page says the model isn't connected.
+  rewrites: async () => {
+    const base = process.env.API_BASE_URL?.trim().replace(/\/+$/, "");
+    return base ? [{ source: "/api/v1/:path*", destination: `${base}/api/v1/:path*` }] : [];
+  },
 };
 
 export default function config(phase: string): NextConfig {

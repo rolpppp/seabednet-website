@@ -31,6 +31,9 @@ afterEach(() => {
 
 const marker = ["FIXTURE", "DO", "NOT", "SHIP"].join("-");
 const runName = "FIXTURE_" + "B0_seed1";
+// 010 T043: the development mock of the inference API and its canned results.
+const mockMarker = ["MOCK", "API", "DO", "NOT", "SHIP"].join("-");
+const mockName = "mock" + "-api";
 
 describe("scanOutput", () => {
   test("finds the generator marker and fixture run names in any file", () => {
@@ -45,6 +48,19 @@ describe("scanOutput", () => {
       ".next/static/chunks/a.js",
     ]);
     expect(hits.map((h) => h.match).sort()).toEqual([marker, "FIXTURE_"].sort());
+  });
+
+  test("finds the mock API's marker and its name in any file (010 T043)", () => {
+    const root = tree({
+      ".next/server/app/index.html": `<script>{"_marker":"${mockMarker}"}</script>`,
+      ".next/static/chunks/b.js": `import("../scripts/${mockName}.mjs")`,
+      ".next/static/chunks/c.js": "var api='/api/v1/predict';",
+    });
+    const hits = scanOutput([path.join(root, ".next")]);
+    expect(hits.map((h) => `${path.relative(root, h.file)} ${h.match}`).sort()).toEqual([
+      `.next/server/app/index.html ${mockMarker}`,
+      `.next/static/chunks/b.js ${mockName}`,
+    ]);
   });
 
   test("passes on clean output and skips folders that don't exist", () => {
@@ -64,6 +80,21 @@ describe("scanSources", () => {
     expect(scanSources(root).map((h) => h.file.replace(`${root}${path.sep}`, "")).sort()).toEqual([
       "app/page.tsx",
       "lib/y.ts",
+    ]);
+  });
+
+  test("fails when app, components or lib reach the mock API or its canned results (010 T043)", () => {
+    const root = tree({
+      "app/(predict)/page.tsx": `import { createMockApi } from "../../scripts/${mockName}.mjs";`,
+      "components/predict/x.tsx": 'import r from "../../tests/fixtures/mock-results/b0.json";',
+      "lib/predict/api.ts": 'export const API_BASE = "/api/v1";',
+      "tests/unit/m.test.ts": `import "../../scripts/${mockName}.mjs";`,
+      "playwright.config.ts": `command: "node scripts/${mockName}.mjs"`,
+    });
+    const hits = scanSources(root).map((h) => `${h.file.replace(`${root}${path.sep}`, "")} ${h.match}`);
+    expect(hits.sort()).toEqual([
+      `app/(predict)/page.tsx scripts/${mockName}`,
+      "components/predict/x.tsx tests/fixtures",
     ]);
   });
 
@@ -87,6 +118,13 @@ describe("CLI", () => {
     const { status, output } = cli(root, ".next-e2e");
     expect(status).toBe(1);
     expect(output).toContain(path.join(".next-e2e", "server", "app", "results.html"));
+  });
+
+  test("exits 1 on the mock's marker in the build output", () => {
+    const root = tree({ ".next-e2e/server/app/index.html": mockMarker, "app/page.tsx": "" });
+    const { status, output } = cli(root, ".next-e2e");
+    expect(status).toBe(1);
+    expect(output).toContain(mockMarker);
   });
 
   test("exits 0 on a clean tree, reading NEXT_DIST_DIR (default .next)", () => {

@@ -2,6 +2,8 @@ import { defineConfig, devices } from "@playwright/test";
 
 const PROD_URL = "http://localhost:3000";
 const DEV_URL = "http://localhost:3100";
+// 010 FR-017: the contract v2 mock. build:e2e points API_BASE_URL at it, so /api/v1/* on the app reaches it.
+const MOCK_API_HEALTH = "http://localhost:8001/api/v1/health";
 
 // The build folder comes from NEXT_DIST_DIR (default .next); next.config.ts reads the same variable,
 // and the child processes below inherit it.
@@ -22,6 +24,13 @@ export default defineConfig({
     },
   ],
   webServer: [
+    {
+      command: "node scripts/mock-api.mjs",
+      url: MOCK_API_HEALTH,
+      env: { MOCK_API_PORT: "8001", MOCK_DELAY_MS: "300" },
+      reuseExistingServer: !process.env.CI,
+      timeout: 30_000,
+    },
     {
       command: "pnpm exec next start --port 3000",
       url: PROD_URL,
