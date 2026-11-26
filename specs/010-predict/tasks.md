@@ -134,17 +134,17 @@
   with one change: until 006 T012 exists, `load.ts` validates the schema and the fixture rule only, and 006 T012 adds
   the `assertResultsData` call (and U-10's guard half). Tick them in 006's tasks with "(done in 010)". If 006 did them,
   check they exist and skip — files: per 006 — satisfies: FR-012, C-Art. I.1, plan §6.3
-- [ ] T029 Regenerate the site-data types after T004; the drift check passes — files:
+- [x] T029 Regenerate the site-data types after T004; the drift check passes — files:
   `frontend/lib/site-data/types.generated.ts` — satisfies: plan §4.1
-- [ ] T030 Extend the fixture: the six predict variants (all `trained`, `menu_order` 1–6, draw flags per Key entities;
+- [x] T030 Extend the fixture: the six predict variants (all `trained`, `menu_order` 1–6, draw flags per Key entities;
   `det_only` with null `test_mask_ap` and `test_miou`; `seg_only` with null `test_box_ap`; one other variant with a
   null `test_miou` to exercise `.ph`); `classes` include the mock's class names with frequency ranks; 006's fixture
   markers on everything — files: `frontend/tests/fixtures/site_data.fixture.json` — satisfies: FR-012, FR-013
-- [ ] T031 Write failing tests for the model loader: keeps variants with `menu_order`, sorted; excludes progression
+- [x] T031 Write failing tests for the model loader: keeps variants with `menu_order`, sorted; excludes progression
   variants; maps `MetricRef` (path, value, runs, split, n); class → rank map; build error naming the JSON path when
   `b0` or `cnn_only` is missing — files: `frontend/tests/unit/predict-models.test.ts` — satisfies: FR-012, FR-013,
   plan §6.3
-- [ ] T032 Implement the model types and loader (`import "server-only"`) — files: `frontend/lib/predict/types.ts`,
+- [x] T032 Implement the model types and loader (`import "server-only"`) — files: `frontend/lib/predict/types.ts`,
   `frontend/lib/predict/models.server.ts` — satisfies: FR-012, FR-013
 - [ ] T033 `pnpm check` green; hand-over for phase C — files: none — satisfies: plan §9
 
@@ -393,3 +393,35 @@ under 150 KB for phase E's island (R4).
   focus check doesn't read it mid-transition.
 - T026 needed no edits: `a11y`, `budget` and `motion-focus` read `routes.ts` (updated in T017) and name no `/try` or
   `/lab`.
+
+**Phase C (2026-11-27).** Gate (`NEXT_DIST_DIR=.next-e2e pnpm check`) green: 223 unit (17 files); Playwright 102
+passed, 19 skipped; ruff clean, 2 pytest. 006 T003–T005, T007–T010, T013–T016, T018–T020, T028–T029 done here and
+ticked in 006 with "(done in 010)". `assertResultsData` (006 T012) is not called yet; `validate.ts` marks where it goes.
+- T028 and T033 left open for the same reason as T024/T027: 006 T017's `.env.example` half (the three variables
+  `SITE_DATA_PATH`, `SITE_DATA_ALLOW_FIXTURE`, `NEXT_DIST_DIR` with comments) can't be written, since the agent may not
+  read or edit `.env*`. `build:e2e` and `test:e2e` exist; 006 T017 stays open. Adding the variables also needs
+  `env-example.test.ts` to expect them (it lists exact names), so do it together with T024.
+- `server-only` can't be resolved outside Next's bundler (it isn't an npm dependency; Next aliases it). So the
+  read/parse/validate/refuse-fixture logic is `readSiteData()` in `validate.ts`, which `next.config.ts` (build phase)
+  and `scripts/check-site-data.mjs` call; `load.ts` (`import "server-only"`) adds memoising and deep freezing and is the
+  only entry for app code. Vitest aliases `server-only` to Next's empty module.
+- `lib/site-data` imports carry the `.ts` extension so Node's type stripping runs them from `scripts/*.mjs`;
+  `tsconfig.json` gained `allowImportingTsExtensions` (allowed with `noEmit`).
+- Ajv 2020 `strict: true` compiles the 002 schema as is (union types with `null` are allowed by strict mode).
+- New file not in 006's list: `lib/site-data/metric-paths.ts` (`MetricPath`, `NumberPath` derived from the generated
+  types, and `resolvePath()` for the trace test). `<Num>` takes `{ m, path }`, `{ value, field }` or
+  `{ derived: "rule", value }`; the last writes `data-derived` instead of `data-metric`. The rule's value is passed in,
+  since `config.ts` (006 T006) doesn't exist yet.
+- B-09 lives in `tests/unit/check-site-data.test.ts` (runs `next build` with `SITE_DATA_PATH=/nonexistent` into
+  `.next-b09`, expects non-zero, the message, and no folder), with the `check:site-data` exit-code cases.
+- `check-no-fixture` skips `<distDir>/cache` (build cache, not served). App code never spells out the fixture marker;
+  the loader detects a fixture by `generator_version` starting "FIXTURE".
+- Formatting choices for Rolf (006 Q1 still open): a delta that rounds to zero prints "0.0000" without a sign;
+  half-up rounds halves away from zero; a date is the date as written in the string (no time-zone conversion);
+  params print as "352 M" with a plain space.
+- Fixture class names are lower case ("sea cucumber", "brittle star", "sea anemone", "crab"); T035's canned results
+  must use the same spelling for the colour lookup. Variants are listed out of menu order so the sort is tested.
+- Watch for 006/phase E: T020 puts `check-no-fixture` against `.next-e2e` in the gate. It is clean now because no page
+  reads the data yet. Once `/` or `/results` renders fixture values (run names `FIXTURE_…`), `.next-e2e` will contain
+  the markers, as 006 T062(a) expects, and the gate will fail. Rolf needs to decide then whether the gate keeps only
+  the source half of the check for the e2e build.

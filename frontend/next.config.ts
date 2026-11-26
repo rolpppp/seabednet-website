@@ -1,6 +1,8 @@
 import path from "node:path";
 import type { NextConfig } from "next";
+import { PHASE_PRODUCTION_BUILD } from "next/constants";
 import { loadEnvConfig } from "@next/env";
+import { readSiteData } from "./lib/site-data/validate.ts";
 
 // The single .env lives at the repo root, one level above frontend/.
 loadEnvConfig(path.resolve(process.cwd(), ".."));
@@ -20,4 +22,9 @@ const nextConfig: NextConfig = {
   redirects: async () => [{ source: "/try", destination: "/", permanent: true }],
 };
 
-export default nextConfig;
+export default function config(phase: string): NextConfig {
+  // 006 FR-008: a missing, invalid or (outside build:e2e) fixture site_data.json stops `next build` before it
+  // compiles anything. The pages read the same file through lib/site-data/load.ts.
+  if (phase === PHASE_PRODUCTION_BUILD) readSiteData();
+  return nextConfig;
+}

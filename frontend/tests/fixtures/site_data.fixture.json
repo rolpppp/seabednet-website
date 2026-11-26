@@ -1,0 +1,950 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-11-25T08:00:00Z",
+  "generator_version": "FIXTURE-DO-NOT-SHIP",
+  "thesis_repo_commit": null,
+  "headline": {
+    "model": {
+      "id": "b0",
+      "name": "Final model (fixture)",
+      "config": "FIXTURE_CONFIG",
+      "params_m": 341.5
+    },
+    "box": {
+      "AP": {
+        "value": 0.6123,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "FIXTURE_B0_seed1",
+          "FIXTURE_B0_seed2",
+          "FIXTURE_B0_seed3"
+        ],
+        "sd": 0.0022,
+        "per_seed": [
+          0.6101,
+          0.6123,
+          0.6145
+        ],
+        "tta": false,
+        "source": {
+          "file": "fixture/results/b0_test_seeds.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "box.AP"
+        }
+      },
+      "AP50": {
+        "value": 0.841,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "FIXTURE_B0_seed1",
+          "FIXTURE_B0_seed2",
+          "FIXTURE_B0_seed3"
+        ],
+        "sd": 0.0018,
+        "per_seed": [
+          0.8392,
+          0.841,
+          0.8428
+        ],
+        "tta": false,
+        "source": {
+          "file": "fixture/results/b0_test_seeds.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "box.AP50"
+        }
+      },
+      "AP_S": {
+        "value": 0.553,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "FIXTURE_B0_seed1",
+          "FIXTURE_B0_seed2",
+          "FIXTURE_B0_seed3"
+        ],
+        "sd": 0.0019,
+        "per_seed": [
+          0.5511,
+          0.553,
+          0.5549
+        ],
+        "tta": false,
+        "source": {
+          "file": "fixture/results/b0_test_seeds.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "box.AP_S"
+        }
+      },
+      "AP_M": {
+        "value": 0.624,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "FIXTURE_B0_seed1",
+          "FIXTURE_B0_seed2",
+          "FIXTURE_B0_seed3"
+        ],
+        "sd": 0.0022,
+        "per_seed": [
+          0.6218,
+          0.624,
+          0.6262
+        ],
+        "tta": false,
+        "source": {
+          "file": "fixture/results/b0_test_seeds.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "box.AP_M"
+        }
+      },
+      "AP_L": {
+        "value": 0.681,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "FIXTURE_B0_seed1",
+          "FIXTURE_B0_seed2",
+          "FIXTURE_B0_seed3"
+        ],
+        "sd": 0.0023,
+        "per_seed": [
+          0.6787,
+          0.681,
+          0.6833
+        ],
+        "tta": false,
+        "source": {
+          "file": "fixture/results/b0_test_seeds.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "box.AP_L"
+        }
+      }
+    },
+    "mask": {
+      "AP": {
+        "value": 0.596,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "FIXTURE_B0_seed1",
+          "FIXTURE_B0_seed2",
+          "FIXTURE_B0_seed3"
+        ],
+        "sd": 0.0018,
+        "per_seed": [
+          0.5942,
+          0.596,
+          0.5978
+        ],
+        "tta": false,
+        "source": {
+          "file": "fixture/results/b0_test_seeds.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "mask.AP"
+        }
+      },
+      "AP50": {
+        "value": 0.823,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "FIXTURE_B0_seed1",
+          "FIXTURE_B0_seed2",
+          "FIXTURE_B0_seed3"
+        ],
+        "sd": 0.0019,
+        "per_seed": [
+          0.8211,
+          0.823,
+          0.8249
+        ],
+        "tta": false,
+        "source": {
+          "file": "fixture/results/b0_test_seeds.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "mask.AP50"
+        }
+      },
+      "AP_S": {
+        "value": 0.521,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "FIXTURE_B0_seed1",
+          "FIXTURE_B0_seed2",
+          "FIXTURE_B0_seed3"
+        ],
+        "sd": 0.0022,
+        "per_seed": [
+          0.5188,
+          0.521,
+          0.5232
+        ],
+        "tta": false,
+        "source": {
+          "file": "fixture/results/b0_test_seeds.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "mask.AP_S"
+        }
+      },
+      "AP_M": {
+        "value": 0.608,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "FIXTURE_B0_seed1",
+          "FIXTURE_B0_seed2",
+          "FIXTURE_B0_seed3"
+        ],
+        "sd": 0.0019,
+        "per_seed": [
+          0.6061,
+          0.608,
+          0.6099
+        ],
+        "tta": false,
+        "source": {
+          "file": "fixture/results/b0_test_seeds.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "mask.AP_M"
+        }
+      },
+      "AP_L": {
+        "value": 0.705,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "FIXTURE_B0_seed1",
+          "FIXTURE_B0_seed2",
+          "FIXTURE_B0_seed3"
+        ],
+        "sd": 0.0021,
+        "per_seed": [
+          0.7029,
+          0.705,
+          0.7071
+        ],
+        "tta": false,
+        "source": {
+          "file": "fixture/results/b0_test_seeds.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "mask.AP_L"
+        }
+      }
+    }
+  },
+  "tta": {
+    "box": {
+      "AP": {
+        "value": 0.6205,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "FIXTURE_B0_seed1",
+          "FIXTURE_B0_seed2",
+          "FIXTURE_B0_seed3"
+        ],
+        "sd": 0.0017,
+        "per_seed": [
+          0.6188,
+          0.6205,
+          0.6222
+        ],
+        "tta": true,
+        "source": {
+          "file": "fixture/results/b0_test_tta_flip.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "box.AP"
+        }
+      },
+      "AP50": {
+        "value": 0.8475,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "FIXTURE_B0_seed1",
+          "FIXTURE_B0_seed2",
+          "FIXTURE_B0_seed3"
+        ],
+        "sd": 0.0016,
+        "per_seed": [
+          0.8459,
+          0.8475,
+          0.8491
+        ],
+        "tta": true,
+        "source": {
+          "file": "fixture/results/b0_test_tta_flip.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "box.AP50"
+        }
+      }
+    },
+    "mask": {
+      "AP": {
+        "value": 0.6031,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "FIXTURE_B0_seed1",
+          "FIXTURE_B0_seed2",
+          "FIXTURE_B0_seed3"
+        ],
+        "sd": 0.0016,
+        "per_seed": [
+          0.6015,
+          0.6031,
+          0.6047
+        ],
+        "tta": true,
+        "source": {
+          "file": "fixture/results/b0_test_tta_flip.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "mask.AP"
+        }
+      },
+      "AP50": {
+        "value": 0.8302,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "FIXTURE_B0_seed1",
+          "FIXTURE_B0_seed2",
+          "FIXTURE_B0_seed3"
+        ],
+        "sd": 0.0014,
+        "per_seed": [
+          0.8288,
+          0.8302,
+          0.8316
+        ],
+        "tta": true,
+        "source": {
+          "file": "fixture/results/b0_test_tta_flip.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "mask.AP50"
+        }
+      }
+    }
+  },
+  "benchmarks": [
+    {
+      "benchmark": "RUOD",
+      "task": "box",
+      "protocol": "UDINO",
+      "ours": {
+        "value": 66.4,
+        "unit": "percent",
+        "split": "test",
+        "n": 1,
+        "runs": [
+          "FIXTURE_RUOD_run1"
+        ],
+        "source": {
+          "file": "fixture/results/sota_ruod.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "box.AP"
+        }
+      },
+      "ours_params_m": 341.5,
+      "best_published": {
+        "model": "FIXTURE-Net-A",
+        "value": 64.1,
+        "unit": "percent",
+        "params_m": 58,
+        "citation": "Fixture citation A, not a real paper."
+      },
+      "notes": "Fixture row: ours higher, percent unit."
+    },
+    {
+      "benchmark": "UIIS10K",
+      "task": "mask",
+      "protocol": "official",
+      "ours": {
+        "value": 0.392,
+        "unit": "fraction",
+        "split": "test",
+        "n": 1,
+        "runs": [
+          "FIXTURE_UIIS10K_run1"
+        ],
+        "source": {
+          "file": "fixture/results/sota_uiis10k.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "mask.AP"
+        }
+      },
+      "ours_params_m": 341.5,
+      "best_published": {
+        "model": "FIXTURE-Net-B",
+        "value": 0.415,
+        "unit": "fraction",
+        "params_m": 112,
+        "citation": "Fixture citation B, not a real paper."
+      },
+      "notes": "Fixture row: best published higher, fraction unit."
+    }
+  ],
+  "config_changes": [
+    {
+      "id": "baseline",
+      "change": "Fixture baseline",
+      "is_baseline": true,
+      "split": "test",
+      "n": 3,
+      "delta_box_ap": null,
+      "delta_mask_ap": null,
+      "reading": "baseline",
+      "source": {
+        "file": "fixture/results/config_changes.md",
+        "mtime": "2026-11-20T09:30:00Z",
+        "locator": "Fixture table, row 1"
+      }
+    },
+    {
+      "id": "fixture_improved",
+      "change": "Fixture change that improved",
+      "split": "test",
+      "n": 3,
+      "delta_box_ap": 0.0412,
+      "delta_mask_ap": 0.0365,
+      "reading": "improved",
+      "source": {
+        "file": "fixture/results/config_changes.md",
+        "mtime": "2026-11-20T09:30:00Z",
+        "locator": "Fixture table, row 2"
+      }
+    },
+    {
+      "id": "fixture_no_difference",
+      "change": "Fixture change with no detectable difference",
+      "split": "test",
+      "n": 3,
+      "delta_box_ap": 0.0041,
+      "delta_mask_ap": -0.0027,
+      "reading": "no_detectable_difference",
+      "source": {
+        "file": "fixture/results/config_changes.md",
+        "mtime": "2026-11-20T09:30:00Z",
+        "locator": "Fixture table, row 3"
+      }
+    },
+    {
+      "id": "dapft",
+      "change": "DAPFT",
+      "split": "test",
+      "n": null,
+      "delta_box_ap": null,
+      "delta_mask_ap": null,
+      "reading": "dropped",
+      "evidence": [
+        "F29",
+        "F33",
+        "F116",
+        "F121"
+      ],
+      "source": {
+        "file": "fixture/results/config_changes.md",
+        "mtime": "2026-11-20T09:30:00Z",
+        "locator": "Fixture table, row 4"
+      }
+    },
+    {
+      "id": "fixture_pending",
+      "change": "Fixture change pending export",
+      "split": "test",
+      "n": null,
+      "delta_box_ap": null,
+      "delta_mask_ap": null,
+      "reading": "pending_export",
+      "source": {
+        "file": "fixture/results/config_changes.md",
+        "mtime": "2026-11-20T09:30:00Z",
+        "locator": "Fixture table, row 5"
+      }
+    },
+    {
+      "id": "fixture_val",
+      "change": "Fixture change measured on val",
+      "split": "val",
+      "n": 3,
+      "delta_box_ap": -0.0318,
+      "delta_mask_ap": -0.0402,
+      "reading": "worse",
+      "source": {
+        "file": "fixture/results/config_changes.md",
+        "mtime": "2026-11-20T09:30:00Z",
+        "locator": "Fixture table, row 6"
+      }
+    },
+    {
+      "id": "fixture_single_run",
+      "change": "Fixture change with one run",
+      "split": "test",
+      "n": 1,
+      "delta_box_ap": -0.0356,
+      "delta_mask_ap": -0.0311,
+      "reading": "worse",
+      "source": {
+        "file": "fixture/results/config_changes.md",
+        "mtime": "2026-11-20T09:30:00Z",
+        "locator": "Fixture table, row 7"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "b0",
+      "name": "Final model",
+      "what_changed": "Fixture text, not from the thesis.",
+      "component": "fixture",
+      "status": "trained",
+      "checkpoint_id": "fixture-b0",
+      "test_box_ap": {
+        "value": 0.6123,
+        "unit": "fraction",
+        "split": "test",
+        "n": 1,
+        "runs": [
+          "FIXTURE_B0_run1"
+        ],
+        "source": {
+          "file": "fixture/results/variants_test.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "b0.box_ap"
+        }
+      },
+      "test_mask_ap": {
+        "value": 0.596,
+        "unit": "fraction",
+        "split": "test",
+        "n": 1,
+        "runs": [
+          "FIXTURE_B0_run1"
+        ],
+        "source": {
+          "file": "fixture/results/variants_test.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "b0.mask_ap"
+        }
+      },
+      "test_miou": {
+        "value": 0.6412,
+        "unit": "fraction",
+        "split": "test",
+        "n": 1,
+        "runs": [
+          "FIXTURE_B0_run1"
+        ],
+        "source": {
+          "file": "fixture/results/variants_test.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "b0.miou"
+        }
+      },
+      "group": null,
+      "description": "Multicolor input, hybrid CNN–ViT, boxes and outlines together.",
+      "draws_boxes": true,
+      "draws_masks": true,
+      "menu_order": 1
+    },
+    {
+      "id": "c2f_mdual",
+      "name": "Fixture progression step 1",
+      "what_changed": "Fixture text, not from the thesis.",
+      "component": "fixture",
+      "status": "trained",
+      "checkpoint_id": null,
+      "test_box_ap": {
+        "value": 0.5402,
+        "unit": "fraction",
+        "split": "test",
+        "n": 1,
+        "runs": [
+          "FIXTURE_C2F_MDUAL_run1"
+        ],
+        "source": {
+          "file": "fixture/results/variants_test.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "c2f_mdual.box_ap"
+        }
+      },
+      "test_mask_ap": {
+        "value": 0.5288,
+        "unit": "fraction",
+        "split": "test",
+        "n": 1,
+        "runs": [
+          "FIXTURE_C2F_MDUAL_run1"
+        ],
+        "source": {
+          "file": "fixture/results/variants_test.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "c2f_mdual.mask_ap"
+        }
+      },
+      "test_miou": null,
+      "menu_order": null
+    },
+    {
+      "id": "cnn_only",
+      "name": "CNN-only",
+      "what_changed": "Fixture text, not from the thesis.",
+      "component": "fixture",
+      "status": "trained",
+      "checkpoint_id": "fixture-cnn_only",
+      "test_box_ap": {
+        "value": 0.5512,
+        "unit": "fraction",
+        "split": "test",
+        "n": 1,
+        "runs": [
+          "FIXTURE_CNN_ONLY_run1"
+        ],
+        "source": {
+          "file": "fixture/results/variants_test.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "cnn_only.box_ap"
+        }
+      },
+      "test_mask_ap": {
+        "value": 0.5395,
+        "unit": "fraction",
+        "split": "test",
+        "n": 1,
+        "runs": [
+          "FIXTURE_CNN_ONLY_run1"
+        ],
+        "source": {
+          "file": "fixture/results/variants_test.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "cnn_only.mask_ap"
+        }
+      },
+      "test_miou": {
+        "value": 0.5843,
+        "unit": "fraction",
+        "split": "test",
+        "n": 1,
+        "runs": [
+          "FIXTURE_CNN_ONLY_run1"
+        ],
+        "source": {
+          "file": "fixture/results/variants_test.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "cnn_only.miou"
+        }
+      },
+      "group": "One branch only",
+      "description": "Only the ConvNeXt-T branch, without the ViT.",
+      "draws_boxes": true,
+      "draws_masks": true,
+      "menu_order": 3
+    },
+    {
+      "id": "rgb_only",
+      "name": "RGB-only",
+      "what_changed": "Fixture text, not from the thesis.",
+      "component": "fixture",
+      "status": "trained",
+      "checkpoint_id": "fixture-rgb_only",
+      "test_box_ap": {
+        "value": 0.5874,
+        "unit": "fraction",
+        "split": "test",
+        "n": 1,
+        "runs": [
+          "FIXTURE_RGB_ONLY_run1"
+        ],
+        "source": {
+          "file": "fixture/results/variants_test.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "rgb_only.box_ap"
+        }
+      },
+      "test_mask_ap": {
+        "value": 0.5731,
+        "unit": "fraction",
+        "split": "test",
+        "n": 1,
+        "runs": [
+          "FIXTURE_RGB_ONLY_run1"
+        ],
+        "source": {
+          "file": "fixture/results/variants_test.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "rgb_only.mask_ap"
+        }
+      },
+      "test_miou": {
+        "value": 0.6188,
+        "unit": "fraction",
+        "split": "test",
+        "n": 1,
+        "runs": [
+          "FIXTURE_RGB_ONLY_run1"
+        ],
+        "source": {
+          "file": "fixture/results/variants_test.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "rgb_only.miou"
+        }
+      },
+      "group": "Without multicolor input",
+      "description": "Sees only the plain photo, without the two color-corrected versions.",
+      "draws_boxes": true,
+      "draws_masks": true,
+      "menu_order": 2
+    },
+    {
+      "id": "c2f_vitb_cvxmos",
+      "name": "Fixture progression step 2",
+      "what_changed": "Fixture text, not from the thesis.",
+      "component": "fixture",
+      "status": "trained",
+      "checkpoint_id": null,
+      "test_box_ap": {
+        "value": 0.5713,
+        "unit": "fraction",
+        "split": "test",
+        "n": 1,
+        "runs": [
+          "FIXTURE_C2F_VITB_CVXMOS_run1"
+        ],
+        "source": {
+          "file": "fixture/results/variants_test.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "c2f_vitb_cvxmos.box_ap"
+        }
+      },
+      "test_mask_ap": {
+        "value": 0.5596,
+        "unit": "fraction",
+        "split": "test",
+        "n": 1,
+        "runs": [
+          "FIXTURE_C2F_VITB_CVXMOS_run1"
+        ],
+        "source": {
+          "file": "fixture/results/variants_test.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "c2f_vitb_cvxmos.mask_ap"
+        }
+      },
+      "test_miou": null,
+      "menu_order": null
+    },
+    {
+      "id": "seg_only",
+      "name": "Segmentation-only",
+      "what_changed": "Fixture text, not from the thesis.",
+      "component": "fixture",
+      "status": "trained",
+      "checkpoint_id": "fixture-seg_only",
+      "test_box_ap": null,
+      "test_mask_ap": {
+        "value": 0.5899,
+        "unit": "fraction",
+        "split": "test",
+        "n": 1,
+        "runs": [
+          "FIXTURE_SEG_ONLY_run1"
+        ],
+        "source": {
+          "file": "fixture/results/variants_test.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "seg_only.mask_ap"
+        }
+      },
+      "test_miou": {
+        "value": 0.6327,
+        "unit": "fraction",
+        "split": "test",
+        "n": 1,
+        "runs": [
+          "FIXTURE_SEG_ONLY_run1"
+        ],
+        "source": {
+          "file": "fixture/results/variants_test.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "seg_only.miou"
+        }
+      },
+      "group": "One task only",
+      "description": "Trained only to trace outlines. No boxes.",
+      "draws_boxes": false,
+      "draws_masks": true,
+      "menu_order": 6
+    },
+    {
+      "id": "vit_only",
+      "name": "ViT-only",
+      "what_changed": "Fixture text, not from the thesis.",
+      "component": "fixture",
+      "status": "trained",
+      "checkpoint_id": "fixture-vit_only",
+      "test_box_ap": {
+        "value": 0.5969,
+        "unit": "fraction",
+        "split": "test",
+        "n": 1,
+        "runs": [
+          "FIXTURE_VIT_ONLY_run1"
+        ],
+        "source": {
+          "file": "fixture/results/variants_test.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "vit_only.box_ap"
+        }
+      },
+      "test_mask_ap": {
+        "value": 0.5824,
+        "unit": "fraction",
+        "split": "test",
+        "n": 1,
+        "runs": [
+          "FIXTURE_VIT_ONLY_run1"
+        ],
+        "source": {
+          "file": "fixture/results/variants_test.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "vit_only.mask_ap"
+        }
+      },
+      "test_miou": null,
+      "group": "One branch only",
+      "description": "Only the DINOv2 ViT-L branch, without the CNN.",
+      "draws_boxes": true,
+      "draws_masks": true,
+      "menu_order": 4
+    },
+    {
+      "id": "vitb",
+      "name": "Fixture progression step 3",
+      "what_changed": "Fixture text, not from the thesis.",
+      "component": "fixture",
+      "status": "trained",
+      "checkpoint_id": null,
+      "test_box_ap": {
+        "value": 0.5921,
+        "unit": "fraction",
+        "split": "test",
+        "n": 1,
+        "runs": [
+          "FIXTURE_VITB_run1"
+        ],
+        "source": {
+          "file": "fixture/results/variants_test.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "vitb.box_ap"
+        }
+      },
+      "test_mask_ap": {
+        "value": 0.5787,
+        "unit": "fraction",
+        "split": "test",
+        "n": 1,
+        "runs": [
+          "FIXTURE_VITB_run1"
+        ],
+        "source": {
+          "file": "fixture/results/variants_test.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "vitb.mask_ap"
+        }
+      },
+      "test_miou": null,
+      "menu_order": null
+    },
+    {
+      "id": "det_only",
+      "name": "Detection-only",
+      "what_changed": "Fixture text, not from the thesis.",
+      "component": "fixture",
+      "status": "trained",
+      "checkpoint_id": "fixture-det_only",
+      "test_box_ap": {
+        "value": 0.6034,
+        "unit": "fraction",
+        "split": "test",
+        "n": 1,
+        "runs": [
+          "FIXTURE_DET_ONLY_run1"
+        ],
+        "source": {
+          "file": "fixture/results/variants_test.json",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "det_only.box_ap"
+        }
+      },
+      "test_mask_ap": null,
+      "test_miou": null,
+      "group": "One task only",
+      "description": "Trained only to draw boxes. No outlines.",
+      "draws_boxes": true,
+      "draws_masks": false,
+      "menu_order": 5
+    },
+    {
+      "id": "fixture_pending_variant",
+      "name": "Fixture pending variant",
+      "what_changed": "Fixture text, not from the thesis.",
+      "component": "fixture",
+      "status": "pending",
+      "checkpoint_id": null,
+      "test_box_ap": null,
+      "test_mask_ap": null,
+      "test_miou": null,
+      "menu_order": null
+    }
+  ],
+  "classes": [
+    {
+      "id": 1,
+      "name": "sea cucumber",
+      "frequency_rank": 1,
+      "instances": 1840,
+      "reviewed_fraction": 0.25
+    },
+    {
+      "id": 2,
+      "name": "brittle star",
+      "frequency_rank": 2,
+      "instances": 1215,
+      "reviewed_fraction": 0.25
+    },
+    {
+      "id": 3,
+      "name": "sea anemone",
+      "frequency_rank": 3,
+      "instances": 702,
+      "reviewed_fraction": null
+    },
+    {
+      "id": 4,
+      "name": "crab",
+      "frequency_rank": 4,
+      "instances": 318,
+      "reviewed_fraction": null
+    }
+  ],
+  "object_size": {
+    "bins": "COCO: S < 32^2, M < 96^2, L >= 96^2 px"
+  }
+}
