@@ -62,9 +62,9 @@ for example `001-foundation`.
    derivatives share alike). Rolf to confirm the site will meet those terms, then `SAMPLES_ENABLED=true`. Affects
    samples on the predict page (010, later) and 009.
 2. ~~Hosting~~ — resolved 2026-10-29: **the lab PC** (RTX 4070 Ti). The site is deployed for the final defence, when
-   training is over, so the GPU is dedicated to it. Still open: how visitors reach the lab PC (campus network only, or a
-   public address) — 003.
+   training is over, so the GPU is dedicated to it. Access resolved 2026-11-27: private, by SSH port forward (see 5).
 3. ~~Adviser's name~~ — resolved: John Paul T. Yusiong, PhD.
 4. ~~Upload retention~~ — resolved 2026-11-24: **deleted as soon as the result is sent**; the browser re-sends the photo
    when the visitor changes model (010 FR-016). Needs the matching change in 003 and constitution Art. VIII.1.
-5. **Public before the defence? Domain?** — deployment, after the MVP.
+5. ~~Public before the defence? Domain?~~ — resolved 2026-11-27: never public, no domain. The live site is only
+   needed to record the demo video; it runs on the lab PC and Rolf reaches it by SSH port forward (003 FR-015).

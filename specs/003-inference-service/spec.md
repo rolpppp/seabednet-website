@@ -91,13 +91,18 @@ defence, when training has finished, so the GPU belongs to the site.
 - **FR-012** `scripts/precompute.py` writes results for samples × trained variants × TTA to `data/precomputed/`
   (git-ignored) and is resumable. During development, while training may still be running, it refuses to start when
   the GPU is busy (C-Art. IV.8).
-- **FR-013** CORS allows only the configured frontend origin. No authentication; rate limiting per client IP.
+- **FR-013** The API listens on `127.0.0.1` only and is reached through the frontend's same-origin proxy
+  (`/api/v1/*`, 010), so it allows no CORS origins. No authentication and no per-IP rate limiting: the site is never
+  on a public address, and the queue cap (US4) is the only load limit.
 - **FR-014** Structured logs record job ids, timings and errors, never image contents.
-- **FR-015** Hosting is the lab PC: the API, the worker and the static frontend run there as services that start on
-  boot and restart on failure. Checkpoints are read from local disk. B0 stays loaded and is warmed with one inference at
-  start-up, so the first visitor gets full GPU speed.
-- **FR-016** `quickstart.md` (written with the plan) includes a deployment checklist: confirm no training is running
-  (`nvidia-smi`), start the services, run the parity check, and open the site from a second device.
+- **FR-015** Hosting is the lab PC (Ubuntu Server, RTX 4070 Ti). The API, the worker and the built frontend run there,
+  bound to `127.0.0.1`, and are started with one command for a recording session (the demo video); they are not
+  boot services and have no public address. Rolf opens the site from his laptop through an SSH port forward to the
+  frontend's port. Checkpoints are read from the lab PC's local disk. B0 stays loaded and is warmed with one inference
+  at start-up, so the first request gets full GPU speed.
+- **FR-016** `quickstart.md` (written with the plan) includes a recording checklist: confirm no training is running
+  (`nvidia-smi`), start the services, run the parity check, open the SSH port forward, and load the site in the
+  laptop's browser.
 
 ## Key entities
 
@@ -119,9 +124,10 @@ Video input, accounts, persistent galleries of user uploads, horizontal scaling,
 
 ## Open questions
 
-- [NEEDS CLARIFICATION: how visitors reach the lab PC — campus network only, or a public address (for example a
-  tunnel or a university-provided domain)? This decides HTTPS, CORS origins and rate limits.]
-- [NEEDS CLARIFICATION: should the site stay up after the defence, and on the same machine?]
+- ~~How visitors reach the lab PC~~ — resolved 2026-11-27: they don't. The live site is only needed to record the demo
+  video, so it stays private: services on `127.0.0.1`, reached from Rolf's laptop by an SSH port forward. No domain,
+  no tunnel, no HTTPS setup, no CORS origins, no per-IP rate limits (FR-013, FR-015).
+- ~~Should the site stay up after the defence~~ — resolved 2026-11-27: no; it runs only during recording sessions.
 - ~~Upload retention period~~ — resolved 2026-11-25: deleted as soon as the response is sent (C-Art. VIII.1 v1.2.0,
   010 FR-016).
 - [NEEDS CLARIFICATION: where checkpoints live for the service — read in place from `SEABEDNET_REPO`, or copied to a
