@@ -17,7 +17,8 @@ export const metadata: Metadata = {
   description: `${fullTitle}. ${thesis.bibtexType} by ${authorName}, ${thesis.institution}, ${thesis.year}.`,
 };
 
-const textLink = "text-foreground underline decoration-input underline-offset-4";
+// Links in prose: --accent text (DS 6.1), always underlined so they stand apart from the text without colour (DS 13).
+const textLink = "text-primary underline decoration-1 underline-offset-4 transition-control hover:text-primary-hover";
 const sectionClass = "flex flex-col gap-4";
 const h2Class = "text-h4 text-foreground";
 
@@ -75,13 +76,13 @@ export default function Page() {
     <article className="mx-auto flex w-full max-w-180 flex-col gap-12 pb-16">
       <header className="flex flex-col gap-2">
         <PageTitle>{thesis.title}</PageTitle>
-        <p className="-mt-6 font-serif text-h3 text-muted-foreground">{thesis.subtitle}</p>
+        <p className="-mt-6 text-h3 text-text-2">{thesis.subtitle}</p>
         <div className="mt-2 flex flex-col text-body">
           <p className="text-foreground">{authorName}</p>
-          <p className="text-muted-foreground">
+          <p className="text-text-2">
             {thesis.programme} · {thesis.institution} · {thesis.year}
           </p>
-          <p className="text-muted-foreground">Adviser: {thesis.adviser}</p>
+          <p className="text-text-2">Adviser: {thesis.adviser}</p>
         </div>
         <LinksRow />
       </header>

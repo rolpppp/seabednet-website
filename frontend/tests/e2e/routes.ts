@@ -1,1 +1,1 @@
-export const routes = ["/", "/try", "/results", "/about", "/explore", "/lab", "/this-does-not-exist"];
+export const routes = ["/", "/results", "/about", "/explore", "/this-does-not-exist"];

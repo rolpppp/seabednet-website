@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * DS 9.5. No card, no bordered wrapper. The wrapper is the scroll container, so it must be focusable and named
+ * DS 9.5. No card, no bordered wrapper. Header cells micro 500 in --text-3; a 1 px --text rule under the header. The wrapper is the scroll container, so it must be focusable and named
  * (axe: scrollable-region-focusable).
  */
 export function Table({ label, className, children, ...props }: Omit<ComponentProps<"table">, "aria-label"> & { label: string }) {
@@ -45,8 +45,8 @@ export function TableHead({ numeric, group, className, ...props }: HeadProps) {
       data-group={group ? "true" : undefined}
       scope={group ? "colgroup" : "col"}
       className={cn(
-        "whitespace-nowrap px-2 py-2 text-left align-bottom font-medium text-foreground",
-        numeric && "text-right tabular-nums",
+        "whitespace-nowrap px-2 py-2 text-left align-bottom text-micro font-medium text-muted-foreground",
+        numeric && "text-right num",
         group && "border-b border-foreground text-center text-muted-foreground",
         className,
       )}
@@ -57,7 +57,7 @@ export function TableHead({ numeric, group, className, ...props }: HeadProps) {
 
 type CellProps = ComponentProps<"td"> & { numeric?: boolean; muted?: boolean; strong?: boolean };
 
-/** `muted` is for test-time-augmentation values; `strong` is for the winning or important value. */
+/** `muted` is for test-time-augmentation values (--text-2); `strong` (600) is for the winning or important value. */
 export function TableCell({ numeric, muted, strong, className, ...props }: CellProps) {
   return (
     <td
@@ -67,8 +67,8 @@ export function TableCell({ numeric, muted, strong, className, ...props }: CellP
       data-strong={strong ? "true" : undefined}
       className={cn(
         "px-2 py-2 align-top text-foreground",
-        numeric && "text-right text-data",
-        muted && "text-muted-foreground",
+        numeric && "text-right num",
+        muted && "text-text-2",
         strong && "font-semibold",
         className,
       )}

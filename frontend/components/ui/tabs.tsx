@@ -28,7 +28,7 @@ function TabsTrigger({ className, ...props }: ComponentProps<typeof TabsPrimitiv
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        "-mb-px inline-flex h-10 items-center whitespace-nowrap border-b-2 border-transparent text-small font-medium text-muted-foreground",
+        "-mb-px inline-flex h-10 items-center whitespace-nowrap border-b-2 border-transparent text-small font-medium text-text-2 transition-control",
         "pointer-coarse:min-h-11 hover:text-foreground disabled:pointer-events-none disabled:text-muted-foreground",
         "data-[state=active]:border-primary data-[state=active]:text-foreground",
         className,

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { NAV_END_ITEMS, NAV_ITEMS, SITE_NAME } from "@/lib/site";
+import { NAV_END_ITEMS, NAV_ITEMS, SITE_NAME, WORDMARK_HREF } from "@/lib/site";
 import { LensMark } from "./lens-mark";
 import { NavLinks, NavMenu } from "./nav-links";
 
@@ -9,7 +9,8 @@ export function SiteNav() {
   return (
     <header className="@container relative border-b border-border">
       <div className={gutter}>
-        <Link href="/" className="inline-flex items-center gap-2 py-3 text-[15px] font-semibold text-foreground">
+        {/* DS 9.13: wordmark 600, 15 px, to the predict page. */}
+        <Link href={WORDMARK_HREF} className="inline-flex items-center gap-2 py-3 text-body font-semibold text-foreground">
           <LensMark />
           {SITE_NAME}
         </Link>

@@ -78,7 +78,7 @@ export function CitationBlock({ bibtex }: { bibtex: string }) {
           {LABEL[mode]}
         </Button>
       </div>
-      <pre className="rounded-control bg-muted p-4 font-mono text-code whitespace-pre-wrap text-foreground [overflow-wrap:anywhere]">
+      <pre className="rounded-control bg-secondary p-4 text-code-block whitespace-pre-wrap text-foreground [overflow-wrap:anywhere]">
         <code ref={codeRef}>{bibtex}</code>
       </pre>
       <span role="status" className="sr-only">

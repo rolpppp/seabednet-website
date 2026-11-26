@@ -2,20 +2,26 @@ import { expect, test, type Page } from "@playwright/test";
 
 const isDev = () => test.info().project.name === "dev";
 
-/** DS section 5.1 (size / line height in px) and the reductions below 640 px container width. */
+/** DS v5 section 5.1 (size / line height in px) and the reductions below 720 px (count 34, h1 30, h2 22). */
 const TYPE_SCALE: Record<string, { size: number; lh: number; small?: { size: number; lh: number } }> = {
-  display: { size: 48, lh: 56, small: { size: 36, lh: 44 } },
-  h1: { size: 36, lh: 44, small: { size: 28, lh: 36 } },
-  h2: { size: 28, lh: 36 },
-  h3: { size: 21, lh: 28 },
+  count: { size: 44, lh: 44, small: { size: 34, lh: 34 } },
+  h1: { size: 36, lh: 40, small: { size: 30, lh: 32 } },
+  title: { size: 30, lh: 32 },
+  h2: { size: 26, lh: 30, small: { size: 22, lh: 26 } },
+  h3: { size: 22, lh: 26 },
   h4: { size: 17, lh: 24 },
-  body: { size: 16, lh: 25 },
+  lead: { size: 16, lh: 24 },
+  body: { size: 15, lh: 23 },
   "body-long": { size: 17, lh: 28 },
   small: { size: 14, lh: 20 },
-  caption: { size: 12, lh: 17 },
-  data: { size: 14, lh: 20 },
-  code: { size: 13, lh: 19 },
+  caption: { size: 13, lh: 20 },
+  micro: { size: 12, lh: 17 },
+  code: { size: 12, lh: 18 },
+  "code-block": { size: 13, lh: 19 },
 };
+
+/** True when a computed box-shadow draws nothing: "none", or only fully transparent layers (Tailwind's shadow-none). */
+const noShadow = (s: string) => s === "none" || s.split(/,(?![^(]*\))/).every((layer) => /rgba\(\d+, \d+, \d+, 0\)/.test(layer));
 
 async function typeMetrics(page: Page, name: string) {
   return page.locator(`[data-type="${name}"]`).evaluate((el) => {
@@ -44,30 +50,45 @@ test.describe("/design (dev)", () => {
     expect(res?.status()).toBe(200);
     await expect(page.locator("h1")).toHaveCount(1);
     for (const demo of [
-      "btn-primary", "btn-secondary", "btn-text", "btn-sm", "btn-arrow", "btn-disabled",
+      "btn-primary", "btn-well", "btn-text", "btn-sm", "btn-arrow", "btn-disabled",
       "input", "input-disabled",
       "badge-ready", "badge-processing", "badge-failed", "badge-neutral", "badge-null",
       "pending", "pending-disabled", "source-line", "collapsible", "slider", "switch", "switch-on",
-      "image-well", "swipe-compare",
+      "image-well", "image-well-elevated", "swipe-compare", "side",
     ]) {
       await expect(page.locator(`[data-demo="${demo}"]`).first(), demo).toBeAttached();
     }
     await expect(page.getByRole("tablist")).not.toHaveCount(0);
     await expect(page.getByRole("region", { name: "Example table" })).toBeVisible();
     await expect(page.locator("[data-swatch]").first()).toBeVisible();
-    await expect(page.locator(".ws").first()).toBeAttached();
+    await expect(page.locator("[data-class-swatch]")).toHaveCount(20);
+    await expect(page.locator("[data-cb-swatch]")).toHaveCount(8);
+    await expect(page.locator(".ws")).toHaveCount(0);
   });
 
-  test("no box-shadow on buttons and card-like surfaces", async ({ page }) => {
+  test("radii match DS 7", async ({ page }) => {
     await page.goto("/design");
+    for (const [name, px] of [["tag", 7], ["item", 9], ["control", 12], ["menu", 14], ["well", 18]] as const) {
+      const r = await page.locator(`[data-radius="${name}"]`).evaluate((e) => getComputedStyle(e).borderTopLeftRadius);
+      expect(r, name).toBe(`${px}px`);
+    }
+  });
+
+  test("only the primary button, the predict well and floating things carry a shadow (DS 7)", async ({ page }) => {
+    await page.goto("/design");
+    expect(noShadow(await page.locator('[data-demo="btn-primary"]').evaluate((e) => getComputedStyle(e).boxShadow))).toBe(false);
+    expect(
+      noShadow(await page.locator('[data-demo="image-well-elevated"] [data-slot="image-well"]').evaluate((e) => getComputedStyle(e).boxShadow)),
+    ).toBe(false);
     const selectors = [
-      '[data-demo^="btn-"]', '[data-demo="input"]', '[data-demo^="badge-"]',
-      '[data-demo="image-well"]', '[data-demo="collapsible"]', '[role="tablist"]', '[role="region"]',
+      '[data-demo="btn-disabled"]', '[data-demo="btn-text"]', '[data-demo="btn-sm"]', '[data-demo="btn-arrow"]',
+      '[data-demo="btn-well"]', '[data-demo="input"]', '[data-demo^="badge-"]', '[data-demo="image-well"] [data-slot="image-well"]',
+      '[data-demo="collapsible"]', '[role="tablist"]', '[role="region"]',
     ];
     for (const sel of selectors) {
       const shadows = await page.locator(sel).evaluateAll((els) => els.map((e) => getComputedStyle(e).boxShadow));
       expect(shadows.length, sel).toBeGreaterThan(0);
-      for (const s of shadows) expect(s, sel).toBe("none");
+      for (const s of shadows) expect(noShadow(s), `${sel}: ${s}`).toBe(true);
     }
   });
 
@@ -117,7 +138,7 @@ test.describe("/design (dev)", () => {
     }
   });
 
-  test("display and h1 reduce below 640 px", async ({ page }) => {
+  test("count, h1 and h2 reduce below 720 px", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto("/design");
     for (const [name, t] of Object.entries(TYPE_SCALE)) {

@@ -1,27 +1,19 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Source_Serif_4 } from "next/font/google";
-import localFont from "next/font/local";
+import { Host_Grotesk, JetBrains_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 
-// Local file, not Google's subset: Google's Inter drops the cv11 and ss01 features (tasks T025).
-const inter = localFont({
-  src: "./fonts/InterVariable.woff2",
-  weight: "100 900",
-  display: "swap",
-  variable: "--font-inter",
-});
-
-const sourceSerif = Source_Serif_4({
+// DS 5: one sans family for everything and a mono for file names and IDs. Both are downloaded at build time and
+// served from the app origin; nothing is fetched from Google at runtime (C-Art. III.3).
+const hostGrotesk = Host_Grotesk({
   subsets: ["latin"],
-  axes: ["opsz"],
   display: "swap",
-  variable: "--font-source-serif",
+  variable: "--font-host-grotesk",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: "400",
   display: "swap",
   variable: "--font-jetbrains-mono",
 });
@@ -36,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${sourceSerif.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${hostGrotesk.variable} ${jetbrainsMono.variable}`}>
       <body>
         <a
           href="#main"

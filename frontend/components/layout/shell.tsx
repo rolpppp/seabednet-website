@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 import { SiteFooter } from "./site-footer";
 import { SiteNav } from "./site-nav";
 
-/** Shared page shell: nav, <main id="main"> and footer in a flex column. Internal to the two layouts. */
+/** Reading-page shell: nav, <main id="main"> and footer in a flex column (DS 9.13). The predict page has none of these. */
 export function Shell({ children, width = "prose" }: { children: ReactNode; width?: "prose" | "wide" }) {
   return (
     <div className="flex min-h-dvh flex-col">

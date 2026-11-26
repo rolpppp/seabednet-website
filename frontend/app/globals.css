@@ -2,135 +2,258 @@
 
 /*
   SeaBed Lens tokens. The only place a colour, radius, shadow, duration or easing value is written.
-  Values are transcribed from docs/design-system.md (DS) sections 5.1, 6, 7, 12 and 15.
-  Raw palette = --ds-* (DS names with a prefix, plan R1). Semantic layer = shadcn names (DS section 15),
-  defined only as var() references so the dark theme and the workspace share one set of values (DS section 6.2).
+  Values are transcribed from docs/design-system.md v5 (DS) sections 5.1, 6, 7, 8, 9, 12 and 15.
+  Raw palette = --ds-* (DS names with a prefix). Semantic layer = shadcn names (DS 15), defined only as var()
+  references, so .side (the navy sidebar) and the dark reading theme share one set of values (DS 6.2).
 */
 
 :root {
   color-scheme: light dark;
 
-  /* DS 6.1 light */
-  --ds-bg: #F7F8F6;
+  /* DS 6.1 light: work area and reading surfaces */
+  --ds-bg: #F6F8F9;
   --ds-surface: #FFFFFF;
-  --ds-subtle: #EEF1F0;
-  --ds-border: #D9DEDC;
-  --ds-text: #17211F;
-  --ds-text-2: #66716D;
-  --ds-muted: #8A9591;
-  --ds-ocean: #087E8B;
-  --ds-ocean-hover: #05616A;
-  --ds-ocean-soft: #E3F2F3;
-  --ds-amber: #E7A93B;
-  --ds-amber-soft: #FFF3D8;
-  --ds-success: #23845B;
-  --ds-error: #C94B4B;
-  --ds-info: #3D7FC4;
-  --ds-on-ocean: #FFFFFF;
+  --ds-subtle: #F1F5F7;
+  --ds-track: #E8EDF0;
+  --ds-border: #E3E9EC;
+  --ds-control-border: #DCE3E7;
+  --ds-control-border-hover: #B9C7CE;
+  --ds-text: #13202A;
+  --ds-text-2: #4A5861;
+  --ds-text-3: #5E6B73;
+  --ds-accent: #086288;
+  --ds-accent-hover: #064E6C;
+  --ds-accent-soft: #EAF2F5;
+  --ds-on-accent: #FFFFFF;
+  --ds-meter: #2F6F8C;
+  --ds-meter-unsure: #A9B7BF;
+  --ds-found: #0E6B3E;
+  --ds-worse: #9A3B2E;
+  --ds-notice-bg: #FFF3D4;
+  --ds-notice-text: #5C4300;
 
-  /* DS 6.2 dark workspace */
-  --ds-ws-bg: #0B1516;
-  --ds-ws-surface: #101D1E;
-  --ds-ws-subtle: #172526;
-  --ds-ws-border: #263536;
-  --ds-ws-text: #E9EFED;
-  --ds-ws-text-2: #9AA8A5;
-  --ds-ws-muted: #74827E;
-  --ds-ws-ocean: #55B8C0;
-  --ds-ws-ocean-soft: #183638;
-  --ds-ws-amber: #EAB45D;
-  --ds-ws-on-ocean: #0B1516;
+  /* DS 6.2 navy: the sidebar and the dark reading theme (cue-hover is DS 15's navy --primary-hover) */
+  --ds-side-bg: #0A1E29;
+  --ds-side-surface: #0F2531;
+  --ds-side-subtle: #132C39;
+  --ds-side-border: #1F3946;
+  --ds-side-heading: #F3F7F9;
+  --ds-side-text: #E6EEF2;
+  --ds-side-text-2: #C3D1D8;
+  --ds-side-text-3: #8FA5B1;
+  --ds-side-done: #163241;
+  --ds-side-ring: #33505F;
+  --ds-cue: #7ED0E0;
+  --ds-cue-hover: #A6E0EB;
+
+  /* DS 6.2 image well and chrome on the image */
   --ds-well: #17191B;
+  --ds-well-hover: #1E2124;
+  --ds-chrome: rgb(6 18 26 / .78);
+  --ds-chrome-text: #EEF4F6;
+  --ds-chrome-text-2: #9DB0BA;
+  --ds-chrome-active: rgb(233 241 244 / .16);
+  --ds-halo: #06121A;
+  --ds-on-well: #F3F7F9;
+  --ds-well-button: #E9F1F4;
+  --ds-well-button-hover: #FFFFFF;
+
+  /* DS 9.3, 9.11, 9.14: component values written in those sections */
+  --ds-accent-ring: rgb(8 98 136 / .12);
+  --ds-divider-edge: rgb(6 18 26 / .25);
+  --ds-drop-circle: rgb(126 208 224 / .1);
+  --ds-drop-icon: #BFE9F1;
+  --ds-drop-edge: rgb(233 241 244 / .16);
+  --ds-drop-edge-active: rgb(126 208 224 / .9);
+  --ds-replace-edge: rgb(233 241 244 / .6);
+
+  /* DS 8 overlay palette: default 20, then the colour-blind preset */
+  --ds-class-1: #FF7A6B;
+  --ds-class-2: #FFD25C;
+  --ds-class-3: #5CE1A0;
+  --ds-class-4: #FF9F43;
+  --ds-class-5: #C89BFF;
+  --ds-class-6: #FF86C8;
+  --ds-class-7: #B6F05A;
+  --ds-class-8: #6FD3FF;
+  --ds-class-9: #F25F8B;
+  --ds-class-10: #E8E06A;
+  --ds-class-11: #9AA8FF;
+  --ds-class-12: #FFB3A0;
+  --ds-class-13: #4FE3E3;
+  --ds-class-14: #D7A6FF;
+  --ds-class-15: #FFC28A;
+  --ds-class-16: #A6F0C6;
+  --ds-class-17: #FF6FE0;
+  --ds-class-18: #F5F5A3;
+  --ds-class-19: #8FE36B;
+  --ds-class-20: #FFA8E0;
+  --ds-cb-1: #F5A623;
+  --ds-cb-2: #5DB8F0;
+  --ds-cb-3: #2FC59A;
+  --ds-cb-4: #F2E35C;
+  --ds-cb-5: #4F9BE0;
+  --ds-cb-6: #F07D3C;
+  --ds-cb-7: #E58BC2;
+  --ds-cb-8: #FFFFFF;
 
   /* DS 7 shape and shadow */
-  --ds-radius-tag: 5px;
-  --ds-radius-control: 7px;
-  --ds-radius-card: 10px;
-  --ds-radius-well: 12px;
-  --ds-pop-shadow: 0 1px 2px rgb(23 33 31/.06), 0 8px 24px rgb(23 33 31/.12);
-  --ds-pop-shadow-ws: 0 8px 24px rgb(0 0 0/.45);
+  --ds-r-tag: 7px;
+  --ds-r-item: 9px;
+  --ds-r-control: 12px;
+  --ds-r-menu: 14px;
+  --ds-r-well: 18px;
+  --ds-well-shadow: 0 1px 2px rgb(10 30 41/.08), 0 28px 56px -24px rgb(10 30 41/.45);
+  --ds-pop-shadow: 0 1px 2px rgb(10 30 41/.05), 0 16px 40px -16px rgb(10 30 41/.28);
+  --ds-raise: 0 1px 2px rgb(10 30 41/.1), 0 2px 8px -2px rgb(10 30 41/.08);
+  --ds-button-shadow: 0 1px 2px rgb(6 78 108/.18);
+  --ds-button-shadow-hover: 0 1px 2px rgb(6 78 108/.2), 0 10px 24px -10px rgb(6 78 108/.55);
+  --ds-handle-shadow: 0 2px 6px rgb(6 18 26/.35), 0 10px 24px -8px rgb(6 18 26/.5);
 
-  /* DS 12 motion */
+  /* DS 12 motion: easings and the named durations */
   --ds-ease-out: cubic-bezier(0.23,1,0.32,1);
-  --ds-ease-drawer: cubic-bezier(0.32,0.72,0,1);
+  --ds-ease-expo: cubic-bezier(0.16,1,0.3,1);
+  --ds-ease-trace: cubic-bezier(0.65,0,0.35,1);
   --ds-d-press: 120ms;
   --ds-d-micro: 160ms;
   --ds-d-ui: 220ms;
-  --ds-d-sheet: 360ms;
+  --ds-d-menu: 240ms;
+  --ds-d-reveal: 360ms;
+  --ds-d-enter: 520ms;
+  --ds-d-focus: 720ms;
+  --ds-d-trace: 760ms;
+  /* DS 12 table: the other durations it names */
+  --ds-d-status: 200ms;
+  --ds-d-chevron: 260ms;
+  --ds-d-chrome: 300ms;
+  --ds-d-drag: 320ms;
+  --ds-d-fill: 420ms;
+  --ds-d-heading: 560ms;
+  --ds-d-split: 640ms;
+  --ds-d-breathe: 1.2s;
+  --ds-d-skeleton: 1.8s;
+  /* DS 12 result stagger: 90 ms per find from 80 ms; phase offsets after the trace */
+  --ds-d-stagger: 90ms;
+  --ds-d-stagger-start: 80ms;
+  --ds-d-fill-offset: 420ms;
+  --ds-d-box-offset: 520ms;
+  --ds-d-box-only-offset: 120ms;
+  --ds-d-tag-offset: 620ms;
+  --ds-d-chrome-delay: 900ms;
 
   /* Semantic layer, light (DS 15) */
   --background: var(--ds-bg);
   --foreground: var(--ds-text);
   --card: var(--ds-surface);
   --popover: var(--ds-surface);
-  --primary: var(--ds-ocean);
-  --primary-foreground: var(--ds-on-ocean);
-  --ring: var(--ds-ocean);
+  --primary: var(--ds-accent);
+  --primary-hover: var(--ds-accent-hover);
+  --primary-foreground: var(--ds-on-accent);
+  --ring: var(--ds-accent);
   --secondary: var(--ds-subtle);
-  --muted: var(--ds-subtle);
-  --muted-foreground: var(--ds-text-2);
-  --accent: var(--ds-subtle);
+  --muted: var(--ds-track);
+  --muted-foreground: var(--ds-text-3);
+  --text-2: var(--ds-text-2);
+  --accent: var(--ds-accent-soft);
+  --accent-foreground: var(--ds-text);
   --border: var(--ds-border);
-  --input: var(--ds-muted);
-  --destructive: var(--ds-error);
-  --radius: var(--ds-radius-control);
-  --warning: var(--ds-amber);
-  --success: var(--ds-success);
-  --info: var(--ds-info);
-  --chart-1: var(--ds-ocean);
-  --chart-2: var(--ds-text);
+  --input: var(--ds-control-border);
+  --input-hover: var(--ds-control-border-hover);
+  --radius: var(--ds-r-control);
+  --meter: var(--ds-meter);
+  --meter-unsure: var(--ds-meter-unsure);
+  --found: var(--ds-found);
+  --worse: var(--ds-worse);
+  --notice: var(--ds-notice-bg);
+  --notice-foreground: var(--ds-notice-text);
   --well: var(--ds-well);
-  /* DS-only roles with no shadcn name */
-  --ocean-soft: var(--ds-ocean-soft);
-  --amber-soft: var(--ds-amber-soft);
-  --pop-shadow: var(--ds-pop-shadow);
+  --well-hover: var(--ds-well-hover);
+  --chrome: var(--ds-chrome);
+  --chrome-foreground: var(--ds-chrome-text);
+  --chrome-muted: var(--ds-chrome-text-2);
+  --halo: var(--ds-halo);
+  --on-well: var(--ds-on-well);
+  --cue: var(--ds-cue);
 }
 
-/* Dark reading theme (system preference) reuses the workspace values (DS 6.2). */
+/* Dark reading theme (system preference) reuses the sidebar's navy values (DS 6.2, 15). The predict page opts out. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: var(--ds-ws-bg);
-    --foreground: var(--ds-ws-text);
-    --card: var(--ds-ws-surface);
-    --popover: var(--ds-ws-surface);
-    --primary: var(--ds-ws-ocean);
-    --primary-foreground: var(--ds-ws-on-ocean);
-    --ring: var(--ds-ws-ocean);
-    --secondary: var(--ds-ws-subtle);
-    --muted: var(--ds-ws-subtle);
-    --muted-foreground: var(--ds-ws-text-2);
-    --accent: var(--ds-ws-subtle);
-    --border: var(--ds-ws-border);
-    --input: var(--ds-ws-muted);
-    --warning: var(--ds-ws-amber);
-    --well: var(--ds-well);
-    --ocean-soft: var(--ds-ws-ocean-soft);
-    --pop-shadow: var(--ds-pop-shadow-ws);
+  :root:not(.force-light) {
+    --background: var(--ds-side-bg);
+    --foreground: var(--ds-side-text);
+    --card: var(--ds-side-surface);
+    --popover: var(--ds-side-surface);
+    --primary: var(--ds-cue);
+    --primary-hover: var(--ds-cue-hover);
+    --primary-foreground: var(--ds-side-bg);
+    --ring: var(--ds-cue);
+    --secondary: var(--ds-side-subtle);
+    --muted: var(--ds-side-subtle);
+    --muted-foreground: var(--ds-side-text-3);
+    --text-2: var(--ds-side-text-2);
+    --accent: var(--ds-side-done);
+    --accent-foreground: var(--ds-side-text);
+    --border: var(--ds-side-border);
+    --input: var(--ds-side-ring);
   }
 }
 
-/* Workspace: dark in both themes. Same names, same values as the dark block above. */
-.ws {
-  color-scheme: dark;
-  --background: var(--ds-ws-bg);
-  --foreground: var(--ds-ws-text);
-  --card: var(--ds-ws-surface);
-  --popover: var(--ds-ws-surface);
-  --primary: var(--ds-ws-ocean);
-  --primary-foreground: var(--ds-ws-on-ocean);
-  --ring: var(--ds-ws-ocean);
-  --secondary: var(--ds-ws-subtle);
-  --muted: var(--ds-ws-subtle);
-  --muted-foreground: var(--ds-ws-text-2);
-  --accent: var(--ds-ws-subtle);
-  --border: var(--ds-ws-border);
-  --input: var(--ds-ws-muted);
-  --warning: var(--ds-ws-amber);
-  --well: var(--ds-well);
-  --ocean-soft: var(--ds-ws-ocean-soft);
-  --pop-shadow: var(--ds-pop-shadow-ws);
+/* The predict page's wrapper: light in both system themes (FR-022, DS 16.5). Same names, the light values. */
+.force-light {
+  color-scheme: light;
+  --background: var(--ds-bg);
+  --foreground: var(--ds-text);
+  --card: var(--ds-surface);
+  --popover: var(--ds-surface);
+  --primary: var(--ds-accent);
+  --primary-hover: var(--ds-accent-hover);
+  --primary-foreground: var(--ds-on-accent);
+  --ring: var(--ds-accent);
+  --secondary: var(--ds-subtle);
+  --muted: var(--ds-track);
+  --muted-foreground: var(--ds-text-3);
+  --text-2: var(--ds-text-2);
+  --accent: var(--ds-accent-soft);
+  --accent-foreground: var(--ds-text);
+  --border: var(--ds-border);
+  --input: var(--ds-control-border);
   background-color: var(--background);
   color: var(--foreground);
+}
+
+/* Where supported, the whole document behind the predict page stays light too (overscroll, scrollbars). */
+:root:has(.force-light) {
+  color-scheme: light;
+  --background: var(--ds-bg);
+  --foreground: var(--ds-text);
+}
+
+/* The navy sidebar, in both themes. Same names, same values as the dark reading theme above. */
+.side {
+  color-scheme: dark;
+  --background: var(--ds-side-bg);
+  --foreground: var(--ds-side-text);
+  --card: var(--ds-side-surface);
+  --popover: var(--ds-side-surface);
+  --primary: var(--ds-cue);
+  --primary-hover: var(--ds-cue-hover);
+  --primary-foreground: var(--ds-side-bg);
+  --ring: var(--ds-cue);
+  --secondary: var(--ds-side-subtle);
+  --muted: var(--ds-side-subtle);
+  --muted-foreground: var(--ds-side-text-3);
+  --text-2: var(--ds-side-text-2);
+  --accent: var(--ds-side-done);
+  --accent-foreground: var(--ds-side-text);
+  --border: var(--ds-side-border);
+  --input: var(--ds-side-ring);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* On the image the focus ring is the cue colour (DS 13, plan 6.12). */
+.on-image {
+  --ring: var(--ds-cue);
 }
 
 @theme inline {
@@ -139,39 +262,59 @@
   --color-card: var(--card);
   --color-popover: var(--popover);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-ring: var(--ring);
   --color-secondary: var(--secondary);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+  --color-text-2: var(--text-2);
   --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
-  --color-destructive: var(--destructive);
-  --color-warning: var(--warning);
-  --color-success: var(--success);
-  --color-info: var(--info);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
+  --color-input-hover: var(--input-hover);
+  --color-meter: var(--meter);
+  --color-meter-unsure: var(--meter-unsure);
+  --color-found: var(--found);
+  --color-worse: var(--worse);
+  --color-notice: var(--notice);
+  --color-notice-foreground: var(--notice-foreground);
   --color-well: var(--well);
-  /* DS-only roles: ocean = the primary interaction colour in both themes, amber = the attention colour */
-  --color-ocean: var(--primary);
-  --color-ocean-soft: var(--ocean-soft);
-  --color-amber: var(--warning);
-  --color-amber-soft: var(--amber-soft);
+  --color-well-hover: var(--well-hover);
+  --color-chrome: var(--chrome);
+  --color-chrome-foreground: var(--chrome-foreground);
+  --color-chrome-muted: var(--chrome-muted);
+  --color-chrome-active: var(--ds-chrome-active);
+  --color-halo: var(--halo);
+  --color-on-well: var(--on-well);
+  --color-well-button: var(--ds-well-button);
+  --color-well-button-hover: var(--ds-well-button-hover);
+  --color-cue: var(--cue);
+  /* Sidebar-only roles (DS 9.16) */
+  --color-side-heading: var(--ds-side-heading);
+  --color-side-done: var(--ds-side-done);
+  --color-side-ring: var(--ds-side-ring);
+  --color-side-bg: var(--ds-side-bg);
 
-  --radius-tag: var(--ds-radius-tag);
-  --radius-control: var(--ds-radius-control);
-  --radius-card: var(--ds-radius-card);
-  --radius-well: var(--ds-radius-well);
+  --radius-tag: var(--ds-r-tag);
+  --radius-item: var(--ds-r-item);
+  --radius-control: var(--ds-r-control);
+  --radius-menu: var(--ds-r-menu);
+  --radius-well: var(--ds-r-well);
 
-  --shadow-pop: var(--pop-shadow);
+  --shadow-well: var(--ds-well-shadow);
+  --shadow-pop: var(--ds-pop-shadow);
+  --shadow-raise: var(--ds-raise);
+  --shadow-button: var(--ds-button-shadow);
+  --shadow-button-hover: var(--ds-button-shadow-hover);
+  --shadow-handle: var(--ds-handle-shadow);
 
   --ease-out: var(--ds-ease-out);
-  --ease-drawer: var(--ds-ease-drawer);
+  --ease-expo: var(--ds-ease-expo);
+  --ease-trace: var(--ds-ease-trace);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-host-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
   /* DS 7 spacing scale 4 8 12 16 24 32 48 64 96 = p-1 p-2 p-3 p-4 p-6 p-8 p-12 p-16 p-24 */
@@ -181,7 +324,7 @@
   --container-nav: 47.5rem;
 }
 
-/* Durations (DS 12), used as duration-press, duration-micro, duration-ui, duration-sheet */
+/* Durations (DS 12), used as duration-press, duration-micro, duration-ui, duration-menu, duration-reveal */
 @utility duration-press {
   transition-duration: var(--ds-d-press);
 }
@@ -191,55 +334,95 @@
 @utility duration-ui {
   transition-duration: var(--ds-d-ui);
 }
-@utility duration-sheet {
-  transition-duration: var(--ds-d-sheet);
+@utility duration-menu {
+  transition-duration: var(--ds-d-menu);
+}
+@utility duration-reveal {
+  transition-duration: var(--ds-d-reveal);
+}
+@utility duration-chevron {
+  transition-duration: var(--ds-d-chevron);
+}
+@utility duration-drag {
+  transition-duration: var(--ds-d-drag);
 }
 
-/* Type scale (DS 5.1), size / line height in px converted to rem at 16 px. */
-@utility text-display {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 3rem;
-  line-height: 3.5rem;
-  letter-spacing: -0.01em;
-  @container (width < 40rem) {
-    font-size: 2.25rem;
-    line-height: 2.75rem;
+/* Controls (DS 9.1, 12): colours change over --d-micro, the press scale over --d-press. */
+@utility transition-control {
+  transition-property: color, background-color, border-color, text-decoration-color, box-shadow, scale;
+  transition-duration: var(--ds-d-micro), var(--ds-d-micro), var(--ds-d-micro), var(--ds-d-micro), var(--ds-d-micro),
+    var(--ds-d-press);
+  transition-timing-function: var(--ds-ease-out);
+}
+
+/* Type scale (DS 5.1), size / line height in px converted to rem at 16 px. Below 720 px: count 34, h1 30, h2 22
+   (line heights taken from the scale's own 30 and 22 px steps). Everything is Host Grotesk except text-code. */
+@utility text-count {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 2.75rem;
+  line-height: 2.75rem;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  @container (width < 45rem) {
+    font-size: 2.125rem;
+    line-height: 2.125rem;
   }
 }
 @utility text-h1 {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-sans);
+  font-weight: 500;
   font-size: 2.25rem;
-  line-height: 2.75rem;
-  @container (width < 40rem) {
-    font-size: 1.75rem;
-    line-height: 2.25rem;
+  line-height: 2.5rem;
+  letter-spacing: -0.035em;
+  @container (width < 45rem) {
+    font-size: 1.875rem;
+    line-height: 2rem;
   }
+}
+@utility text-title {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1.875rem;
+  line-height: 2rem;
+  letter-spacing: -0.035em;
 }
 @utility text-h2 {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 1.75rem;
-  line-height: 2.25rem;
+  font-size: 1.625rem;
+  line-height: 1.875rem;
+  letter-spacing: -0.03em;
+  @container (width < 45rem) {
+    font-size: 1.375rem;
+    line-height: 1.625rem;
+  }
 }
 @utility text-h3 {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 1.3125rem;
-  line-height: 1.75rem;
+  font-size: 1.375rem;
+  line-height: 1.625rem;
+  letter-spacing: -0.025em;
 }
 @utility text-h4 {
   font-family: var(--font-sans);
-  font-weight: 600;
+  font-weight: 500;
   font-size: 1.0625rem;
+  line-height: 1.5rem;
+  letter-spacing: -0.01em;
+}
+@utility text-lead {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1rem;
   line-height: 1.5rem;
 }
 @utility text-body {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 1rem;
-  line-height: 1.5625rem;
+  font-size: 0.9375rem;
+  line-height: 1.4375rem;
 }
 @utility text-body-long {
   font-family: var(--font-sans);
@@ -256,21 +439,149 @@
 @utility text-caption {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 0.75rem;
-  line-height: 1.0625rem;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
 }
-@utility text-data {
+@utility text-micro {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  line-height: 1.0625rem;
 }
 @utility text-code {
   font-family: var(--font-mono);
   font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+}
+@utility text-code-block {
+  font-family: var(--font-mono);
+  font-weight: 400;
   font-size: 0.8125rem;
   line-height: 1.1875rem;
+}
+
+/* Numbers that line up or update (DS 5). */
+@utility num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Motion (DS 12). Keyframes and their utilities live here only. Staggered elements set --i (their index) inline. */
+@keyframes focus-in {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+    transform: scale(1.035);
+  }
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes tag-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+@keyframes row-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(8px);
+  }
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+}
+@keyframes split-in {
+  from {
+    opacity: 0;
+    transform: scaleY(0.4);
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Photo chosen: focus in. */
+@utility animate-focus-in {
+  animation: focus-in var(--ds-d-focus) var(--ds-ease-expo) both;
+}
+/* Result arrives, per find: outline (pathLength 1) traces, then fill, box corners and label follow. */
+@utility animate-trace {
+  stroke-dasharray: 1;
+  animation: trace var(--ds-d-trace) var(--ds-ease-trace) both;
+  animation-delay: calc(var(--ds-d-stagger-start) + var(--ds-d-stagger) * var(--i, 0));
+}
+@utility animate-fill-in {
+  animation: fade-in var(--ds-d-fill) var(--ds-ease-expo) both;
+  animation-delay: calc(var(--ds-d-stagger-start) + var(--ds-d-stagger) * var(--i, 0) + var(--ds-d-fill-offset));
+}
+@utility animate-box-in {
+  animation: fade-in var(--ds-d-reveal) var(--ds-ease-expo) both;
+  animation-delay: calc(var(--ds-d-stagger-start) + var(--ds-d-stagger) * var(--i, 0) + var(--ds-d-box-offset));
+}
+@utility animate-box-only-in {
+  animation: fade-in var(--ds-d-reveal) var(--ds-ease-expo) both;
+  animation-delay: calc(var(--ds-d-stagger-start) + var(--ds-d-stagger) * var(--i, 0) + var(--ds-d-box-only-offset));
+}
+@utility animate-tag-in {
+  animation: tag-in var(--ds-d-reveal) var(--ds-ease-expo) both;
+  animation-delay: calc(var(--ds-d-stagger-start) + var(--ds-d-stagger) * var(--i, 0) + var(--ds-d-tag-offset));
+}
+/* Result list: heading, then rows staggered with their finds, meters grow from 0. */
+@utility animate-heading-in {
+  animation: row-in var(--ds-d-heading) var(--ds-ease-expo) both;
+}
+@utility animate-row-in {
+  animation: row-in var(--ds-d-enter) var(--ds-ease-expo) both;
+  animation-delay: calc(var(--ds-d-stagger-start) + var(--ds-d-stagger) * var(--i, 0));
+}
+@utility animate-grow {
+  transform-origin: left;
+  animation: grow var(--ds-d-trace) var(--ds-ease-expo) both;
+  animation-delay: calc(var(--ds-d-stagger-start) + var(--ds-d-stagger) * var(--i, 0));
+}
+/* Run status fades in and rises 3 px; on-image toggles and captions fade in once the outlines have traced. */
+@utility animate-status-in {
+  animation: tag-in var(--ds-d-status) var(--ds-ease-expo) both;
+}
+@utility animate-chrome-in {
+  animation: fade-in var(--ds-d-chrome) var(--ds-ease-expo) both;
+  animation-delay: var(--ds-d-chrome-delay);
+}
+@utility animate-menu-in {
+  transform-origin: top;
+  animation: menu-in var(--ds-d-menu) var(--ds-ease-expo) both;
+}
+@utility animate-split-in {
+  animation: split-in var(--ds-d-split) var(--ds-ease-expo) both;
+}
+@utility animate-breathe {
+  animation: breathe var(--ds-d-breathe) ease-in-out infinite;
+}
+@utility animate-breathe-slow {
+  animation: breathe var(--ds-d-skeleton) ease-in-out infinite;
 }
 
 @layer base {
@@ -285,9 +596,8 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
-    font-feature-settings: "cv11", "ss01";
-    font-size: 1rem;
-    line-height: 1.5625rem;
+    font-size: 0.9375rem;
+    line-height: 1.4375rem;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -311,9 +621,12 @@
     }
   }
 
-  /* Placeholder for a missing fact: visibly unfinished (DS 9.8). */
+  /* Placeholder for a value or fact that is not available yet: a 1 px dashed --text-3 underline (DS 9.8). */
   .ph {
-    text-decoration: underline dashed;
+    text-decoration-line: underline;
+    text-decoration-style: dashed;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--muted-foreground);
     text-underline-offset: 3px;
   }
 
@@ -324,6 +637,7 @@
       transform: none !important;
       transition-duration: 120ms !important;
       animation-duration: 120ms !important;
+      animation-delay: 0s !important;
       animation-iteration-count: 1 !important;
       scroll-behavior: auto !important;
     }
@@ -336,6 +650,21 @@
       translate: none !important;
       scale: none !important;
       rotate: none !important;
+    }
+
+    /* Entrances become plain fades: no blur; outlines appear drawn; breathing and spinning stop (DS 12). */
+    .animate-focus-in,
+    .animate-row-in,
+    .animate-heading-in {
+      filter: none !important;
+    }
+    .animate-trace {
+      stroke-dashoffset: 0 !important;
+    }
+    .animate-breathe,
+    .animate-breathe-slow,
+    .animate-spin {
+      animation: none !important;
     }
   }
 }

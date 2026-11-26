@@ -6,22 +6,23 @@
 
 export const SITE_NAME = "SeaBed Lens";
 
-/** Rolf has not supplied the repository URL yet (tasks T080). While null the nav shows a placeholder. */
+/** Rolf has not supplied the repository URL yet (tasks T080). While null, GitHub is left out of the nav (DS 9.13). */
 export const GITHUB_URL: string | null = null;
 
-export type NavItem = { label: string; href: string | null };
+export type NavItem = { label: string; href: string };
 
-/** Public nav, left side. /lab is deliberately absent. */
+/** The wordmark goes to the predict page, the site's front door (DS 9.13, 10.1). */
+export const WORDMARK_HREF = "/";
+
+/** Reading-page nav, left side (FR-001). Try it, Explore and the Lab are not in the nav. */
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Explore", href: "/explore" },
-  { label: "Try it", href: "/try" },
   { label: "Results", href: "/results" },
   { label: "About", href: "/about" },
 ];
 
-/** Public nav, right side. "Thesis" is the About page (spec US1). */
+/** Reading-page nav, right side. "Thesis" is the About page. A link whose target isn't public yet is left out. */
 export const NAV_END_ITEMS: NavItem[] = [
-  { label: GITHUB_URL ? "GitHub" : "GitHub (link pending)", href: GITHUB_URL },
+  ...(GITHUB_URL ? [{ label: "GitHub", href: GITHUB_URL }] : []),
   { label: "Thesis", href: "/about" },
 ];
 

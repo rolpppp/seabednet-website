@@ -12,7 +12,7 @@ type FootnoteProps = {
 };
 
 /**
- * DS 9.7. An inline superscript marker; provenance appears on hover, focus or tap. Closed = display:none, so it never
+ * DS 9.7. An inline superscript marker in --accent; provenance appears on hover, focus or tap. Closed = display:none, so it never
  * causes horizontal scroll. Under 560 px the popover docks to the bottom of the viewport with a 16 px inset.
  */
 export function Footnote({ marker, summary, runs }: FootnoteProps) {
@@ -48,7 +48,7 @@ export function Footnote({ marker, summary, runs }: FootnoteProps) {
             onBlur={hideSoon}
             onMouseEnter={show}
             onMouseLeave={hideSoon}
-            className="relative px-0.5 font-medium text-ocean pointer-coarse:min-h-0 pointer-coarse:after:absolute pointer-coarse:after:-inset-3 pointer-coarse:after:content-['']"
+            className="relative px-0.5 font-medium text-primary pointer-coarse:min-h-0 pointer-coarse:after:absolute pointer-coarse:after:-inset-3 pointer-coarse:after:content-['']"
           >
             {marker}
           </button>
@@ -75,7 +75,7 @@ export function Footnote({ marker, summary, runs }: FootnoteProps) {
         {runs && runs.length > 0 ? (
           <p className="mt-2 flex flex-col gap-1">
             {runs.map((run) => (
-              <span key={run} className="font-mono text-code text-muted-foreground">
+              <span key={run} className="text-code text-muted-foreground">
                 {run}
               </span>
             ))}

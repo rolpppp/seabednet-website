@@ -30,8 +30,8 @@ export function Collapsible({ summary, count, defaultOpen = false, className, ch
       <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-3 text-small font-medium text-foreground [&::-webkit-details-marker]:hidden">
         <span>{summary}</span>
         <span className="flex items-center gap-2">
-          {count === undefined ? null : <span className="text-data text-muted-foreground">{count}</span>}
-          <ChevronIcon className="size-4 transition-transform duration-ui ease-out group-open:rotate-180" />
+          {count === undefined ? null : <span className="num text-small text-muted-foreground">{count}</span>}
+          <ChevronIcon className="size-4 transition-transform duration-chevron ease-out group-open:rotate-180" />
         </span>
       </summary>
       <div className="pb-3 pt-1 text-small">{children}</div>

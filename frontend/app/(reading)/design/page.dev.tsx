@@ -22,46 +22,76 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
   The sample labels and numbers are placeholders, not results (Constitution Art. I).
 */
 
+// DS v5 section 5.1.
 const TYPES = [
-  ["display", "text-display", "Display 48 / 56 serif"],
-  ["h1", "text-h1", "Heading 1 36 / 44 serif"],
-  ["h2", "text-h2", "Heading 2 28 / 36"],
-  ["h3", "text-h3", "Heading 3 21 / 28"],
+  ["count", "text-count", "7 animals found 44 / 44"],
+  ["h1", "text-h1", "Heading 1 36 / 40"],
+  ["title", "text-title", "Title 30 / 32"],
+  ["h2", "text-h2", "Heading 2 26 / 30"],
+  ["h3", "text-h3", "Heading 3 22 / 26"],
   ["h4", "text-h4", "Heading 4 17 / 24"],
-  ["body", "text-body", "Body 16 / 25"],
+  ["lead", "text-lead", "Lead 16 / 24"],
+  ["body", "text-body", "Body 15 / 23"],
   ["body-long", "text-body-long", "Long-form body 17 / 28"],
   ["small", "text-small", "Small 14 / 20"],
-  ["caption", "text-caption", "Caption 12 / 17"],
-  ["data", "text-data", "Data 14 / 20, tabular 1234567"],
-  ["code", "text-code", "Code 13 / 19 example_run_a"],
+  ["caption", "text-caption", "Caption 13 / 20"],
+  ["micro", "text-micro", "Micro 12 / 17"],
+  ["code", "text-code", "Code 12 / 18 example_run_a"],
+  ["code-block", "text-code-block", "Code block 13 / 19 @thesis{example}"],
 ] as const;
 
+// DS v5 sections 6.1, 6.2 and 8. Class names are written out so Tailwind generates them.
 const SWATCHES = [
   ["--ds-bg", "bg-(--ds-bg)"],
   ["--ds-surface", "bg-(--ds-surface)"],
   ["--ds-subtle", "bg-(--ds-subtle)"],
+  ["--ds-track", "bg-(--ds-track)"],
   ["--ds-border", "bg-(--ds-border)"],
+  ["--ds-control-border", "bg-(--ds-control-border)"],
+  ["--ds-control-border-hover", "bg-(--ds-control-border-hover)"],
   ["--ds-text", "bg-(--ds-text)"],
   ["--ds-text-2", "bg-(--ds-text-2)"],
-  ["--ds-muted", "bg-(--ds-muted)"],
-  ["--ds-ocean", "bg-(--ds-ocean)"],
-  ["--ds-ocean-soft", "bg-(--ds-ocean-soft)"],
-  ["--ds-amber", "bg-(--ds-amber)"],
-  ["--ds-amber-soft", "bg-(--ds-amber-soft)"],
-  ["--ds-success", "bg-(--ds-success)"],
-  ["--ds-error", "bg-(--ds-error)"],
-  ["--ds-info", "bg-(--ds-info)"],
-  ["--ds-ws-bg", "bg-(--ds-ws-bg)"],
-  ["--ds-ws-surface", "bg-(--ds-ws-surface)"],
-  ["--ds-ws-subtle", "bg-(--ds-ws-subtle)"],
-  ["--ds-ws-border", "bg-(--ds-ws-border)"],
-  ["--ds-ws-text", "bg-(--ds-ws-text)"],
-  ["--ds-ws-text-2", "bg-(--ds-ws-text-2)"],
-  ["--ds-ws-muted", "bg-(--ds-ws-muted)"],
-  ["--ds-ws-ocean", "bg-(--ds-ws-ocean)"],
-  ["--ds-ws-ocean-soft", "bg-(--ds-ws-ocean-soft)"],
-  ["--ds-ws-amber", "bg-(--ds-ws-amber)"],
+  ["--ds-text-3", "bg-(--ds-text-3)"],
+  ["--ds-accent", "bg-(--ds-accent)"],
+  ["--ds-accent-hover", "bg-(--ds-accent-hover)"],
+  ["--ds-accent-soft", "bg-(--ds-accent-soft)"],
+  ["--ds-meter", "bg-(--ds-meter)"],
+  ["--ds-meter-unsure", "bg-(--ds-meter-unsure)"],
+  ["--ds-found", "bg-(--ds-found)"],
+  ["--ds-worse", "bg-(--ds-worse)"],
+  ["--ds-notice-bg", "bg-(--ds-notice-bg)"],
+  ["--ds-notice-text", "bg-(--ds-notice-text)"],
+  ["--ds-side-bg", "bg-(--ds-side-bg)"],
+  ["--ds-side-surface", "bg-(--ds-side-surface)"],
+  ["--ds-side-subtle", "bg-(--ds-side-subtle)"],
+  ["--ds-side-border", "bg-(--ds-side-border)"],
+  ["--ds-side-heading", "bg-(--ds-side-heading)"],
+  ["--ds-side-text", "bg-(--ds-side-text)"],
+  ["--ds-side-text-2", "bg-(--ds-side-text-2)"],
+  ["--ds-side-text-3", "bg-(--ds-side-text-3)"],
+  ["--ds-side-done", "bg-(--ds-side-done)"],
+  ["--ds-side-ring", "bg-(--ds-side-ring)"],
+  ["--ds-cue", "bg-(--ds-cue)"],
   ["--ds-well", "bg-(--ds-well)"],
+  ["--ds-well-hover", "bg-(--ds-well-hover)"],
+  ["--ds-chrome", "bg-(--ds-chrome)"],
+  ["--ds-chrome-text", "bg-(--ds-chrome-text)"],
+  ["--ds-chrome-text-2", "bg-(--ds-chrome-text-2)"],
+  ["--ds-halo", "bg-(--ds-halo)"],
+  ["--ds-on-well", "bg-(--ds-on-well)"],
+  ["--ds-well-button", "bg-(--ds-well-button)"],
+] as const;
+
+const CLASS_SWATCHES = [
+  "bg-(--ds-class-1)", "bg-(--ds-class-2)", "bg-(--ds-class-3)", "bg-(--ds-class-4)", "bg-(--ds-class-5)",
+  "bg-(--ds-class-6)", "bg-(--ds-class-7)", "bg-(--ds-class-8)", "bg-(--ds-class-9)", "bg-(--ds-class-10)",
+  "bg-(--ds-class-11)", "bg-(--ds-class-12)", "bg-(--ds-class-13)", "bg-(--ds-class-14)", "bg-(--ds-class-15)",
+  "bg-(--ds-class-16)", "bg-(--ds-class-17)", "bg-(--ds-class-18)", "bg-(--ds-class-19)", "bg-(--ds-class-20)",
+] as const;
+
+const CB_SWATCHES = [
+  "bg-(--ds-cb-1)", "bg-(--ds-cb-2)", "bg-(--ds-cb-3)", "bg-(--ds-cb-4)",
+  "bg-(--ds-cb-5)", "bg-(--ds-cb-6)", "bg-(--ds-cb-7)", "bg-(--ds-cb-8)",
 ] as const;
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -75,9 +105,9 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 const Row = ({ children }: { children: ReactNode }) => <div className="flex flex-wrap items-center gap-3">{children}</div>;
 
-/** Flat grey placeholder content for the image wells (no image, no teal). */
+/** Flat neutral placeholder content for the image wells (no image, no UI colour). */
 const Plate = ({ label }: { label: string }) => (
-  <div className="flex size-full items-center justify-center bg-(--ds-ws-subtle) text-caption text-(--ds-ws-text-2)">{label}</div>
+  <div className="flex size-full items-center justify-center bg-well-hover text-caption text-chrome-muted">{label}</div>
 );
 
 export default function Page() {
@@ -106,24 +136,42 @@ export default function Page() {
             </li>
           ))}
         </ul>
+        <p className="text-small text-text-2">Overlay palette (DS 8), then the colour-blind preset.</p>
+        <ul className="flex flex-wrap gap-2" aria-label="Class colours">
+          {CLASS_SWATCHES.map((cls, i) => (
+            <li key={cls} data-class-swatch={i + 1} className={`size-6 rounded-tag ${cls}`} />
+          ))}
+        </ul>
+        <ul className="flex flex-wrap gap-2" aria-label="Colour-blind class colours">
+          {CB_SWATCHES.map((cls, i) => (
+            <li key={cls} data-cb-swatch={i + 1} className={`size-6 rounded-tag border border-border ${cls}`} />
+          ))}
+        </ul>
         <Row>
-          <span className="rounded-tag bg-secondary px-2 py-1 text-caption">radius tag</span>
-          <span className="rounded-control bg-secondary px-2 py-1 text-caption">radius control</span>
-          <span className="rounded-card bg-secondary px-2 py-1 text-caption">radius card</span>
-          <span className="rounded-well bg-secondary px-2 py-1 text-caption">radius well</span>
-          <span className="rounded-card bg-popover px-2 py-1 text-caption shadow-pop">pop shadow</span>
+          <span data-radius="tag" className="rounded-tag bg-secondary px-2 py-1 text-caption">radius tag 7</span>
+          <span data-radius="item" className="rounded-item bg-secondary px-2 py-1 text-caption">radius item 9</span>
+          <span data-radius="control" className="rounded-control bg-secondary px-2 py-1 text-caption">radius control 12</span>
+          <span data-radius="menu" className="rounded-menu bg-secondary px-2 py-1 text-caption">radius menu 14</span>
+          <span data-radius="well" className="rounded-well bg-secondary px-2 py-1 text-caption">radius well 18</span>
+        </Row>
+        <Row>
+          <span data-shadow="pop" className="rounded-menu bg-popover px-3 py-2 text-caption shadow-pop">pop shadow</span>
+          <span data-shadow="raise" className="rounded-item bg-card px-3 py-2 text-caption shadow-raise">raise</span>
+          <span data-shadow="well" className="rounded-control bg-card px-3 py-2 text-caption shadow-well">well shadow</span>
         </Row>
       </Section>
 
       <Section title="Buttons">
         <Row>
           <Button data-demo="btn-primary">Primary</Button>
-          <Button variant="secondary" data-demo="btn-secondary">Secondary</Button>
-          <Button variant="text" data-demo="btn-text">Text</Button>
-          <Button variant="text" arrow data-demo="btn-arrow">Text with arrow</Button>
-          <Button size="sm" data-demo="btn-sm">Small</Button>
           <Button disabled data-demo="btn-disabled">Disabled</Button>
+          <Button variant="text" data-demo="btn-text">Text</Button>
+          <Button variant="text" size="sm" data-demo="btn-sm">Small text</Button>
+          <Button variant="text" arrow data-demo="btn-arrow">Text with arrow</Button>
         </Row>
+        <div className="flex items-center justify-center rounded-control bg-well p-6">
+          <Button variant="well" data-demo="btn-well">Choose a photo</Button>
+        </div>
       </Section>
 
       <Section title="Input">
@@ -221,12 +269,17 @@ export default function Page() {
       <Section title="Image well and swipe comparison">
         <div className="grid gap-4 sm:grid-cols-2">
           <div data-demo="image-well">
-            <ImageWell description="Example neutral well with a placeholder plate">
+            <ImageWell description="Example neutral well with a placeholder plate" radius="compact">
               <Plate label="Image" />
             </ImageWell>
           </div>
-          <ImageWell description="Example well while a run is in progress" running overlay={<Plate label="Overlay dimmed" />}>
+          <ImageWell description="Example well while a run is in progress" radius="compact" running overlay={<Plate label="Overlay dimmed" />}>
             <Plate label="Image" />
+          </ImageWell>
+        </div>
+        <div data-demo="image-well-elevated" className="max-w-120">
+          <ImageWell description="Example predict-page well with its shadow" elevated>
+            <Plate label="Predict page well" />
           </ImageWell>
         </div>
         <div data-demo="swipe-compare">
@@ -234,17 +287,17 @@ export default function Page() {
         </div>
       </Section>
 
-      <Section title="Workspace (.ws) sample">
-        <div className="ws flex flex-col gap-4 rounded-well p-4">
-          <p className="text-small text-muted-foreground">The same components with the workspace values.</p>
+      <Section title="Navy sidebar (.side) sample">
+        <div data-demo="side" className="side flex flex-col gap-4 rounded-well p-6">
+          <p className="text-title text-side-heading">SeaBed-Net</p>
+          <p className="text-lead text-text-2">The same tokens with the navy values: the sidebar and the dark reading theme.</p>
           <Row>
             <Button>Primary</Button>
-            <Button variant="secondary">Secondary</Button>
             <Button variant="text">Text</Button>
             <Badge status="ready">Ready</Badge>
             <Badge status="processing">Processing</Badge>
           </Row>
-          <Input aria-label="Example workspace input" placeholder="Placeholder text" className="max-w-80" />
+          <p className="text-caption text-muted-foreground">Lightest text on navy (--side-text-3).</p>
         </div>
       </Section>
     </>

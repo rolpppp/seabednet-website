@@ -74,57 +74,57 @@
 
 ## Phase B — DS v5 across the site (after G2; parallel with C and D)
 
-- [ ] T010 Write failing token tests: DS v5 §6–§7 palette (light; navy for `.side` and dark; well and chrome), radii
+- [x] T010 Write failing token tests: DS v5 §6–§7 palette (light; navy for `.side` and dark; well and chrome), radii
   7/9/12/14/18, the six shadows, motion tokens and the keyframe names of §12, `.force-light` keeps light values, no
   `--font-serif`, no `.ws` — files: `frontend/tests/unit/tokens.test.ts` — satisfies: FR-019, FR-022, SC-006, C-Art. II
-- [ ] T011 Write failing theme tests: drop the workspace cases; `/` has the same background in light and dark; reading
+- [x] T011 Write failing theme tests: drop the workspace cases; `/` has the same background in light and dark; reading
   pages turn navy in dark — files: `frontend/tests/e2e/theme.spec.ts` — satisfies: FR-022
-- [ ] T012 Rewrite `globals.css` per plan §6.2: raw palette, semantic layer, `.side` and dark, `.force-light`, class
+- [x] T012 Rewrite `globals.css` per plan §6.2: raw palette, semantic layer, `.side` and dark, `.force-light`, class
   colours, radii, shadows, type utilities, `.num`, motion tokens and keyframes as `animate-*`, stagger variables,
   reduced-motion additions; remove `.ws`, `text-display`, `--font-serif` and the Inter feature settings — files:
   `frontend/app/globals.css` — satisfies: FR-019, FR-022, SC-006, DS §5–§8, §12, §15
-- [ ] T013 Write failing font tests: Host Grotesk and JetBrains Mono served from the app origin, no Inter or Source
+- [x] T013 Write failing font tests: Host Grotesk and JetBrains Mono served from the app origin, no Inter or Source
   Serif; tabular figures (a `.num` "111111" and "888888" render at the same width) — files:
   `frontend/tests/e2e/fonts-network.spec.ts` — satisfies: R2, C-Art. III
-- [ ] T014 (network) Switch the root layout to `next/font/google` `Host_Grotesk` (variable, 300–800) and
+- [x] T014 (network) Switch the root layout to `next/font/google` `Host_Grotesk` (variable, 300–800) and
   `JetBrains_Mono` (400) as CSS variables; remove Inter and Source Serif; delete the Inter files — files:
   `frontend/app/layout.tsx`, `frontend/app/fonts/InterVariable.woff2`, `frontend/app/fonts/Inter-LICENSE.txt` —
   satisfies: plan §2, DS §5
-- [ ] T015 (conditional, Rolf) If the tabular-figures test fails, stop and propose the fallback (JetBrains Mono for the
+- [x] T015 (conditional, Rolf) If the tabular-figures test fails, stop and propose the fallback (JetBrains Mono for the
   count only, with a DS note) to Rolf — files: none until approved — satisfies: R2
-- [ ] T016 [P] Add ESLint guards: `backdrop-filter`/`backdrop-blur` banned in `app/` and `components/`; `*-cue`
+- [x] T016 [P] Add ESLint guards: `backdrop-filter`/`backdrop-blur` banned in `app/` and `components/`; `*-cue`
   classes banned in `components/predict/overlay-*`. Test with ESLint's Node API on in-memory code — files:
   `frontend/eslint.config.mjs`, `frontend/tests/unit/eslint-guards.test.ts` — satisfies: C-Art. II, DS §15
-- [ ] T017 Write failing nav and route tests: `NAV_ITEMS` Results, About; end items GitHub, Thesis; wordmark → `/`;
+- [x] T017 Write failing nav and route tests: `NAV_ITEMS` Results, About; end items GitHub, Thesis; wordmark → `/`;
   `routes.ts` drops `/try` and `/lab`; new `predict-routes.spec.ts`: `/` 200 with one h1 "SeaBed-Net", `/try` 308 →
   `/`, `/lab` 404, `/explore` 200 and not in the nav — files: `frontend/tests/unit/nav.test.ts`,
   `frontend/tests/e2e/shell.spec.ts`, `frontend/tests/e2e/routes.ts`, `frontend/tests/e2e/predict-routes.spec.ts` —
   satisfies: FR-001
-- [ ] T018 Update the nav items and restyle the shell to v5 (DS §9.13) — files: `frontend/lib/site.ts`,
+- [x] T018 Update the nav items and restyle the shell to v5 (DS §9.13) — files: `frontend/lib/site.ts`,
   `frontend/components/layout/{site-nav,nav-links,site-footer,reading-layout,page-title,lens-mark,shell}.tsx` —
   satisfies: FR-001, C-Art. II
-- [ ] T019 Move `/`: create `(predict)/layout.tsx` (children only, `.force-light` wrapper) and a static placeholder
+- [x] T019 Move `/`: create `(predict)/layout.tsx` (children only, `.force-light` wrapper) and a static placeholder
   `(predict)/page.tsx` (navy sidebar with the h1; phase E fills it); delete `(reading)/page.tsx`, `(workspace)/` and
   `workspace-layout.tsx`; add the `/try` → `/` permanent redirect — files: `frontend/app/(predict)/layout.tsx`,
   `frontend/app/(predict)/page.tsx`, `frontend/app/(reading)/page.tsx`, `frontend/app/(workspace)/layout.tsx`,
   `frontend/app/(workspace)/try/page.tsx`, `frontend/app/(workspace)/lab/page.tsx`,
   `frontend/components/layout/workspace-layout.tsx`, `frontend/next.config.ts` — satisfies: FR-001, FR-022, plan §6.1
-- [ ] T020 [P] Restyle the UI primitives to v5 radii, colours and type; update only the assertions that check v4 values
+- [x] T020 [P] Restyle the UI primitives to v5 radii, colours and type; update only the assertions that check v4 values
   — files: `frontend/components/ui/{button,badge,table,tabs,collapsible,popover,input,slider,switch}.tsx`,
   `frontend/tests/unit/badge-table.test.tsx` — satisfies: C-Art. II
-- [ ] T021 [P] Restyle the media components' visual values (well, radius, shadow, captions; the controlled swipe is
+- [x] T021 [P] Restyle the media components' visual values (well, radius, shadow, captions; the controlled swipe is
   T061) — files: `frontend/components/media/image-well.tsx`, `frontend/components/media/swipe-compare.tsx` —
   satisfies: DS §9.11, §9.14
-- [ ] T022 [P] Restyle the research components (sans only) — files: `frontend/components/research/*.tsx`,
+- [x] T022 [P] Restyle the research components (sans only) — files: `frontend/components/research/*.tsx`,
   `frontend/tests/unit/research.test.tsx`, `frontend/tests/unit/footnote.test.tsx` — satisfies: C-Art. II
-- [ ] T023 Restyle About to v5 type and colours; `about.spec.ts` stays green — files:
+- [x] T023 Restyle About to v5 type and colours; `about.spec.ts` stays green — files:
   `frontend/components/about/*.tsx`, `frontend/app/(reading)/about/page.tsx` — satisfies: C-Art. II, R6
 - [ ] T024 [P] Drop `uploadRetentionHours`; `.env.example` loses `UPLOAD_RETENTION_HOURS` and says `API_BASE_URL` is
   reached through the `/api/v1` proxy — files: `frontend/lib/env.ts`, `.env.example`,
   `frontend/tests/unit/env-example.test.ts` — satisfies: FR-016
-- [ ] T025 Update the reference page to v5 (tokens, type scale, components) — files:
+- [x] T025 Update the reference page to v5 (tokens, type scale, components) — files:
   `frontend/app/(reading)/design/page.dev.tsx`, `frontend/tests/e2e/design.spec.ts` — satisfies: C-Art. II
-- [ ] T026 Update the route lists in the shared specs (no `/try`, `/lab`; `/` is the placeholder) — files:
+- [x] T026 Update the route lists in the shared specs (no `/try`, `/lab`; `/` is the placeholder) — files:
   `frontend/tests/e2e/{a11y,budget,motion-focus}.spec.ts` — satisfies: SC-003, SC-005
 - [ ] T027 `pnpm check` green; hand-over for phase B — files: none — satisfies: plan §9
 
@@ -362,3 +362,34 @@ backend ruff clean, 2 pytest. `next` is 16.4.5 (upgraded from 16.4.3 for securit
   (no server overlay in v1); 003 US1-2, FR-001, FR-008 and FR-009 now mark download files as later (005) and delete
   uploads when the response is sent. The `503` message in the contract is an example, not fixed copy.
 
+**Phase B (2026-11-25).** Gate (`NEXT_DIST_DIR=.next-e2e pnpm check`) green: 175 unit (10 files); Playwright 102 passed,
+19 skipped; ruff clean, 2 pytest. JS: `/` 144.6 KB, `/results` and `/about` 147.6 KB gzip, which leaves little room
+under 150 KB for phase E's island (R4).
+- T015 not needed: T013's tabular test passes with Host Grotesk, `.num` "111111" and "888888" both 58.5 px wide.
+- T024 left open: the agent's permissions deny reading `.env.example`, so it can't be edited. Still to do:
+  `UPLOAD_RETENTION_HOURS` and its comment removed from `.env.example`, a comment saying `API_BASE_URL` is reached
+  through the `/api/v1` proxy, `uploadRetentionHours` dropped from `lib/env.ts`, `env-example.test.ts` expecting three
+  names. T027 waits for it (the gate is green without it).
+- `about.spec.ts`: two v4 assertions changed. The h1 font is Host Grotesk (was Source Serif 4), and the BibTeX block
+  is checked against `--secondary`, which is `--subtle` in v5 (v4 mapped `--muted` to `--subtle`; v5 maps `--muted`
+  to `--track`). Spec drift for Rolf: 007's spec US1-1 still says "h1 serif".
+- DS 9.13 "a link whose target isn't public yet is left out": GitHub is dropped from the nav while `GITHUB_URL` is
+  null (v4 showed "GitHub (link pending)"). `NavItem.href` is now always a string.
+- `lib/cn.ts` (not in the task list) now uses `extendTailwindMerge` with the DS type, radius and shadow names.
+  Plain `twMerge` read `text-small`, `text-lead` etc. as colours and dropped them whenever a `text-*` colour followed,
+  so `cn()` was silently losing font sizes (a v4 bug too).
+- Button: v5 has primary, well and text (DS 9.1); the v4 `secondary` variant became `well`. `size` only picks the text
+  level's size (body or small).
+- Choices DS v5 doesn't spell out, for Rolf's review: badge dots are `--text-3`, and `--notice-text` for Failed (v5 has
+  no status colours); the wordmark glyph is drawn in the text colour (its v4 amber dot has no v5 token); below 720 px,
+  h1 30 px and h2 22 px take the line heights of the scale's own 30 and 22 px steps (32 and 26), and count 34 px uses
+  34; the switch's off track is `--text-3` so it reaches 3:1.
+- `globals.css` also carries the DS 9.3/9.11/9.14 component values (picker ring, divider edge, drop-zone colours), the
+  other durations DS 12 names (200, 260, 300, 320, 420, 560, 640 ms, 1.2 s, 1.8 s) and the result stagger offsets, so
+  phase E needs no new literals. The spinner uses Tailwind's built-in `animate-spin` (DS 12 gives it no duration).
+  `:root:has(.force-light)` keeps the document behind `/` light in dark mode too; `.on-image` maps the ring to `--cue`.
+- `design.spec.ts`: the primary button and the predict well now have shadows (DS 7), and Tailwind's `shadow-none`
+  computes to transparent layers, so the "no shadow" check accepts those. The input lost its colour transition so the
+  focus check doesn't read it mid-transition.
+- T026 needed no edits: `a11y`, `budget` and `motion-focus` read `routes.ts` (updated in T017) and name no `/try` or
+  `/lab`.

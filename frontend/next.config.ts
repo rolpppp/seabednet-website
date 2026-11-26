@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
   pageExtensions: isProduction
     ? ["tsx", "ts", "jsx", "js"]
     : ["tsx", "ts", "jsx", "js", "dev.tsx"],
+  // FR-001: the Try it workspace became the predict page at /. permanent: true answers 308.
+  redirects: async () => [{ source: "/try", destination: "/", permanent: true }],
 };
 
 export default nextConfig;

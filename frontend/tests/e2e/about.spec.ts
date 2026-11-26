@@ -37,7 +37,8 @@ test.describe("about", () => {
     await expect(page.locator("h1")).toHaveCount(1);
     const h1 = page.locator("h1");
     await expect(h1).toHaveText("SeaBed-Net");
-    expect(await h1.evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/Source[ _]Serif/);
+    // DS v5 section 5: one sans family (was Source Serif 4 in v4; see 010 tasks.md Notes).
+    expect(await h1.evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/Host[ _]Grotesk/);
     const header = article(page).locator("header");
     await expect(header).toContainText(thesis.subtitle);
     await expect(header).toContainText("Rolf Genree L. Garces");
@@ -207,7 +208,8 @@ test.describe("about", () => {
     const pre = article(page).locator("pre");
     const { font, bg, expected } = await pre.evaluate((el) => {
       const probe = document.createElement("div");
-      probe.style.backgroundColor = getComputedStyle(document.documentElement).getPropertyValue("--muted");
+      // DS v5 section 10.3: BibTeX on --subtle, which is shadcn's --secondary in v5 (v4 mapped --muted to it).
+      probe.style.backgroundColor = getComputedStyle(document.documentElement).getPropertyValue("--secondary");
       document.body.appendChild(probe);
       const expectedBg = getComputedStyle(probe).backgroundColor;
       probe.remove();

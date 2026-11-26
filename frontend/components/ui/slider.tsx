@@ -14,7 +14,7 @@ type SliderProps = {
   "data-demo"?: string;
 };
 
-/** DS 9.10: a native range input; the label row shows the value in tabular figures. */
+/** A native range input; the label row shows the value in tabular figures (DS 5). Not used by v5 pages yet. */
 export function Slider({ label, value, onChange, min, max, step, format, disabled, ...rest }: SliderProps) {
   const id = useId();
   return (
@@ -23,7 +23,7 @@ export function Slider({ label, value, onChange, min, max, step, format, disable
         <label htmlFor={id} className="text-foreground">
           {label}
         </label>
-        <output htmlFor={id} className="text-data text-muted-foreground">
+        <output htmlFor={id} className="num text-small text-muted-foreground">
           {format ? format(value) : String(value)}
         </output>
       </div>

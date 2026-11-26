@@ -3,11 +3,14 @@ import { cn } from "@/lib/cn";
 
 export type BadgeStatus = "ready" | "processing" | "failed" | "neutral" | "null";
 
-/** The dot carries the status colour; the word carries the meaning (DS 9.4: never colour alone). */
+/**
+ * The word carries the meaning (DS 9.10: never colour alone). v5 has no status colours (DS 6.3: no red, found/worse
+ * only in the count and Compare), so the dot is quiet: --text-3, the notice text for a failure.
+ */
 const dot: Record<BadgeStatus, string> = {
-  ready: "bg-success",
-  processing: "bg-warning",
-  failed: "bg-destructive",
+  ready: "bg-muted-foreground",
+  processing: "bg-muted-foreground",
+  failed: "bg-notice-foreground",
   neutral: "bg-muted-foreground",
   // A hollow dot for a null result ("No detectable difference").
   null: "border border-muted-foreground",
@@ -15,14 +18,14 @@ const dot: Record<BadgeStatus, string> = {
 
 type BadgeProps = Omit<ComponentProps<"span">, "children"> & { status: BadgeStatus; children: string };
 
-/** DS 9.4: status only, 5 px radius, 12 px Inter 500, a 6 px dot, always a word. */
+/** DS 9.10: status only, --r-tag, micro 500, 3 x 8 px padding, a 6 px dot, always a word. */
 export function Badge({ status, className, children, ...props }: BadgeProps) {
   return (
     <span
       data-slot="badge"
       data-status={status}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-tag bg-secondary px-2 py-[3px] text-caption font-medium text-foreground",
+        "inline-flex items-center gap-1.5 rounded-tag bg-secondary px-2 py-[3px] text-micro font-medium text-foreground",
         className,
       )}
       {...props}

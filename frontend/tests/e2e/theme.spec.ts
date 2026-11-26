@@ -5,7 +5,7 @@ const token = (name: string) =>
 
 async function surface(page: import("@playwright/test").Page, route: string) {
   await page.goto(route);
-  // The shell's outermost element paints the surface; read the nearest non-transparent background from <main>.
+  // The nearest non-transparent background from <main> outwards is the surface the content sits on.
   return page.evaluate(() => {
     let el: Element | null = document.querySelector("main");
     while (el) {
@@ -18,28 +18,38 @@ async function surface(page: import("@playwright/test").Page, route: string) {
 }
 
 test.describe("theme", () => {
-  test("dark OS: /results uses the workspace background token", async ({ page }) => {
-    await page.emulateMedia({ colorScheme: "dark" });
-    const bg = await surface(page, "/results");
-    await page.goto("/results");
-    expect(bg).toBe(await page.evaluate(token("--ds-ws-bg")));
-  });
+  for (const route of ["/results", "/about"]) {
+    test(`dark OS: ${route} turns navy (DS 6.2)`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: "dark" });
+      const bg = await surface(page, route);
+      expect(bg).toBe(await page.evaluate(token("--ds-side-bg")));
+    });
 
-  test("light OS: / uses the light background token", async ({ page }) => {
-    await page.emulateMedia({ colorScheme: "light" });
-    const bg = await surface(page, "/");
-    await page.goto("/");
-    expect(bg).toBe(await page.evaluate(token("--ds-bg")));
-  });
-
-  for (const scheme of ["light", "dark"] as const) {
-    for (const route of ["/try", "/lab"]) {
-      test(`${route} is workspace-dark with OS ${scheme}`, async ({ page }) => {
-        await page.emulateMedia({ colorScheme: scheme });
-        const bg = await surface(page, route);
-        await page.goto(route);
-        expect(bg).toBe(await page.evaluate(token("--ds-ws-bg")));
-      });
-    }
+    test(`light OS: ${route} uses the light background`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: "light" });
+      const bg = await surface(page, route);
+      expect(bg).toBe(await page.evaluate(token("--ds-bg")));
+    });
   }
+
+  test("/ has the same light background in light and dark (FR-022)", async ({ page }) => {
+    const seen: Record<string, { main: string; html: string }> = {};
+    for (const scheme of ["light", "dark"] as const) {
+      await page.emulateMedia({ colorScheme: scheme });
+      const main = await surface(page, "/");
+      const html = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+      seen[scheme] = { main, html };
+    }
+    expect(seen.dark).toEqual(seen.light);
+    expect(seen.light!.main).toBe(await page.evaluate(token("--ds-bg")));
+  });
+
+  test("/ keeps its navy sidebar in both themes", async ({ page }) => {
+    for (const scheme of ["light", "dark"] as const) {
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.goto("/");
+      const bg = await page.locator("aside").first().evaluate((el) => getComputedStyle(el).backgroundColor);
+      expect(bg, scheme).toBe(await page.evaluate(token("--ds-side-bg")));
+    }
+  });
 });

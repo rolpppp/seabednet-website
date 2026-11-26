@@ -3,32 +3,49 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
-/** DS 9.1. No shadow, no ring glow. Press scales to .97 over --ds-d-press; hover only where hover exists. */
+/**
+ * DS 9.1. Three levels: primary (the one primary action per view), well (inside the empty image well) and text
+ * (everything else). Colours change over --d-micro, the press scales over --d-press; hover only where hover exists.
+ */
 const buttonVariants = cva(
   [
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap text-small font-medium",
-    "transition-transform duration-press ease-out active:scale-97",
-    "disabled:pointer-events-none disabled:text-muted-foreground aria-disabled:pointer-events-none aria-disabled:text-muted-foreground",
+    "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-control ease-out",
+    "aria-disabled:pointer-events-none",
     "pointer-coarse:min-h-11",
   ],
   {
     variants: {
       variant: {
-        primary:
-          "rounded-control bg-primary px-4 text-primary-foreground disabled:bg-secondary hover:brightness-90",
-        secondary:
-          "rounded-control border border-input bg-card px-4 text-foreground disabled:border-border hover:bg-secondary",
-        text: "px-1 text-foreground underline decoration-input underline-offset-4",
+        primary: [
+          "h-11 rounded-control bg-primary px-5 text-lead font-medium text-primary-foreground shadow-button",
+          "hover:bg-primary-hover hover:shadow-button-hover active:scale-98",
+          "disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none",
+          "aria-disabled:bg-muted aria-disabled:text-muted-foreground aria-disabled:shadow-none",
+        ],
+        well: [
+          "h-11 rounded-control bg-well-button px-5 text-body font-medium text-side-bg",
+          "hover:bg-well-button-hover active:scale-97 disabled:cursor-not-allowed",
+        ],
+        text: [
+          "min-h-10 px-1 font-medium text-primary underline decoration-transparent decoration-1 underline-offset-4",
+          "hover:text-primary-hover hover:decoration-current active:scale-97",
+          "disabled:cursor-not-allowed disabled:text-muted-foreground aria-disabled:text-muted-foreground",
+        ],
       },
+      // The text level comes in body (default) and small (DS 9.1); primary and well keep their own size.
       size: {
-        default: "h-10",
-        sm: "h-8",
+        default: "",
+        sm: "",
       },
       arrow: {
         true: "after:inline-block after:transition-transform after:duration-press after:ease-out after:content-['→'/''] hover:after:translate-x-0.5",
         false: "",
       },
     },
+    compoundVariants: [
+      { variant: "text", size: "default", className: "text-body font-medium" },
+      { variant: "text", size: "sm", className: "text-small font-medium" },
+    ],
     defaultVariants: { variant: "primary", size: "default", arrow: false },
   },
 );
