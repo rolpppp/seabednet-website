@@ -40,6 +40,8 @@ export default defineConfig({
     {
       command: "pnpm exec next dev --port 3100",
       url: DEV_URL,
+      // 010: / reads site_data.json on every dev request; the dev server uses the fixture, as build:e2e does.
+      env: { SITE_DATA_PATH: "tests/fixtures/site_data.fixture.json", SITE_DATA_ALLOW_FIXTURE: "1" },
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,
     },

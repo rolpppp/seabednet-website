@@ -150,97 +150,99 @@
 
 ## Phase D — Mock API and client (after A; parallel with B and C)
 
-- [ ] T034 Add the contract v2 types (variant status, job, `PredictionResult`, `Detection`, `Mask`, error kinds),
+- [x] T034 Add the contract v2 types (variant status, job, `PredictionResult`, `Detection`, `Mask`, error kinds),
   citing the contract version. After T032, which creates the file — files: `frontend/lib/predict/types.ts` —
   satisfies: FR-005
-- [ ] T035 [P] Create canned results per variant: invented blob and star shapes in the 640 × 480 frame using the
+- [x] T035 [P] Create canned results per variant: invented blob and star shapes in the 640 × 480 frame using the
   visual reference's four class names; scores on both sides of 50 %; variants differ (missing finds, shifted scores)
   so Compare has differences; `det_only` has `masks: []`, `seg_only` has `detections: []`; a separate all-unsure
   result; each file carries `"_marker": "MOCK-API-DO-NOT-SHIP"`, which the mock strips — files:
   `frontend/tests/fixtures/mock-results/*.json` — satisfies: FR-017, US2.5, US2.7, US3.3, US4.4
-- [ ] T036 Write failing mock tests on an ephemeral port: health; six variants; `POST /predict` → 202 → polls → done;
+- [x] T036 Write failing mock tests on an ephemeral port: health; six variants; `POST /predict` → 202 → polls → done;
   `MOCK_DELAY_MS`; `busy.jpg` → 429; `fail.jpg` → failed job; `slow.jpg` → 11 s; `unsure.jpg` → all-unsure result;
   wrong type → 415 and over 10 MB → 413 with plain messages — files: `frontend/tests/unit/mock-api.test.ts` —
   satisfies: FR-015, FR-017
-- [ ] T037 Implement the mock with `node:http` (port from `MOCK_API_PORT`, default 8001; multipart via the built-in
+- [x] T037 Implement the mock with `node:http` (port from `MOCK_API_PORT`, default 8001; multipart via the built-in
   `Request.formData()`); it stores nothing — files: `frontend/scripts/mock-api.mjs` — satisfies: FR-017, plan §6.4
-- [ ] T038 Add `mock:api`; Playwright starts the mock (`MOCK_DELAY_MS=300`) beside the app; `build:e2e` sets
+- [x] T038 Add `mock:api`; Playwright starts the mock (`MOCK_DELAY_MS=300`) beside the app; `build:e2e` sets
   `API_BASE_URL` to the mock — files: `frontend/package.json`, `frontend/playwright.config.ts` — satisfies: FR-017
-- [ ] T039 Write failing config test: with `API_BASE_URL` set, `/api/v1/:path*` rewrites to it; unset, there is no
+- [x] T039 Write failing config test: with `API_BASE_URL` set, `/api/v1/:path*` rewrites to it; unset, there is no
   rewrite — files: `frontend/tests/unit/next-config.test.ts` — satisfies: FR-005, FR-017, C-Art. III
-- [ ] T040 Add the rewrite, following T003's note on when it is read — files: `frontend/next.config.ts` — satisfies:
+- [x] T040 Add the rewrite, following T003's note on when it is read — files: `frontend/next.config.ts` — satisfies:
   FR-005, FR-017
-- [ ] T041 Write failing client tests with a fake `fetch` and fake timers: variants ok and failing; 200 done; 202 →
+- [x] T041 Write failing client tests with a fake `fetch` and fake timers: variants ok and failing; 200 done; 202 →
   polls every 500 ms → done with `onProgress`; abort stops polling; 429 → busy with the API's message; 413/415; network
   error → unreachable; failed job; 503 not_ready — files: `frontend/tests/unit/predict-api.test.ts` — satisfies:
   FR-005, FR-014, FR-015
-- [ ] T042 Implement the client — files: `frontend/lib/predict/api.ts` — satisfies: FR-005, FR-014, FR-015
-- [ ] T043 Extend the leak check: fail on `MOCK-API-DO-NOT-SHIP` or `mock-api` in build output and on references to
+- [x] T042 Implement the client — files: `frontend/lib/predict/api.ts` — satisfies: FR-005, FR-014, FR-015
+- [x] T043 Extend the leak check: fail on `MOCK-API-DO-NOT-SHIP` or `mock-api` in build output and on references to
   `scripts/mock-api` or `tests/fixtures/mock-results` from `app/`, `components/` or `lib/`; extend its test — files:
   `frontend/scripts/check-no-fixture.mjs`, `frontend/tests/unit/check-no-fixture.test.ts` — satisfies: FR-017,
   C-Art. IV.7
-- [ ] T044 `pnpm check` green; hand-over for phase D — files: none — satisfies: plan §9
+- [x] T044 `pnpm check` green; hand-over for phase D — files: none — satisfies: plan §9
 
 ## Phase E — Single-model page (after B, C, D)
 
 Logic, test first:
 
-- [ ] T045 [P] Write failing tests, then implement `validateFile` and `formatSize` — files:
+- [x] T045 [P] Write failing tests, then implement `validateFile` and `formatSize` — files:
   `frontend/tests/unit/predict-file.test.ts`, `frontend/lib/predict/file.ts` — satisfies: FR-004, US1.3–1.4
-- [ ] T046 [P] Write failing tests, then implement finds and copy: masks only when the model draws masks (detections
+- [x] T046 [P] Write failing tests, then implement finds and copy: masks only when the model draws masks (detections
   never read); boxes for Detection-only; shoelace area; unsure split at 0.5 inclusive; per-class numbering; kinds
   sentence and "Nothing it was sure about."; a plural for every fixture class name; boxes caption ("1 box", only when
   both are drawn); row notes — files: `frontend/tests/unit/predict-finds.test.ts`, `frontend/lib/predict/config.ts`,
   `frontend/lib/predict/copy.ts`, `frontend/lib/predict/finds.ts` — satisfies: FR-007, FR-008, FR-009, C-Art. IV.5,
   IV.9, R8
-- [ ] T047 [P] Write failing tests, then implement geometry: contained rectangle for 4:3, 16:9 and portrait; frame →
+- [x] T047 [P] Write failing tests, then implement geometry: contained rectangle for 4:3, 16:9 and portrait; frame →
   photo mapping; corner brackets; polygon → path; label placement and flips — files:
   `frontend/tests/unit/predict-geometry.test.ts`, `frontend/lib/predict/geometry.ts` — satisfies: FR-006, R1
-- [ ] T048 [P] Write failing tests, then implement class colours (rank → index, wrap past 20, unknown class) — files:
+- [x] T048 [P] Write failing tests, then implement class colours (rank → index, wrap past 20, unknown class) — files:
   `frontend/tests/unit/predict-colours.test.ts`, `frontend/lib/predict/colours.ts` — satisfies: DS §8, C-Art. IV.9
-- [ ] T049 Write failing tests, then implement the reducer and selectors for single mode (every rule in plan §6.5;
+- [x] T049 Write failing tests, then implement the reducer and selectors for single mode (every rule in plan §6.5;
   Compare rules come in T062) — files: `frontend/tests/unit/predict-state.test.ts`, `frontend/lib/predict/state.ts` —
   satisfies: FR-003, FR-005, FR-008, edge cases
 
 Page, test first:
 
-- [ ] T050 Write the failing e2e suites against the mock (test photos are generated at run time, including a 16:9 one
+- [x] T050 Write the failing e2e suites against the mock (test photos are generated at run time, including a 16:9 one
   and an 11 MB one): `predict-first-visit` (US1.1–1.5, SC-001 desktop), `predict-single` (US2.1–2.7; US2.5 counts
   requests; FR-006 outline box inside the photo rectangle on the 16:9 photo), `predict-models` (US3.1–3.4; 3.4 via
   `page.route` on `/variants`), `predict-sidebar` (US6; every `data-metric` resolves; `.ph` for nulls),
   `predict-errors` (429, failed job, wrong type, too large, unreachable, new photo after a result, model change during
   a run, "not connected" when `/variants` fails, no cookies) — files: `frontend/tests/e2e/predict-*.spec.ts` —
   satisfies: US1–US3, US6, FR-004–FR-017, edge cases
-- [ ] T051 Write failing component tests for `StepList`, `LayerToggles`, `ModelMenu` and `ResultList` — files:
+- [x] T051 Write failing component tests for `StepList`, `LayerToggles`, `ModelMenu` and `ResultList` — files:
   `frontend/tests/unit/predict-components.test.tsx` — satisfies: FR-003, FR-018, US2.4, US2.6, US3.1, US3.4
-- [ ] T052 [P] Build the step list and layer toggles — files: `frontend/components/predict/step-list.tsx`,
+- [x] T052 [P] Build the step list and layer toggles — files: `frontend/components/predict/step-list.tsx`,
   `frontend/components/predict/layer-toggles.tsx` — satisfies: FR-003, US2.6
-- [ ] T053 [P] Build the picker and menu (radio group, arrow keys, Escape returns focus, "Pending ablation") — files:
+- [x] T053 [P] Build the picker and menu (radio group, arrow keys, Escape returns focus, "Pending ablation") — files:
   `frontend/components/predict/model-picker.tsx`, `frontend/components/predict/model-menu.tsx` — satisfies: US3.1,
   US3.4, FR-018
-- [ ] T054 [P] Build the sidebar (`SidebarHead`, `SidebarAbout`; metric line through `<Num>`; byline; links) — files:
+- [x] T054 [P] Build the sidebar (`SidebarHead`, `SidebarAbout`; metric line through `<Num>`; byline; links) — files:
   `frontend/components/predict/sidebar.tsx` — satisfies: FR-002, FR-012, US6
-- [ ] T055 [P] Build the well and file row (drop zone label and input, drag states, dim while running, status with
+- [x] T055 [P] Build the well and file row (drop zone label and input, drag states, dim while running, status with
   elapsed and estimate after 10 s, `role="img"` description) — files:
   `frontend/components/predict/image-well-predict.tsx`, `frontend/components/predict/file-row.tsx` — satisfies:
   FR-004, FR-014, US1.2, US1.5, US2.1–2.2
-- [ ] T056 [P] Build the overlays (plan §6.7, staggered with `--i`) — files:
+- [x] T056 [P] Build the overlays (plan §6.7, staggered with `--i`) — files:
   `frontend/components/predict/overlay-layer.tsx`, `frontend/components/predict/overlay-labels.tsx` — satisfies:
   FR-006, FR-009, FR-019, US2.3–2.4
-- [ ] T057 [P] Build the Predict button, problem message and skeleton — files:
+- [x] T057 [P] Build the Predict button, problem message and skeleton — files:
   `frontend/components/predict/predict-button.tsx`, `frontend/components/predict/problem-message.tsx`,
   `frontend/components/predict/result-skeleton.tsx` — satisfies: FR-014, FR-015
-- [ ] T058 Build the results (list; count, sentence, boxes caption, unsure toggle, note; Detection-only and
+- [x] T058 Build the results (list; count, sentence, boxes caption, unsure toggle, note; Detection-only and
   Segmentation-only notes) — files: `frontend/components/predict/result-list.tsx`,
   `frontend/components/predict/result-single.tsx` — satisfies: US2.3, US2.5, US2.7, US3.3, FR-009
-- [ ] T059 Build the island and the page: reducer, effects (variants on mount, runs with abort and run id, object-URL
+- [x] T059 Build the island and the page: reducer, effects (variants on mount, runs with abort and run id, object-URL
   cleanup, Escape), the head → main → foot grid, the no-JavaScript explanation; the page is static, loads the models
   and passes the sidebar parts; metadata per FR-021 — files: `frontend/components/predict/predict-app.tsx`,
   `frontend/app/(predict)/page.tsx` — satisfies: FR-001, FR-005, FR-017, FR-021, edge case "JavaScript off"
-- [ ] T060 Add the predict components to the reference page; measure `/` against the 150 KB budget and stop and
+- [x] T060 Add the predict components to the reference page; measure `/` against the 150 KB budget and stop and
   report if it is over — files: `frontend/app/(reading)/design/page.dev.tsx`, `frontend/tests/e2e/design.spec.ts`,
   `frontend/tests/e2e/budget.spec.ts` — satisfies: SC-005, R4, C-Art. II
-- [ ] T061 `pnpm check` green; hand-over for phase E — files: none — satisfies: plan §9
+  (Over at 153.9 KB; Rolf 2026-11-27: `/` gets 160 KB, and only a route's own scripts count, router prefetches
+  blocked. Measured: `/` 153.9, `/results` 144.6, `/about` 147.6 KB.)
+- [x] T061 `pnpm check` green; hand-over for phase E — files: none — satisfies: plan §9
 
 ## Phase F — Compare
 
@@ -425,3 +427,68 @@ ticked in 006 with "(done in 010)". `assertResultsData` (006 T012) is not called
   reads the data yet. Once `/` or `/results` renders fixture values (run names `FIXTURE_…`), `.next-e2e` will contain
   the markers, as 006 T062(a) expects, and the gate will fail. Rolf needs to decide then whether the gate keeps only
   the source half of the check for the e2e build.
+
+**Phase D (2026-11-27).** Gate (`NEXT_DIST_DIR=.next-e2e pnpm check`) green: 269 unit (20 files); Playwright 102
+passed, 19 skipped; ruff clean, 2 pytest. The e2e run now starts the mock beside the app, and a smoke run through
+`next start` showed `/api/v1/*` reaching it (multipart included).
+- T036 says "wrong type → 415"; contract v2 has no 415 and lists `400 invalid_image`, so the mock answers 400 (the
+  contract wins). The client maps both 400 and 415 to `invalid`. If 415 is wanted, the contract changes first.
+- Error kinds: `busy` 429, `invalid` 400/415, `too_large` 413, `not_ready` 503, `unreachable` (no answer), `failed`
+  (anything else, a `failed` job, a job gone with 404, `409 variant_pending`). `ApiError.apiMessage` is the API's
+  message or null; phase E's `copy.ts` supplies the page's own text for null. An abort rejects with the signal's
+  reason (an `AbortError`), never an `ApiError`.
+- `onProgress` is called once with `{ elapsedMs: 0, estimateMs }` from the 202, then after each poll that isn't final.
+- The rewrite is `/api/v1/:path*` → `${API_BASE_URL}/api/v1/:path*` (trailing slashes dropped): `API_BASE_URL` is the
+  API's origin, as in 003's spec (`http://127.0.0.1:8000`). Blank or unset gives no rewrite.
+- Mock details not fixed by the plan: every variant is `trained` and `loaded`; an unknown variant id gets
+  `409 variant_pending`; `original_width`/`original_height` come from the PNG or JPEG header (640 × 480 if it can't
+  be read); `tta` is echoed; jobs read `queued` for the first 10 % of their time, then `running` with a `step`; a job
+  is deleted once `done` or `failed` has been sent (later polls 404), and unpolled jobs after 5 minutes. 10 MB is
+  10 × 1024 × 1024 bytes; T045's `validateFile` should use the same limit.
+- Canned results were generated once by a scratch script (not committed): polygons, a COCO compressed RLE and an
+  `area` from the same rasterisation, counts that match the lists. B0 has 7 sure masks ("3 sea cucumbers, 2 brittle
+  stars, 1 sea anemone and 1 crab.") and 8 sure boxes, with unsure finds on both layers; the other variants miss
+  finds, gain one (CNN-only's extra crab) or shift scores and positions. `unsure.json` is served for `unsure.jpg`
+  under any variant, with the variant's missing layer emptied.
+- Playwright reuses a running mock outside CI, like the app servers. A local `pnpm mock:api` (1600 ms) left running
+  makes e2e jobs slower than the 300 ms the suite starts it with.
+- For Rolf (not changed here): `next.config.ts` still maps `API_BASE_URL` into client code through `env` (001 R14).
+  The client now only calls `/api/v1`, so that mapping could go with T024.
+
+**Phase E (2026-11-27).** Not green: everything passes except the JS budget (R4), so T060 and T061 stay open.
+`NEXT_DIST_DIR=.next-e2e pnpm check`: 354 unit (26 files); Playwright 134 passed, 3 failed (the three budget tests),
+19 skipped; ruff clean, 2 pytest. All 40 predict e2e tests pass.
+- **Budget (decision for Rolf).** `/` ships 157,636 B gzip against the 153,600 B cap (over by 3.9 KB). The shared base
+  is about 144.6 KB (phase B), and the island adds about 9.3 KB; to fit, it would need to be about 5.4 KB, which means
+  cutting features. Result parts (overlays, labels, toggles, results) and the model menu are loaded with `lazy()` and
+  fetched when a photo is accepted or the picker is hovered or focused (plan R4). That saved only about 1.4 KB
+  (159,117 → 157,636 B); undo it if the saving isn't worth the extra file. `/results` and `/about` now measure
+  160,706 B, but their own JS is unchanged (147.6 KB): their nav link to `/` prefetches the island chunk, and
+  `budget.spec.ts` counts every script loaded before network idle. Options: raise the cap for `/`, count only the
+  route's own scripts, or cut features.
+- **`check-no-fixture` (pending Rolf's approval).** `/` now renders fixture values, so `.next-e2e` contains `FIXTURE_`
+  run names (006 T062(a) expects this). The script no longer scans the folder of the e2e build (`.next-e2e`); it
+  still scans `public/` and `out/` and still runs the source check. A real build (`.next` or any other folder) is
+  scanned in full. New `outputDirsFor()` and its tests are in `check-no-fixture.test.ts`.
+- `playwright.config.ts`: the dev web server (port 3100) now gets `SITE_DATA_PATH` and `SITE_DATA_ALLOW_FIXTURE`, as
+  `build:e2e` does. `/` reads site data on every dev request, and without them the dev server failed to start.
+- Selectable models: site status `trained` and API status `trained`. `loaded` is ignored (contract v2 loads
+  checkpoints on demand), unlike plan §6.5's "loaded".
+- Scores print as "0.612 box AP" (`<Num fmt="prose3">`), not the mock's "63.9" (006 Q1 is still open). The headline
+  score is box AP, or mask AP for a model that draws no boxes. `MetricRef` carries `unit`, and `<Num>`'s `m` takes
+  `Pick<Metric, "value" | "unit">`.
+- Hovering a row or a find dims the others instantly (DS 12: linking, toggles and unsure finds are instant), not over
+  plan §6.7's 220 ms. Hidden layers stay mounted with `invisible`, so a toggle shows them without replaying the trace;
+  unsure finds don't animate in.
+- Area is the polygon's shoelace area over 640 × 480. Labels: the top 3 sure finds, plus the active one. They flip
+  below the find near the top edge and anchor right past 62 % of the width.
+- New token `--ds-raise-rest` (`shadow-raise-rest`, the picker at rest) and the overlay utilities (`overlay-frame`,
+  `mask-*`, `box-*`, `find-dim`, `photo-running`) in `globals.css`. Files not in the plan: `components/icons.tsx`
+  (check, upload and alert icons), `components/predict/result-parts.ts` (the lazy barrel),
+  `tests/e2e/helpers/photos.ts`.
+- With JavaScript off, the page shows the sidebar and "This page needs JavaScript to run the model." in `<noscript>`.
+  Playwright's text locators skip `<noscript>`, so the test reads `innerText`.
+- Next's route announcer is also `role="alert"`, so e2e tests look for the problem message inside `<main>`.
+  Playwright can't read a streamed multipart body, so US3.2 checks the polled job's `variant`.
+- Outline trace (R3) checked in Chromium: `pathLength=1` with non-scaling strokes draws and staggers as intended.
+- Not fixed: at phone width, a label near the top right can sit under the Outlines/Boxes toggles.

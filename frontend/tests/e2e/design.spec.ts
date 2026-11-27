@@ -55,6 +55,8 @@ test.describe("/design (dev)", () => {
       "badge-ready", "badge-processing", "badge-failed", "badge-neutral", "badge-null",
       "pending", "pending-disabled", "source-line", "collapsible", "slider", "switch", "switch-on",
       "image-well", "image-well-elevated", "swipe-compare", "side",
+      "predict-steps", "predict-toggles", "predict-picker", "predict-button", "predict-button-running",
+      "predict-problem", "predict-skeleton", "predict-list",
     ]) {
       await expect(page.locator(`[data-demo="${demo}"]`).first(), demo).toBeAttached();
     }

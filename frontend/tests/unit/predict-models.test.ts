@@ -49,7 +49,7 @@ describe("buildPredictData", () => {
     expect(byId.seg_only).toMatchObject({ drawsBoxes: false, drawsMasks: true });
   });
 
-  test("maps each metric to a MetricRef whose path resolves to it", () => {
+  test("maps each metric to a MetricRef (with its unit, for <Num>) whose path resolves to it", () => {
     const data = fixture();
     const { models } = buildPredictData(data);
     let refs = 0;
@@ -59,7 +59,14 @@ describe("buildPredictData", () => {
         refs++;
         const metric = resolvePath(data, ref.path) as SiteData["headline"]["box"]["AP"];
         expect(ref.path).toMatch(/^variants\[\d+\]\.test_(box_ap|mask_ap|miou)$/);
-        expect(ref).toEqual({ path: ref.path, value: metric.value, runs: metric.runs, split: metric.split, n: metric.n });
+        expect(ref).toEqual({
+          path: ref.path,
+          value: metric.value,
+          unit: metric.unit,
+          runs: metric.runs,
+          split: metric.split,
+          n: metric.n,
+        });
       }
     }
     expect(refs).toBeGreaterThan(0);

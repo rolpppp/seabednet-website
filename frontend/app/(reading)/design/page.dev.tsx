@@ -15,6 +15,14 @@ import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { LayerToggles } from "@/components/predict/layer-toggles";
+import { ModelPicker } from "@/components/predict/model-picker";
+import { PredictButton } from "@/components/predict/predict-button";
+import { ProblemMessage } from "@/components/predict/problem-message";
+import { ResultList } from "@/components/predict/result-list";
+import { ResultSkeleton } from "@/components/predict/result-skeleton";
+import { StepList } from "@/components/predict/step-list";
+import type { Find } from "@/lib/predict/finds";
 
 /*
   Style reference (US4). It exists only when NODE_ENV is not "production" (next.config.ts pageExtensions) and is not
@@ -93,6 +101,14 @@ const CB_SWATCHES = [
   "bg-(--ds-cb-1)", "bg-(--ds-cb-2)", "bg-(--ds-cb-3)", "bg-(--ds-cb-4)",
   "bg-(--ds-cb-5)", "bg-(--ds-cb-6)", "bg-(--ds-cb-7)", "bg-(--ds-cb-8)",
 ] as const;
+
+// Placeholder finds for the result list: made-up classes and scores, not model output (Art. I).
+const SAMPLE_FINDS: Find[] = [
+  { id: "a", kind: "mask", className: "example class a", score: 0.9, polygon: [], bbox: [0, 0, 1, 1], areaPct: 1.2, unsure: false, label: "Example class a 1" },
+  { id: "b", kind: "box", className: "example class b", score: 0.7, polygon: null, bbox: [0, 0, 1, 1], areaPct: null, unsure: false, label: "Example class b 1" },
+  { id: "c", kind: "mask", className: "example class a", score: 0.4, polygon: [], bbox: [0, 0, 1, 1], areaPct: 0.5, unsure: true, label: "Example class a 2" },
+];
+const SAMPLE_RANKS = { "example class a": 0, "example class b": 1 };
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -284,6 +300,37 @@ export default function Page() {
         </div>
         <div data-demo="swipe-compare">
           <SwipeCompare before={<Plate label="Before" />} after={<Plate label="After" />} label="Compare example image and output" />
+        </div>
+      </Section>
+
+      <Section title="Predict (010)">
+        <div data-demo="predict-steps" className="side rounded-well p-6">
+          <StepList current={2} />
+        </div>
+        <div className="flex max-w-120 flex-col gap-4">
+          <div className="flex justify-end rounded-control bg-well p-4">
+            <span data-demo="predict-toggles">
+              <LayerToggles shown={{ masks: true, boxes: false }} can={{ masks: true, boxes: true }} onToggle={() => {}} />
+            </span>
+          </div>
+          <span data-demo="predict-picker">
+            <ModelPicker slot="Model" name="Example model" score="score" open={false} menuId="demo-menu" onToggle={() => {}} />
+          </span>
+          <span data-demo="predict-button">
+            <PredictButton label="Predict" running={false} disabled={false} hint="Hint text under the button." onPress={() => {}} />
+          </span>
+          <span data-demo="predict-button-running">
+            <PredictButton label="Predicting…" running disabled hint="" onPress={() => {}} />
+          </span>
+          <span data-demo="predict-problem">
+            <ProblemMessage message="A problem message in plain words." />
+          </span>
+          <span data-demo="predict-skeleton">
+            <ResultSkeleton breathing={false} />
+          </span>
+          <span data-demo="predict-list">
+            <ResultList finds={SAMPLE_FINDS} ranks={SAMPLE_RANKS} active={null} pin={null} onHover={() => {}} onPin={() => {}} />
+          </span>
         </div>
       </Section>
 

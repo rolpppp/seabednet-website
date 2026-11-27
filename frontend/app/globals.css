@@ -106,6 +106,8 @@
   --ds-well-shadow: 0 1px 2px rgb(10 30 41/.08), 0 28px 56px -24px rgb(10 30 41/.45);
   --ds-pop-shadow: 0 1px 2px rgb(10 30 41/.05), 0 16px 40px -16px rgb(10 30 41/.28);
   --ds-raise: 0 1px 2px rgb(10 30 41/.1), 0 2px 8px -2px rgb(10 30 41/.08);
+  /* DS 9.3: the resting model picker uses --raise's first layer only */
+  --ds-raise-rest: 0 1px 2px rgb(10 30 41/.1);
   --ds-button-shadow: 0 1px 2px rgb(6 78 108/.18);
   --ds-button-shadow-hover: 0 1px 2px rgb(6 78 108/.2), 0 10px 24px -10px rgb(6 78 108/.55);
   --ds-handle-shadow: 0 2px 6px rgb(6 18 26/.35), 0 10px 24px -8px rgb(6 18 26/.5);
@@ -306,6 +308,7 @@
   --shadow-well: var(--ds-well-shadow);
   --shadow-pop: var(--ds-pop-shadow);
   --shadow-raise: var(--ds-raise);
+  --shadow-raise-rest: var(--ds-raise-rest);
   --shadow-button: var(--ds-button-shadow);
   --shadow-button-hover: var(--ds-button-shadow-hover);
   --shadow-handle: var(--ds-handle-shadow);
@@ -582,6 +585,64 @@
 }
 @utility animate-breathe-slow {
   animation: breathe var(--ds-d-skeleton) ease-in-out infinite;
+}
+
+/* DS 8 overlays on the photo, drawn in the 640 × 480 frame. Strokes keep their width on screen (non-scaling) and
+   scale with the displayed photo: one frame px is 100cqw / 640 of the photo box, which is a size container
+   (`overlay-frame`). Each find sets --c to its class colour (lib/predict/colours.ts). */
+@utility overlay-frame {
+  container-type: size;
+}
+@utility mask-fill {
+  fill: var(--c);
+  fill-opacity: .24;
+}
+@utility mask-fill-active {
+  fill-opacity: .46;
+}
+@utility mask-halo {
+  fill: none;
+  stroke: var(--halo);
+  stroke-opacity: .65;
+  stroke-width: calc(100cqw / 640 * 4.5);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+@utility mask-line {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: calc(100cqw / 640 * 2);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+@utility mask-line-active {
+  stroke-width: calc(100cqw / 640 * 3);
+}
+@utility box-halo {
+  fill: none;
+  stroke: var(--halo);
+  stroke-opacity: .6;
+  stroke-width: calc(100cqw / 640 * 4.5);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+@utility box-line {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: calc(100cqw / 640 * 2.25);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+/* Selection: every other find dims to 16 % (DS 8). Instant: hover linking is deliberately still (DS 12). */
+@utility find-dim {
+  opacity: .16;
+}
+/* Running: the photo dims to 50 % and scales to .985 (DS 9.14). */
+@utility photo-running {
+  opacity: .5;
+  scale: .985;
 }
 
 @layer base {

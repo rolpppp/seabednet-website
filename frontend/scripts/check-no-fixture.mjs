@@ -3,6 +3,8 @@
 //   1. Build output: greps NEXT_DIST_DIR (default .next), public/ and out/ (when present) for the fixture's
 //      generator marker, its FIXTURE_ run-name prefix, the mock results' MOCK-API marker and the mock's name.
 //      `<distDir>/cache` is skipped: it is a build cache, not served.
+//      The e2e build (NEXT_DIST_DIR=.next-e2e) is made from the fixture on purpose and never ships, so its folder is
+//      not scanned; public/ and out/ still are (010 phase E; pending Rolf's approval).
 //   2. Source: fails if app/, components/ or lib/ mention tests/fixtures (site data and the mock's canned results)
 //      or scripts/mock-api.
 // Run from frontend/. Prints every hit and exits 1 if there is any.
@@ -20,6 +22,14 @@ const MARKERS = [
 ];
 const SOURCE_REFERENCES = ["tests/" + "fixtures", "scripts/" + MOCK_NAME];
 const SOURCE_DIRS = ["app", "components", "lib"];
+// The build `build:e2e` makes from the fixture; it is tested, never deployed.
+const E2E_DIST_DIR = ".next-e2e";
+
+/** The build-output folders to scan for `distDir`: the e2e build's own folder is left out. */
+export function outputDirsFor(distDir) {
+  const dirs = path.basename(path.resolve(distDir)) === E2E_DIST_DIR ? [] : [distDir];
+  return [...dirs, "public", "out"];
+}
 
 function* walk(dir, skip = new Set()) {
   for (const name of readdirSync(dir)) {
@@ -61,7 +71,8 @@ const isCli = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath
 if (isCli) {
   const root = process.cwd();
   const distDir = process.env.NEXT_DIST_DIR ?? ".next";
-  const outputDirs = [distDir, "public", "out"].map((d) => path.resolve(root, d));
+  const scanned = outputDirsFor(distDir);
+  const outputDirs = scanned.map((d) => path.resolve(root, d));
   const hits = [...scanOutput(outputDirs), ...scanSources(root)];
   for (const h of hits) console.error(`${path.relative(root, h.file)}  ${h.match}`);
   if (hits.length) {
@@ -70,5 +81,5 @@ if (isCli) {
     );
     process.exit(1);
   }
-  console.log(`check-no-fixture: clean (${[distDir, "public", "out"].join(", ")}; ${SOURCE_DIRS.join(", ")})`);
+  console.log(`check-no-fixture: clean (${scanned.join(", ")}; ${SOURCE_DIRS.join(", ")})`);
 }

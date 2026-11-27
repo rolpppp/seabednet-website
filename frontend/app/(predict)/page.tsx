@@ -1,16 +1,34 @@
-// Static placeholder for the predict page (010 phase B, plan 6.1). Phase E replaces the body with the sidebar
-// and the PredictApp island; the layout (navy sidebar beside a light work area) is already DS 10.1's.
+// The predict page, the site's front door (010; DS 10.1). Static: the models and their scores are read from
+// site_data.json at build time (FR-012, FR-013); everything else happens in the PredictApp island.
+import type { Metadata } from "next";
+import { PredictApp } from "@/components/predict/predict-app";
+import { HeadlineScore } from "@/components/predict/score";
+import { SidebarAbout, SidebarHead } from "@/components/predict/sidebar";
+import { copy } from "@/lib/predict/copy";
+import { DEFAULT_MODEL_IDS, loadPredictData } from "@/lib/predict/models.server";
+import { SITE_NAME } from "@/lib/site";
+
 export const dynamic = "error";
 
+// FR-021: the page's title is the site's name; the description is the tagline.
+export const metadata: Metadata = {
+  title: { absolute: SITE_NAME },
+  description: copy.tagline,
+  openGraph: { siteName: SITE_NAME, title: SITE_NAME, description: copy.tagline, type: "website" },
+};
+
 export default function Page() {
+  const { models, classRanks } = loadPredictData();
+  // The loader fails the build when the final model is missing, so this always finds it.
+  const finalModel = models.find((m) => m.id === DEFAULT_MODEL_IDS[0])!;
+  const scores = Object.fromEntries(models.map((m) => [m.id, <HeadlineScore key={m.id} model={m} />]));
   return (
-    <div className="flex min-h-dvh flex-wrap">
-      <aside aria-label="About this tool" className="side flex flex-[1_1_290px] flex-col gap-11 px-9 pt-11 pb-9">
-        <h1 className="text-title text-side-heading">SeaBed-Net</h1>
-      </aside>
-      <main id="main" className="flex flex-[999_1_560px] flex-col gap-7 bg-background px-14 pt-9 pb-14">
-        <p className="text-body text-text-2">This page is coming in feature 010.</p>
-      </main>
-    </div>
+    <PredictApp
+      models={models}
+      classRanks={classRanks}
+      scores={scores}
+      head={<SidebarHead />}
+      about={<SidebarAbout model={finalModel} />}
+    />
   );
 }

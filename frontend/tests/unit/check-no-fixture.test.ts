@@ -5,11 +5,12 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, test } from "vitest";
 // @ts-expect-error plain .mjs script without type declarations
-import { scanOutput as scanOutputJs, scanSources as scanSourcesJs } from "../../scripts/check-no-fixture.mjs";
+import { outputDirsFor as outputDirsForJs, scanOutput as scanOutputJs, scanSources as scanSourcesJs } from "../../scripts/check-no-fixture.mjs";
 
 type Hit = { file: string; match: string };
 const scanOutput = scanOutputJs as (dirs: string[]) => Hit[];
 const scanSources = scanSourcesJs as (root: string) => Hit[];
+const outputDirsFor = outputDirsForJs as (distDir: string) => string[];
 
 const script = path.resolve(import.meta.dirname, "../../scripts/check-no-fixture.mjs");
 const roots: string[] = [];
@@ -104,6 +105,17 @@ describe("scanSources", () => {
   });
 });
 
+describe("outputDirsFor", () => {
+  test("scans a real build's folder, public and out", () => {
+    expect(outputDirsFor(".next")).toEqual([".next", "public", "out"]);
+    expect(outputDirsFor("build-prod")).toEqual(["build-prod", "public", "out"]);
+  });
+
+  test("leaves out the e2e build, which is made from the fixture and never ships (010 phase E)", () => {
+    expect(outputDirsFor(".next-e2e")).toEqual(["public", "out"]);
+  });
+});
+
 describe("CLI", () => {
   const cli = (cwd: string, distDir?: string) => {
     const env: NodeJS.ProcessEnv = { ...process.env };
@@ -114,17 +126,30 @@ describe("CLI", () => {
   };
 
   test("exits 1 and prints each hit", () => {
-    const root = tree({ ".next-e2e/server/app/results.html": runName, "app/page.tsx": "" });
-    const { status, output } = cli(root, ".next-e2e");
+    const root = tree({ ".next/server/app/results.html": runName, "app/page.tsx": "" });
+    const { status, output } = cli(root, ".next");
     expect(status).toBe(1);
-    expect(output).toContain(path.join(".next-e2e", "server", "app", "results.html"));
+    expect(output).toContain(path.join(".next", "server", "app", "results.html"));
   });
 
   test("exits 1 on the mock's marker in the build output", () => {
-    const root = tree({ ".next-e2e/server/app/index.html": mockMarker, "app/page.tsx": "" });
-    const { status, output } = cli(root, ".next-e2e");
+    const root = tree({ ".next/server/app/index.html": mockMarker, "app/page.tsx": "" });
+    const { status, output } = cli(root, ".next");
     expect(status).toBe(1);
     expect(output).toContain(mockMarker);
+  });
+
+  test("the e2e build: fixture values in its folder pass; public/ and the source check still apply", () => {
+    const e2e = tree({ ".next-e2e/server/app/index.html": runName, "app/page.tsx": "" });
+    expect(cli(e2e, ".next-e2e").status).toBe(0);
+
+    const leaked = tree({ ".next-e2e/server/app/index.html": runName, "public/data.json": marker, "app/page.tsx": "" });
+    expect(cli(leaked, ".next-e2e").status).toBe(1);
+
+    const imported = tree({ "app/page.tsx": 'import d from "../tests/fixtures/site_data.fixture.json";' });
+    const { status, output } = cli(imported, ".next-e2e");
+    expect(status).toBe(1);
+    expect(output).toContain(path.join("app", "page.tsx"));
   });
 
   test("exits 0 on a clean tree, reading NEXT_DIST_DIR (default .next)", () => {

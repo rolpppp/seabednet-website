@@ -95,7 +95,8 @@ beyond placeholders.
 - **SC-001** Lighthouse accessibility ≥ 95 and axe: 0 serious/critical on every placeholder route, light and dark.
 - **SC-002** No hard-coded colour, radius or duration values outside the token stylesheet (enforced by a lint rule or
   a grep check in CI).
-- **SC-003** First load of a reading page transfers ≤ 150 KB of JS (gzip) excluding fonts.
+- **SC-003** First load of a reading page transfers ≤ 150 KB of JS (gzip) excluding fonts; the predict page `/` ≤ 160 KB
+  (010 SC-005). Only the route's own scripts count, not the router's prefetches of other routes (Rolf, 2026-11-27).
 - **SC-004** Zero network requests to third-party origins on any page.
 - **SC-005** No horizontal scroll at 320 px on any route.
 

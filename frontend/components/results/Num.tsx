@@ -8,8 +8,8 @@ import type { Metric } from "@/lib/site-data/types.generated";
 type NumFmt = Exclude<Fmt, "date">;
 
 export type NumProps = { fmt: NumFmt; className?: string } & (
-  /** A Metric: formatted in its own unit. */
-  | { m: Metric; path: MetricPath }
+  /** A Metric (only its value and unit are read): formatted in its own unit. */
+  | { m: Pick<Metric, "value" | "unit">; path: MetricPath }
   /** A plain number field (params, deltas). Fraction unless `unit` says otherwise. */
   | { value: number; field: NumberPath; unit?: Unit }
   /** A number the page derives rather than reads (the noise rule); allowlisted in the trace test, no data-metric. */

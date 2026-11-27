@@ -17,7 +17,7 @@ function fail(path: string, problem: string): never {
 
 function metricRef(metric: MetricOrNull | undefined, path: MetricPath): MetricRef | null {
   if (!metric) return null;
-  return { path, value: metric.value, runs: [...metric.runs], split: metric.split, n: metric.n };
+  return { path, value: metric.value, unit: metric.unit, runs: [...metric.runs], split: metric.split, n: metric.n };
 }
 
 function toModel(v: Variant, index: number, menuOrder: number): PredictModel {

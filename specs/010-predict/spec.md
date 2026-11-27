@@ -228,7 +228,8 @@ downloads and the threshold slider return in later specs.
 - **SC-003** axe: 0 serious/critical violations in every state: first visit, photo chosen, running, result, unsure
   shown, menu open, compare result, problem message, phone layout.
 - **SC-004** No horizontal page scroll at 320 px; every target ≥ 44 px on touch.
-- **SC-005** `/` stays within the 150 KB gzip JS budget (001).
+- **SC-005** `/` stays within 160 KB of its own gzip JS on first load (001 SC-003; raised from 150 KB on 2026-11-27,
+  when the framework and shared code alone measured 144.6 KB).
 - **SC-006** The token and literal checks (001) pass: no colour, radius, duration or metric literals in the page code.
 - **SC-007** Usability check with 5 people (panel-like and non-technical): ≥ 4 get a result on their own photo without
   help, ≥ 4 can say what Compare's "Different on this photo" list means, and ≥ 4 understand that the box and outline

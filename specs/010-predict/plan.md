@@ -36,7 +36,7 @@ No new runtime dependency. 006's `ajv` and `json-schema-to-typescript` arrive wi
 | Data | `site_data.json` through 006's server-only loader (`lib/site-data/load.ts`) and its fixture rules (`SITE_DATA_PATH` + `SITE_DATA_ALLOW_FIXTURE=1` only in `build:e2e`). |
 | Mock API | `frontend/scripts/mock-api.mjs`, plain Node `http`, port 8001. Started by `pnpm mock:api` and by Playwright's `webServer`. |
 | Tests | Vitest + Testing Library (unit, components), Playwright + axe (e2e), as set up by 001. |
-| Budget | `/` within 150 KB gzip JS (001 SC-003). The island is the only client code besides React and Next. |
+| Budget | `/` within 160 KB of its own gzip JS (spec SC-005, 001 SC-003; was 150 KB until 2026-11-27). The island is the only client code besides React and Next. |
 
 ## 3. Constitution check
 
@@ -425,7 +425,7 @@ main. Targets get the global coarse-pointer 44 px rule.
 - `predict-first-visit` (US1), `predict-single` (US2), `predict-models` (US3), `predict-compare` (US4),
   `predict-phone` (US5 at 375 and 320), `predict-sidebar` (US6), `predict-errors` (edge cases), `predict-routes`.
 - `a11y.spec` drives `/` through the nine SC-003 states and runs axe in each.
-- `budget.spec` covers `/` (150 KB gzip).
+- `budget.spec` covers `/` (160 KB gzip, own scripts only; router prefetches blocked).
 - Updated 001 specs: `routes.ts` (drop `/lab`; `/try` checked as a redirect), `theme.spec` (workspace tests removed;
   `/` fixed light; reading pages navy in dark), `fonts-network` (Host Grotesk + JetBrains Mono; requests from the app
   origin including `/api/v1/*`), `shell.spec`/`nav.test` (new items), `tokens.test` (v5 values), `design.spec`.

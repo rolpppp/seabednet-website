@@ -7,6 +7,8 @@ import type { Metric } from "@/lib/site-data/types.generated";
 export type MetricRef = {
   path: MetricPath;
   value: number;
+  /** The metric's own unit, so <Num> formats it the way every other page does. */
+  unit: Metric["unit"];
   runs: string[];
   split: Metric["split"];
   n: number;
