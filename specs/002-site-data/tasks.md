@@ -1,7 +1,6 @@
 # 002 — Site data export: tasks
 
-**Feature:** 002-site-data · **Spec:** [spec.md](spec.md) · **Plan:** [plan.md](plan.md) (draft for the batch review
-with 003) · **Written:** 2026-11-27
+**Feature:** 002-site-data · **Spec:** [spec.md](spec.md) · **Plan:** [plan.md](plan.md) (approved 2026-11-27) · **Written:** 2026-11-27
 
 ## Inputs
 
@@ -33,82 +32,82 @@ with 003) · **Written:** 2026-11-27
 
 ## Phase 0 — Prerequisites
 
-- [ ] T001 Confirm G1 and read Rolf's answers to E1–E9; record any change in plan §3 and the sections it names —
+- [x] T001 Confirm G1 and read Rolf's answers to E1–E9; record any change in plan §3 and the sections it names —
   files: `specs/002-site-data/plan.md` — satisfies: gates
 
 ## Phase A — Schema 1.1.0 and the frontend follow-up
 
-- [ ] T010 Apply plan §5 to the schema (`schema_version` 1.1.0, `Source.ground_truth`, `per_seed_runs`, row `runs`,
+- [x] T010 Apply plan §5 to the schema (`schema_version` 1.1.0, `Source.ground_truth`, `per_seed_runs`, row `runs`,
   `control`, `delta_unit`, `config_changes_rule`, `best_published.unit` required and `.source`, `object_size`
   required, `tta` `additionalProperties: false`) — files: `specs/002-site-data/contracts/site-data.schema.json` —
   satisfies: E3, C-Art. I.2
-- [ ] T011 [P] Spec edits: FR-002 `dataset` later (E8), the two open questions answered (E4, E8), published values
+- [x] T011 [P] Spec edits: FR-002 `dataset` later (E8), the two open questions answered (E4, E8), published values
   through `published_results.yaml` (E2), the GT-file edge case (E3) — files: `specs/002-site-data/spec.md` —
   satisfies: C-Art. VI.4
-- [ ] T012 Regenerate the types and update the fixture with fake values for the new required fields; run the frontend
+- [x] T012 Regenerate the types and update the fixture with fake values for the new required fields; run the frontend
   unit tests — files: `frontend/lib/site-data/types.generated.ts`,
   `frontend/tests/fixtures/site_data.fixture.json` — satisfies: US3 AS1
-- [ ] T013 Mark 006 S1–S3, S5, S6, S8, S11 and Q2 as answered by 002's plan, with a link — files:
+- [x] T013 Mark 006 S1–S3, S5, S6, S8, S11 and Q2 as answered by 002's plan, with a link — files:
   `specs/006-results/plan.md` — satisfies: consistency
-- [ ] T014 `pnpm check` green; hand-over block for phase A — files: `GIT_COMMIT.md`
+- [x] T014 `pnpm check` green; hand-over block for phase A — files: `GIT_COMMIT.md`
 
 ## Phase B — Exporter, tests first (synthetic thesis repo)
 
-- [ ] T020 Add and pin `jsonschema` and `pyyaml`; add `../scripts/tests` to `testpaths`; `uv sync` **(network)** —
+- [x] T020 Add and pin `jsonschema` and `pyyaml`; add `../scripts/tests` to `testpaths`; `uv sync` **(network)** —
   files: `backend/pyproject.toml`, `backend/uv.lock` — satisfies: C-Art. VII.1
-- [ ] T021 [P] `make_repo(tmp_path)` fixture: three B0-shaped sidecars with chosen values, a TTA file, two SOTA
+- [x] T021 [P] `make_repo(tmp_path)` fixture: three B0-shaped sidecars with chosen values, a TTA file, two SOTA
   sidecars, a RUNS Markdown file with the real 9-column header, a SOTA Markdown file holding the quotes, two small
   annotation files, a `variants.yaml` — files: `scripts/tests/conftest.py` — satisfies: FR-006
-- [ ] T022 [P] Package skeleton: `ExportError(file, why)`, read-only file helpers with UTC mtimes,
+- [x] T022 [P] Package skeleton: `ExportError(file, why)`, read-only file helpers with UTC mtimes,
   `GENERATOR_VERSION`, the sources loader that rejects unknown keys — files: `scripts/site_data/__init__.py`,
   `scripts/site_data/files.py`, `scripts/site_data/sources.py` — satisfies: FR-001, E1
-- [ ] T023 Write failing tests for the Metric builder: n = 1 copies the stored float; n = 3 mean and sample sd rounded
+- [x] T023 Write failing tests for the Metric builder: n = 1 copies the stored float; n = 3 mean and sample sd rounded
   to 6 dp; `per_seed` and `per_seed_runs` in order; mixed `ann` or `notebook` across seeds fails; a missing seed
   fails, and with `--allow-partial` gives n = 2 and a warning — files: `scripts/tests/test_headline.py`,
   `scripts/tests/test_failures.py` — satisfies: US2, edge "seed missing"
-- [ ] T024 Implement `metric.py` and `tables/headline.py` (headline + object_size) — files:
+- [x] T024 Implement `metric.py` and `tables/headline.py` (headline + object_size) — files:
   `scripts/site_data/metric.py`, `scripts/site_data/tables/headline.py` — satisfies: FR-002, FR-003
-- [ ] T025 [P] Write failing tests, then `tables/tta.py`: mean of the `tta` blocks, `tta: true`, the plain-vs-sidecar
+- [x] T025 [P] Write failing tests, then `tables/tta.py`: mean of the `tta` blocks, `tta: true`, the plain-vs-sidecar
   tie check fails on a mismatch — files: `scripts/tests/test_tta.py`, `scripts/site_data/tables/tta.py` — satisfies:
   FR-002, C-Art. I.4
-- [ ] T026 [P] Write failing tests, then `tables/benchmarks.py` and the published-results loader: ours from
+- [x] T026 [P] Write failing tests, then `tables/benchmarks.py` and the published-results loader: ours from
   sidecars as fractions; published values keep `percent`; a `quote` missing from its file fails; a quote that doesn't
   contain its value fails — files: `scripts/tests/test_benchmarks.py`, `scripts/site_data/tables/benchmarks.py`,
   `scripts/site_data/sources.py` — satisfies: FR-002, E2, C-Art. I.7, edge "units"
-- [ ] T027 Write failing tests for config changes: baseline first with null deltas; a row located by section and bold
+- [x] T027 Write failing tests for config changes: baseline first with null deltas; a row located by section and bold
   label; header row changed → fails; row missing → fails; `-0.0000` → 0.0; the reading rule (NDD, improved, worse);
   a mixed row fails; the verdict cross-check fails both ways; `dropped` with evidence; `config_changes_rule` with its
   quote — files: `scripts/tests/test_config_changes.py` — satisfies: FR-004, C-Art. I.5, edges "n = 1", "DAPFT"
-- [ ] T028 Implement `markdown.py` and `tables/config_changes.py` — files: `scripts/site_data/markdown.py`,
+- [x] T028 Implement `markdown.py` and `tables/config_changes.py` — files: `scripts/site_data/markdown.py`,
   `scripts/site_data/tables/config_changes.py` — satisfies: FR-002, FR-004
-- [ ] T029 [P] Write failing tests, then `tables/variants.py`: file order; copied fields; missing `what_changed` fails
+- [x] T029 [P] Write failing tests, then `tables/variants.py`: file order; copied fields; missing `what_changed` fails
   naming the variant; pending → null metrics; trained → metrics from `metric_runs`; `det_only`/`seg_only` null for the
   absent head; `test_miou` null unless listed — files: `scripts/tests/test_variants.py`,
   `scripts/site_data/tables/variants.py` — satisfies: FR-002, C-Art. I.6, I.8
-- [ ] T030 [P] Write failing tests, then `tables/classes.py`: names and ids from `categories`; rank by (−instances,
+- [x] T030 [P] Write failing tests, then `tables/classes.py`: names and ids from `categories`; rank by (−instances,
   id); `names_from` must equal `variants.yaml` `annotations` — files: `scripts/tests/test_classes.py`,
   `scripts/site_data/tables/classes.py` — satisfies: FR-002, C-Art. IV.9, E7
-- [ ] T031 Write failing tests, then `meta.py`, `write.py` and the CLI: schema validation; deterministic dump; atomic
+- [x] T031 Write failing tests, then `meta.py`, `write.py` and the CLI: schema validation; deterministic dump; atomic
   replace, so a failure leaves the old file byte for byte; `thesis_repo_commit` null when git fails;
   `generator_version` never starts "FIXTURE"; `--check` validates without a repo and refuses fixture data; exit codes;
   no write-mode `open` anywhere in the package except `write.py` — files: `scripts/site_data/meta.py`,
   `scripts/site_data/write.py`, `scripts/export_site_data.py`, `scripts/tests/test_determinism.py`,
   `scripts/tests/test_check_mode.py`, `scripts/tests/test_failures.py` — satisfies: US1, FR-005, FR-007, C-Art. IV.1
-- [ ] T032 Add `export:site-data` and `check:site-data-export` scripts and ruff over `../scripts`; `pnpm check` green;
+- [x] T032 Add `export:site-data` and `check:site-data-export` scripts and ruff over `../scripts`; `pnpm check` green;
   hand-over block for phase B — files: `package.json`, `GIT_COMMIT.md` — satisfies: FR-007
 
 ## Phase C — Real sources (lab PC, reads the thesis repo)
 
-- [ ] T033 Write `site_data_sources.yaml` per plan §6.2 with the E4 rows, and `published_results.yaml` with each
+- [x] T033 Write `site_data_sources.yaml` per plan §6.2 with the E4 rows, and `published_results.yaml` with each
   quote copied verbatim from the thesis file (read the file; never type a value from memory) **(thesis)** — files:
   `scripts/site_data_sources.yaml`, `scripts/published_results.yaml` — satisfies: E1, E2, C-Art. I.1
-- [ ] T034 Write `test_real_repo.py` (skipped unless `SEABEDNET_REPO` is absolute): export succeeds; headline equals
+- [x] T034 Write `test_real_repo.py` (skipped unless `SEABEDNET_REPO` is absolute): export succeeds; headline equals
   the table in the thesis's `WEBSITE_HANDOFF_SEABED_LENS.md` at its precision (SC-003); runs in < 10 s (SC-002) —
   files: `scripts/tests/test_real_repo.py` — satisfies: SC-002, SC-003
 - [ ] T035 After G3: run the export against the thesis repo; run it twice and diff (only `generated_at` may differ);
   open `data/site_data.json` and spot-check five numbers against their source files; report any export error to Rolf
   rather than working around it **(thesis)** — files: `data/site_data.json` — satisfies: US1 AS1, US1 AS3, US2
-- [ ] T036 `pnpm check` green; hand-over block for phase C (the sources files) — files: `GIT_COMMIT.md`
+- [x] T036 `pnpm check` green; hand-over block for phase C (the sources files) — files: `GIT_COMMIT.md`
 
 ## Phase D — Real data in use
 

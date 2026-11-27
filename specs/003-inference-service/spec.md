@@ -1,6 +1,6 @@
 # 003 — Inference service
 
-**Status:** Ready for planning · **Host:** lab PC (RTX 4070 Ti, dedicated to the site once deployed) · **Phase:** 2 · **Depends on:** — · **Rules:** C-Art. IV, VII, VIII ·
+**Status:** Planned 2026-11-27 ([plan](plan.md), [tasks](tasks.md), [quickstart](quickstart.md)) · **Host:** lab PC (RTX 4070 Ti, dedicated to the site once deployed) · **Phase:** 2 · **Depends on:** — · **Rules:** C-Art. IV, VII, VIII ·
 **Contract:** [`contracts/api.md`](contracts/api.md)
 
 ## Summary
@@ -50,17 +50,21 @@ defence, when training has finished, so the GPU belongs to the site.
 
 ## Edge cases
 
-- Image of a different size or aspect ratio → resized to 640 × 480 for inference exactly as the evaluation pipeline does;
-  results are reported in the 640 × 480 frame with the original size recorded.
+- Image of a different size or aspect ratio → resized to 640 × 480 for inference exactly as the evaluation pipeline does
+  (a plain stretch with `cv2.resize(INTER_LINEAR)`, no letterbox or crop; confirmed in plan F1); results are reported in
+  the 640 × 480 frame with the original size recorded.
 - Zero detections or zero masks → valid result with empty lists and zero counts.
 - Box and mask counts differ → valid; never reconciled (C-Art. IV.5).
-- Flip TTA requested → two passes, merged exactly as `eval_tta_flip.py` does; flagged `tta: true` in the result.
+- Flip TTA requested → two passes, merged exactly as `eval_tta_flip.py` does; flagged `tta: true` in the result. Until
+  TTA has its own parity reference (after the demo), `tta=true` returns `400 tta_unavailable` (plan D6).
 - Variant requested that is pending → 409 with `status: "pending"`.
 - Request while models are still loading at start-up → `503 not_ready` with a plain message; nothing is queued.
 - Worker crash mid-job → job becomes `failed` with a message; the next job reloads the model.
 - Uploaded file retention → the upload and its result are deleted as soon as the response for the finished job
   (`done` or `failed`) is sent; later requests for that job return 404 (C-Art. VIII.1). To run another model, the
   browser sends the photo again.
+- The visitor closes the tab before the result is fetched → the job and its photo are deleted 120 s after the job
+  finishes, or after the last poll of a queued job (`JOB_TTL_S`, plan D8).
 
 ## Functional requirements
 
@@ -72,7 +76,8 @@ defence, when training has finished, so the GPU belongs to the site.
   that doesn't draw a layer returns an empty list for it. Adding a trained checkpoint is a one-entry change.
 - **FR-003** Model loading follows C-Art. IV.2 exactly and asserts zero skipped tensors; config is never hand-written.
 - **FR-004** Decoding uses the namespace's `decode_detections` / `decode_masks` unchanged (C-Art. IV.3).
-- **FR-005** Inference in bf16 autocast on the GPU. The DINOv2 hub offline fallback is included (C-Art. IV.4). A CPU
+- **FR-005** Inference on the GPU at the evaluation's precision: fp32, as `eval_test_verified.py` runs (plan F3, D1;
+  needs C-Art. IV.4 amended from "bf16 autocast"). The DINOv2 hub offline fallback is included (C-Art. IV.4). A CPU
   path exists for development on machines without CUDA only; it is never used in deployment.
 - **FR-006** An in-process job queue with a single worker; an LRU cache holds at most 2–3 loaded variants (configurable).
 - **FR-007** Masks are returned as COCO RLE and as simplified polygons (for the SVG overlay); boxes as `[x, y, w, h]` in
@@ -80,8 +85,9 @@ defence, when training has finished, so the GPU belongs to the site.
 - **FR-008** Later (005), not in contract v2: files per job, `overlay.png` (drawn like the thesis figures), `coco.json`
   (detections and segmentations as COCO results), `counts.csv` (class, boxes, masks). They will need their own
   retention rule under C-Art. VIII.1.
-- **FR-009** Uploads are validated by content (magic bytes and decode), not only by extension; EXIF is stripped; files
-  live under `data/uploads/` only while their job runs and are deleted as soon as its response is sent.
+- **FR-009** Uploads are validated by content (magic bytes and decode), not only by extension. They are never written
+  to disk: the bytes are decoded at once, and only the pixels (never EXIF or other metadata) are held in memory until the
+  job's finished response is sent (plan D5).
 - **FR-010** Device is set by configuration (`DEVICE=cuda|cpu`, default `cuda`). With `cuda`, the service refuses to
   start if CUDA is unavailable, rather than silently falling back to CPU.
 - **FR-011** `scripts/parity_check.py`: 20 fixed test image IDs; compares per image the sorted detections (label exact,
@@ -131,6 +137,8 @@ Video input, accounts, persistent galleries of user uploads, horizontal scaling,
 - ~~Should the site stay up after the defence~~ — resolved 2026-11-27: no; it runs only during recording sessions.
 - ~~Upload retention period~~ — resolved 2026-11-25: deleted as soon as the response is sent (C-Art. VIII.1 v1.2.0,
   010 FR-016).
-- [NEEDS CLARIFICATION: where checkpoints live for the service — read in place from `SEABEDNET_REPO`, or copied to a
-  checkpoints directory?]
-- [NEEDS CLARIFICATION: the 20 parity image IDs — choose now so they never change]
+- ~~Where checkpoints live~~ — resolved 2026-11-27: read in place, `$SEABEDNET_REPO/<checkpoint_id>.pth`, mounted
+  read-only (plan D3).
+- ~~The 20 parity image IDs~~ — resolved 2026-11-27: the list in plan §6.10, frozen in `scripts/parity_images.json`
+  (plan D4).
+- Deferred to after the demo (plan D7): US3 (samples, precompute), `POST /compare`, flip TTA.

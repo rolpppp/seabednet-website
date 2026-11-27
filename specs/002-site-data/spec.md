@@ -1,6 +1,6 @@
 # 002 — Site data export
 
-**Status:** Ready for planning · **Phase:** 1 · **Depends on:** — · **Rules:** C-Art. I, IV
+**Status:** Planned 2026-11-27 ([plan](plan.md), [tasks](tasks.md)) · **Phase:** 1 · **Depends on:** — · **Rules:** C-Art. I, IV
 
 ## Summary
 
@@ -44,6 +44,9 @@ export is the single source of truth.
 - A comparison row with n = 1 and |Δ| < 0.03 → `reading: "no_detectable_difference"` (C-Art. I.5).
 - DAPFT rows → `reading: "dropped"` with evidence IDs (F29, F33, F116, F121).
 - Variant without checkpoint → `status: "pending"`, no metrics.
+- Numbers scored on different annotation files (the 09-14, 10-28 and 10-31 JODD GT) → every metric records its GT file
+  (`source.ground_truth`); a metric is never averaged across GT files, and seed files that disagree on the GT fail the
+  export.
 
 ## Functional requirements
 
@@ -53,11 +56,14 @@ export is the single source of truth.
   seeds), `tta` (flip TTA box and mask AP, AP50 from `tta_flip_test_results.json`), `object_size` (derived from
   headline), `benchmarks` (RUOD under UDINO and EDB-Net protocols, UIIS10K box and mask; best published value, its model
   and parameter count; ours with 352 M), `config_changes` (rows from `RUNS_2026-09-28_TO_2026-10-09.md` comparison
-  tables: change, split, n, Δ box AP, Δ mask AP, reading), `variants` (from `backend/variants.yaml`: id, name, what
+  tables: change, control, runs, split, n, Δ box AP, Δ mask AP, reading; plus the 0.03 rule with its source as
+  `config_changes_rule`), `variants` (from `backend/variants.yaml`: id, name, what
   changed, component, status, group, description, draws_boxes, draws_masks and menu_order copied as they are, with
   menu_order set only for the six predict variants of 010; test box AP, mask AP and mIoU when trained, test_miou
   exported the same way as test_box_ap and test_mask_ap), `classes` (20 names and ids from the annotation file
-  `categories`), `dataset` (counts and review coverage from `JODD_DATASET_ANN.md`, when available).
+  `categories`). The `dataset` table (counts and review coverage from `JODD_DATASET_ANN.md`) is later work. Published
+  values (best published row, parameter counts) come from `scripts/published_results.yaml`, where each value carries a
+  verbatim quote of the thesis file that states it; the export fails if the quote isn't found there.
 - **FR-003** Every metric object follows the schema's `Metric` definition: `value`, `unit`, `split`, `n`, `runs[]`,
   `source`, `source_mtime`, optional `sd`, `per_seed[]`, `tta` flag.
 - **FR-004** Markdown sources (`SOTA_COMPARISON_*.md`, `RUNS_*.md`) are parsed by explicit table locators that fail
@@ -86,6 +92,7 @@ Per-class AP and the training-progression table (later); precomputed predictions
 
 ## Open questions
 
-- [NEEDS CLARIFICATION: is `JODD_DATASET_ANN.md` final enough to publish counts and review coverage?]
-- [NEEDS CLARIFICATION: for config-change rows, which comparison tables in `RUNS_2026-09-28_TO_2026-10-09.md` are in
-  scope for the MVP?]
+- ~~Is `JODD_DATASET_ANN.md` final enough to publish?~~ — deferred 2026-11-27: the `dataset` table is later work, so
+  `reviewed_fraction` is `null` until then (plan E7, E8).
+- ~~Which config-change rows are in the MVP?~~ — resolved 2026-11-27: the baseline C2F_MDUAL, then every row whose
+  control is C2F_MDUAL (sections 1–3), and D13_C2F_MDUAL (section 4) as `dropped` (plan E4).

@@ -13,6 +13,14 @@ Changes from v1:
 - Score floor 0.05; the client decides the display threshold (was "default 0.30").
 - New error `503 not_ready`. `POST /compare` stays but 010 does not use it.
 
+Clarified 2026-11-27 by 003's plan (still v2: each change adds a value or states existing behaviour):
+
+- Geometry confirmed against the evaluation pipeline (plan F1).
+- `GET /health` `status` may be `"starting"` or `"failed"` as well as `"ok"`.
+- New errors `400 invalid_request`, `400 tta_unavailable`, `404 unknown_variant`.
+- `polygon` outlines a mask's largest connected part; `rle` and `area` cover the whole mask.
+- A finished job nobody fetches is deleted after 120 s.
+
 Base path `/api/v1`. JSON over HTTPS. Times in milliseconds. Coordinates in the 640 × 480 inference frame, origin top
 left, `[x, y, w, h]`. Errors use `{ "error": { "code": string, "message": string } }` with a plain-language message
 the UI can show as-is.
@@ -20,13 +28,17 @@ the UI can show as-is.
 ## Geometry
 
 The API resizes every upload to 640 × 480 **without keeping the aspect ratio** (constitution Art. VIII.1) and returns
-`original_width` and `original_height`. All coordinates are in the 640 × 480 frame; the client maps them back onto the
-photo. **To be confirmed against the evaluation pipeline in 003's plan.** If evaluation letterboxes or crops instead,
-this section and the client's mapping change together.
+`original_width` and `original_height` (after the photo's EXIF orientation is applied, so they describe the photo as a
+browser shows it). All coordinates are in the 640 × 480 frame; the client maps them back onto the photo. This is what
+evaluation does: `cv2.resize(img, (640, 480), INTER_LINEAR)` with no letterbox or crop, and boxes mapped back with
+separate x and y scales (003 plan F1, confirmed 2026-11-27).
 
 ## `GET /health`
 
-`200 { "status": "ok", "device": "cuda" | "cpu", "loaded_variants": ["b0"], "queue_depth": 0 }`
+`200 { "status": "ok" | "starting" | "failed", "device": "cuda" | "cpu", "loaded_variants": ["b0"], "queue_depth": 0 }`
+
+`starting` while the models load (then `POST /predict` returns `503 not_ready`); `failed` if the final model couldn't be
+loaded (the server log says why).
 
 ## `GET /variants`
 
@@ -58,11 +70,12 @@ Returns `[]` when `SAMPLES_ENABLED=false`.
 ## `POST /predict`
 
 `multipart/form-data`: `image` (file) **or** `sample_id`; `variant` (default `b0`); `tta` (`true|false`, default
-`false`; 010 always sends `false`).
+`false`; 010 always sends `false`; until flip TTA has its own parity check, `true` returns `400 tta_unavailable`).
 
 - `202 { "job_id": "j_…", "status": "queued", "estimate_ms": 9000 }`
 - `200 { "job_id": "j_…", "status": "done", "result": PredictionResult }` when served from precomputed results
-- `400 invalid_image` · `413 too_large` (> 10 MB) · `409 variant_pending` · `429 busy` (with `Retry-After`) ·
+- `400 invalid_image` · `400 invalid_request` (no photo, or both a photo and a sample) · `400 tta_unavailable` ·
+  `404 unknown_variant` · `413 too_large` (> 10 MB) · `409 variant_pending` · `429 busy` (with `Retry-After`) ·
   `503 not_ready` (models are still loading; a plain message, for example "The model is still starting. Try again in
   a minute.")
 
@@ -84,7 +97,8 @@ Returns `[]` when `SAMPLES_ENABLED=false`.
 ```
 
 Clients poll every 500 ms. Once a response with `status` `done` or `failed` has been sent, the job is finished: the
-upload and the result are deleted, and later requests for that job return `404 not_found`.
+upload and the result are deleted, and later requests for that job return `404 not_found`. A finished job that nobody
+fetches is deleted 120 s after it finishes, and a queued job nobody polls for 120 s is dropped.
 
 ## `PredictionResult`
 
@@ -115,6 +129,8 @@ Rules:
   `detections: []`.
 - Scores are returned down to the evaluation floor (0.05). The client decides what to show (010 uses 0.50) without a
   new request.
+- `polygon` outlines the mask's largest connected part. `rle` is the whole mask, and `area` counts all of its pixels
+  in the 640 × 480 frame.
 - `ground_truth` is present only for samples with annotations.
 - No `files` links in v1. Downloads (overlay PNG, COCO JSON, counts CSV) are later work (005) and will need their own
   retention rule.

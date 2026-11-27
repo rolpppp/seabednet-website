@@ -1,6 +1,6 @@
 # 003 — Inference service: implementation plan
 
-**Status:** Draft for review (batch review with 002, 2026-11-27) · **Spec:** [spec.md](spec.md) ·
+**Status:** Approved 2026-11-27 (batch review with 002; every recommendation in section 3 accepted) · **Spec:** [spec.md](spec.md) ·
 **Contract:** [contracts/api.md](contracts/api.md) (v2) · **Quickstart:** [quickstart.md](quickstart.md) ·
 **Depends on:** `backend/variants.yaml` (010), the thesis repo through `SEABEDNET_REPO` (read-only) ·
 **Rules:** C-Art. IV, VII, VIII
@@ -76,6 +76,23 @@ named sections change.
 | Model cache | `OrderedDict` LRU, `MODEL_CACHE_SIZE=2` by default. B0 is pinned: loaded at start-up, warmed with one inference, never evicted (FR-015). |
 | Precision | fp32 under `torch.no_grad()`, as in evaluation (D1). |
 | Tests | pytest 9.2.0 + httpx (already pinned). GPU tests are marked `gpu` and skipped unless `RUN_GPU_TESTS=1`, and run only inside the container. |
+
+**Implementation notes (phases B–C, 2026-11-27).** Where the code differs from the table above, or fills it in:
+
+- T010 pins (host `uv`): `python-multipart` 0.0.33, `pyyaml` 6.0.3, `opencv-python-headless` 5.0.0.93 and `numpy`
+  2.1.2 (the container's exact versions), `pycocotools` 2.0.11 (also the container's), `jsonschema` 4.26.0 (for
+  002). FastAPI 0.162.0 runs on 3.11.
+- Container: `requirements-container.txt` adds six wheels with hashes: fastapi, starlette, uvicorn, python-multipart,
+  plus `annotated-doc` and `opentelemetry-api`, which FastAPI 0.162.0 imports at runtime. Everything else is taken
+  from `seabednet:v2` unchanged (pydantic 2.13.4, anyio 4.14.2, PyYAML 6.0.2). The image built as
+  `seabed-lens-api:def12cc7b029`, the version assertion passed, and the fake engine ran in it on the CPU.
+- Uploads are parsed with python-multipart's streaming parser into memory. Starlette's own form parser spools parts
+  over 1 MB to a temporary file, which FR-009 forbids.
+- Queue: a `deque` under a `threading.Condition` instead of `queue.Queue`, so the sweeper can drop a queued job and
+  the depth check and the append happen under one lock.
+- GPU tests skip unless torch imports, CUDA is visible and `SEABEDNET_REPO` holds the thesis repo (no
+  `RUN_GPU_TESTS` flag). The image has no pytest, so T036 needs it installed in a throwaway container.
+- Ruff `line-length` is now 120 for `backend/` and `scripts/`.
 
 ## 5. Constitution check
 
@@ -198,7 +215,7 @@ bytes ──read_upload──► RGB uint8 (h0, w0)          # cv2.imdecode(IMRE
   (`secrets.token_urlsafe`), so they can't be guessed.
 - **Worker.** Takes jobs in FIFO order. Sets `running` and `step` ("Loading model" when the variant isn't loaded,
   then "Running detection and segmentation"). Builds the result, or `failed` with `{code: "inference_failed",
-  message: "Something went wrong while running the model. Try again."}`. On an exception the worker drops that
+  message: <the mock's failed message, section 6.6>}`. On an exception the worker drops that
   variant from the cache, so the next job reloads it (spec edge case), logs the traceback without image data, and
   carries on. A CUDA out-of-memory error is reported the same way.
 - **Estimates.** `estimate_ms = (jobs ahead + 1) × median of the last 20 model times for that variant` (B0's warm-up
@@ -214,18 +231,20 @@ bytes ──read_upload──► RGB uint8 (h0, w0)          # cv2.imdecode(IMRE
 ### 6.6 Errors
 
 All errors use `{ "error": { "code", "message" } }`. The messages are plain English the UI can show as they are
-(DS §14).
+(DS §14). Where 010's mock (`frontend/scripts/mock-api.mjs`) already has a message for the same case, the API uses the
+same words, so the page reads the same against the mock and the real API. A failed job uses the mock's
+"The model couldn’t finish this photo. Please try again." (`inference_failed`).
 
 | Status | Code | When | Message |
 |---|---|---|---|
-| 400 | `invalid_image` | not JPEG/PNG by magic bytes, decode fails, or more than 40 megapixels | "This file isn't a JPEG or PNG photo we can open." |
-| 400 | `invalid_request` | neither `image` nor `sample_id`, both given, or bad `tta` value | "Send one photo with the request." |
+| 400 | `invalid_image` | not JPEG/PNG by magic bytes, decode fails, or more than 40 megapixels | "That file isn’t a JPG or PNG photo. Please choose another one." |
+| 400 | `invalid_request` | neither `image` nor `sample_id`, both given, or bad `tta` value | "No photo was sent. Please choose a JPG or PNG photo." |
 | 400 | `tta_unavailable` | `tta=true` (D6) | "Flip test-time augmentation isn't available yet." |
 | 404 | `unknown_variant` | variant id not in the registry | "There's no model with that name." |
 | 404 | `not_found` | job unknown, finished and already sent, or swept | "This result is no longer available. Run the model again." |
-| 409 | `variant_pending` | variant has no checkpoint | "This model hasn't been trained yet." |
-| 413 | `too_large` | body > 10 MB (checked while reading, so a large upload is cut off early) | "This photo is larger than 10 MB." |
-| 429 | `busy` | `MAX_QUEUE` reached; `Retry-After: 10` | "The model is busy. Try again in a few seconds." |
+| 409 | `variant_pending` | variant has no checkpoint | "That model isn’t available yet." |
+| 413 | `too_large` | body > 10 MB (checked while reading, so a large upload is cut off early) | "That photo is larger than 10 MB. Please choose a smaller one." |
+| 429 | `busy` | `MAX_QUEUE` reached; `Retry-After: 10` | "The model is busy with other photos. Please try again in a few seconds." |
 | 503 | `not_ready` | engine still starting, or B0 failed to load | "The model is still starting. Try again in a minute." |
 
 `404 unknown_variant`, `400 invalid_request` and `400 tta_unavailable` are new codes, added to the contract in phase

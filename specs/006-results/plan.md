@@ -483,6 +483,12 @@ Each calls `loadSiteData()` with a temp copy of the fixture and asserts the thro
 
 ## 13. Open questions and spec/schema problems (for Rolf; spec and schema are not edited here)
 
+> **2026-11-27:** 002's [plan](../002-site-data/plan.md) §5 (schema 1.1.0, approved) answers S1 (row `runs`,
+> `control`), S2 (`delta_unit`, `config_changes_rule`), S3 and S4 (`best_published.unit` required, `.source`), S5
+> (`per_seed_runs`), S6 (`object_size` required), S8 (`dataset` moved to later work in 002's spec) and S11. Q2: the 0.03
+> threshold is exported as `config_changes_rule.mde` with its source, the "0.03 MDE" in
+> `RUNS_2026-09-28_TO_2026-10-09.md`. 006 can read the threshold from there instead of a constant.
+
 **Questions**
 
 - Q1 Decimal policy: confirm 4 dp for tables and 3 dp for prose (spec says "3 or 4 as in the source").

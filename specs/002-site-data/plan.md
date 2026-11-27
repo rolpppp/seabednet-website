@@ -1,6 +1,6 @@
 # 002 — Site data export: implementation plan
 
-**Status:** Draft for review (batch review with 003, 2026-11-27) · **Spec:** [spec.md](spec.md) ·
+**Status:** Approved 2026-11-27 (batch review with 003; every recommendation in section 3 accepted) · **Spec:** [spec.md](spec.md) ·
 **Contract:** [contracts/site-data.schema.json](contracts/site-data.schema.json) · **Depends on:** the thesis repo
 through `SEABEDNET_REPO` (read-only), `backend/variants.yaml` (010, 003) · **Used by:** 006, 007, 010 (through
 `frontend/lib/site-data/`) · **Rules:** C-Art. I, IV.1, IV.9

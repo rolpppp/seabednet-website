@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "generated_at": "2026-11-25T08:00:00Z",
   "generator_version": "FIXTURE-DO-NOT-SHIP",
   "thesis_repo_commit": null,
@@ -368,7 +368,12 @@
         "value": 64.1,
         "unit": "percent",
         "params_m": 58,
-        "citation": "Fixture citation A, not a real paper."
+        "citation": "Fixture citation A, not a real paper.",
+        "source": {
+          "file": "fixture/results/published.md",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "Fixture published row 1"
+        }
       },
       "notes": "Fixture row: ours higher, percent unit."
     },
@@ -396,7 +401,12 @@
         "value": 0.415,
         "unit": "fraction",
         "params_m": 112,
-        "citation": "Fixture citation B, not a real paper."
+        "citation": "Fixture citation B, not a real paper.",
+        "source": {
+          "file": "fixture/results/published.md",
+          "mtime": "2026-11-20T09:30:00Z",
+          "locator": "Fixture published row 2"
+        }
       },
       "notes": "Fixture row: best published higher, fraction unit."
     }
@@ -405,9 +415,14 @@
     {
       "id": "baseline",
       "change": "Fixture baseline",
+      "control": null,
+      "runs": [
+        "FIXTURE_BASELINE"
+      ],
       "is_baseline": true,
       "split": "test",
       "n": 3,
+      "delta_unit": "fraction",
       "delta_box_ap": null,
       "delta_mask_ap": null,
       "reading": "baseline",
@@ -420,8 +435,14 @@
     {
       "id": "fixture_improved",
       "change": "Fixture change that improved",
+      "control": "FIXTURE_BASELINE",
+      "runs": [
+        "FIXTURE_FIXTURE_IMPROVED",
+        "FIXTURE_BASELINE"
+      ],
       "split": "test",
       "n": 3,
+      "delta_unit": "fraction",
       "delta_box_ap": 0.0412,
       "delta_mask_ap": 0.0365,
       "reading": "improved",
@@ -434,8 +455,14 @@
     {
       "id": "fixture_no_difference",
       "change": "Fixture change with no detectable difference",
+      "control": "FIXTURE_BASELINE",
+      "runs": [
+        "FIXTURE_FIXTURE_NO_DIFFERENCE",
+        "FIXTURE_BASELINE"
+      ],
       "split": "test",
       "n": 3,
+      "delta_unit": "fraction",
       "delta_box_ap": 0.0041,
       "delta_mask_ap": -0.0027,
       "reading": "no_detectable_difference",
@@ -448,8 +475,14 @@
     {
       "id": "dapft",
       "change": "DAPFT",
+      "control": "FIXTURE_BASELINE",
+      "runs": [
+        "FIXTURE_DAPFT",
+        "FIXTURE_BASELINE"
+      ],
       "split": "test",
       "n": null,
+      "delta_unit": "fraction",
       "delta_box_ap": null,
       "delta_mask_ap": null,
       "reading": "dropped",
@@ -468,8 +501,14 @@
     {
       "id": "fixture_pending",
       "change": "Fixture change pending export",
+      "control": "FIXTURE_BASELINE",
+      "runs": [
+        "FIXTURE_FIXTURE_PENDING",
+        "FIXTURE_BASELINE"
+      ],
       "split": "test",
       "n": null,
+      "delta_unit": "fraction",
       "delta_box_ap": null,
       "delta_mask_ap": null,
       "reading": "pending_export",
@@ -482,8 +521,14 @@
     {
       "id": "fixture_val",
       "change": "Fixture change measured on val",
+      "control": "FIXTURE_BASELINE",
+      "runs": [
+        "FIXTURE_FIXTURE_VAL",
+        "FIXTURE_BASELINE"
+      ],
       "split": "val",
       "n": 3,
+      "delta_unit": "fraction",
       "delta_box_ap": -0.0318,
       "delta_mask_ap": -0.0402,
       "reading": "worse",
@@ -496,8 +541,14 @@
     {
       "id": "fixture_single_run",
       "change": "Fixture change with one run",
+      "control": "FIXTURE_BASELINE",
+      "runs": [
+        "FIXTURE_FIXTURE_SINGLE_RUN",
+        "FIXTURE_BASELINE"
+      ],
       "split": "test",
       "n": 1,
+      "delta_unit": "fraction",
       "delta_box_ap": -0.0356,
       "delta_mask_ap": -0.0311,
       "reading": "worse",
@@ -508,6 +559,15 @@
       }
     }
   ],
+  "config_changes_rule": {
+    "mde": 0.03,
+    "applies_when_n": 1,
+    "source": {
+      "file": "fixture/results/config_changes.md",
+      "mtime": "2026-11-20T09:30:00Z",
+      "locator": "Fixture rule paragraph"
+    }
+  },
   "variants": [
     {
       "id": "b0",
