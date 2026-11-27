@@ -1,13 +1,10 @@
 import { clsx } from "clsx";
 import type { CSSProperties } from "react";
-import { classColour } from "@/lib/predict/colours";
 import { copy } from "@/lib/predict/copy";
 import { findName, rowNote, type Find } from "@/lib/predict/finds";
-import type { ClassRanks } from "@/lib/predict/types";
 
 type Props = {
   finds: Find[];
-  ranks: ClassRanks;
   /** Highlighted on the photo: hovered or pinned. */
   active: string | null;
   pin: string | null;
@@ -19,7 +16,7 @@ type Props = {
  * DS 9.17: the finds as a plain list, no card. Each row is a button whose name reads the whole row; hover or focus
  * highlights its find on the photo, a click pins it (aria-pressed). Rows rise in with their finds; meters grow from 0.
  */
-export function ResultList({ finds, ranks, active, pin, onHover, onPin }: Props) {
+export function ResultList({ finds, active, pin, onHover, onPin }: Props) {
   return (
     <ul aria-label={copy.findsLabel} className="flex flex-col divide-y divide-border">
       {finds.map((f, i) => (
@@ -34,7 +31,7 @@ export function ResultList({ finds, ranks, active, pin, onHover, onPin }: Props)
             onFocus={() => onHover(f.id)}
             onBlur={() => onHover(null)}
             onClick={() => onPin(f.id)}
-            style={{ "--c": classColour(f.className, ranks) } as CSSProperties}
+            style={{ "--c": f.colour } as CSSProperties}
             className={clsx(
               "-mx-2.5 grid w-[calc(100%+1.25rem)] grid-cols-[0.5rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-item px-2.5 py-3 text-left transition-colors duration-micro ease-out",
               active === f.id ? "bg-accent" : "hover:bg-secondary",

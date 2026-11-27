@@ -4,7 +4,8 @@ Used only with ENGINE=seabednet, inside the API container (FROM seabednet:v2). C
 - IV.1 the thesis repo is read-only: this module only reads from it, and the container mounts it read-only.
 - IV.2 the rebuild is eval_test_verified.evaluate_checkpoint's, line for line: load_ns(notebook), torch.load on the CPU,
   setdefault("fusion_mode", "fcu_residual"), Config(**saved_cfg), build_branches(pretrained=False, ...), SeaBedNetV2,
-  transfer_weights, and a refusal unless no tensor was skipped.
+  transfer_weights, and a refusal unless no tensor was skipped. It also refuses when a model tensor is missing from the
+  checkpoint, which transfer_weights doesn't count (found by T036).
 - IV.3 the libraries are the training image's own; IV.4 fp32 under no_grad, no autocast (003 plan D1).
 """
 
@@ -102,9 +103,14 @@ class SeabednetEngine:
         )
         model = ns["SeaBedNetV2"](cfg, cnn_feat, vit)
         state = saved["model"] if "model" in saved else saved
-        _, skipped = ns["transfer_weights"](model, state, verbose=False)
+        loaded, skipped = ns["transfer_weights"](model, state, verbose=False)
         if skipped != 0:
             raise RuntimeError(f"strict load failed for {path.name}: {skipped} tensors skipped (architecture mismatch)")
+        # transfer_weights counts only checkpoint tensors it can't place; a model tensor the checkpoint lacks would
+        # keep its random init unnoticed. Stricter than the evaluation, and it can only refuse, never change a number.
+        missing = len(model.state_dict()) - loaded
+        if missing != 0:
+            raise RuntimeError(f"strict load failed for {path.name}: {missing} model tensors missing")
         del saved, state
         model.to(torch.device(self.device)).eval()
         return Loaded(model, cfg, det_on, seg_on)

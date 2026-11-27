@@ -155,6 +155,18 @@ test.describe("predict: one model", () => {
     await expect(page.getByRole("button", { name: /^Show \d+ unsure finds?$/ })).toBeVisible();
   });
 
+  test("DS 8: every outline has its own colour, matching its row's dot; separate boxes are one neutral colour", async ({ page }) => {
+    await predict(page);
+    const findColours = await maskGroups(page).evaluateAll((gs) => gs.map((g) => (g as HTMLElement).style.getPropertyValue("--c")));
+    expect(findColours.length).toBeGreaterThan(1);
+    expect(new Set(findColours).size).toBe(findColours.length);
+    const rowColours = await rows(page).evaluateAll((rs) => rs.map((r) => (r as HTMLElement).style.getPropertyValue("--c")));
+    expect(rowColours).toEqual(findColours.slice(0, rowColours.length));
+    const boxColours = await boxGroups(page).evaluateAll((gs) => gs.map((g) => (g as HTMLElement).style.getPropertyValue("--c")));
+    expect(boxColours.length).toBeGreaterThan(0);
+    expect(new Set(boxColours)).toEqual(new Set(["var(--ds-box)"]));
+  });
+
   test("FR-006: on a 16:9 photo the outlines stay inside the photo's rectangle", async ({ page }) => {
     await predict(page, widePhoto());
     const photoBox = (await page.getByTestId("photo").boundingBox())!;

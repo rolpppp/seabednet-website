@@ -1,0 +1,146 @@
+{
+ "rule": "Annotated images of test_merged_2026-09-14.json (B0's recorded GT), grouped by instance count into the tiers 1, 2, 3-4, 5-8, 9+. Within a tier, images are ordered by the SHA-256 of the file name; the tier's first image that isn't 480 x 360 is taken, then the first three that are. Frozen; never regenerated (003 plan D4).",
+ "gt_file": "data/jodd/annotations/test_merged_2026-09-14.json",
+ "images": [
+  {
+   "id": 2078,
+   "file_name": "KAIKO0549C1HDF1058_1488.jpg",
+   "width": 480,
+   "height": 270,
+   "tier": "1"
+  },
+  {
+   "id": 1048,
+   "file_name": "6K0756C2DV3210_480.jpg",
+   "width": 480,
+   "height": 360,
+   "tier": "1"
+  },
+  {
+   "id": 179,
+   "file_name": "2K0634OTHSV105_959.jpg",
+   "width": 480,
+   "height": 360,
+   "tier": "1"
+  },
+  {
+   "id": 1666,
+   "file_name": "HPD1165HDDB1012_1560.jpg",
+   "width": 480,
+   "height": 360,
+   "tier": "1"
+  },
+  {
+   "id": 2120,
+   "file_name": "KAIKO0805C1HDF1051_2640.jpg",
+   "width": 480,
+   "height": 270,
+   "tier": "2"
+  },
+  {
+   "id": 1524,
+   "file_name": "HPD0696CCDDB3023_839.jpg",
+   "width": 480,
+   "height": 360,
+   "tier": "2"
+  },
+  {
+   "id": 1582,
+   "file_name": "HPD0904CCDDB1013_360.jpg",
+   "width": 480,
+   "height": 360,
+   "tier": "2"
+  },
+  {
+   "id": 1463,
+   "file_name": "HPD0566HDDB308_87.jpg",
+   "width": 480,
+   "height": 360,
+   "tier": "2"
+  },
+  {
+   "id": 1877,
+   "file_name": "HPD1816C2HDF10100_240.jpg",
+   "width": 480,
+   "height": 270,
+   "tier": "3-4"
+  },
+  {
+   "id": 1703,
+   "file_name": "HPD1287HDDB103_10860.jpg",
+   "width": 480,
+   "height": 360,
+   "tier": "3-4"
+  },
+  {
+   "id": 375,
+   "file_name": "2K0979CCDSV1035_120.jpg",
+   "width": 480,
+   "height": 360,
+   "tier": "3-4"
+  },
+  {
+   "id": 694,
+   "file_name": "3K0394SHSV204_240.jpg",
+   "width": 480,
+   "height": 360,
+   "tier": "3-4"
+  },
+  {
+   "id": 1190,
+   "file_name": "6K1225C2HDF1075_0.jpg",
+   "width": 480,
+   "height": 270,
+   "tier": "5-8"
+  },
+  {
+   "id": 1579,
+   "file_name": "HPD0887CCDDB306_159.jpg",
+   "width": 480,
+   "height": 360,
+   "tier": "5-8"
+  },
+  {
+   "id": 1655,
+   "file_name": "HPD1122HDDB104_240.jpg",
+   "width": 480,
+   "height": 360,
+   "tier": "5-8"
+  },
+  {
+   "id": 1739,
+   "file_name": "HPD1389C1HDB104_959.jpg",
+   "width": 480,
+   "height": 360,
+   "tier": "5-8"
+  },
+  {
+   "id": 1189,
+   "file_name": "6K1224C2HDF1026_574.jpg",
+   "width": 480,
+   "height": 270,
+   "tier": "9+"
+  },
+  {
+   "id": 1502,
+   "file_name": "HPD0666HDDB3022_228.jpg",
+   "width": 480,
+   "height": 360,
+   "tier": "9+"
+  },
+  {
+   "id": 1145,
+   "file_name": "6K1035C2DV3022_360.jpg",
+   "width": 480,
+   "height": 360,
+   "tier": "9+"
+  },
+  {
+   "id": 236,
+   "file_name": "2K0751OTHSV1036_480.jpg",
+   "width": 480,
+   "height": 360,
+   "tier": "9+"
+  }
+ ]
+}

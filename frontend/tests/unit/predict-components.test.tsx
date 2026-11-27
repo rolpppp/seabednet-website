@@ -184,6 +184,7 @@ function find(id: string, className: string, score: number, kind: Find["kind"] =
     areaPct: kind === "mask" ? 0.5 : null,
     unsure: score < 0.5,
     label: "",
+    colour: "",
   };
 }
 
@@ -191,7 +192,7 @@ describe("ResultList (US2.4, DS 9.17)", () => {
   const finds = numberFinds([find("a", "sea cucumber", 0.94), find("b", "crab", 0.31), find("c", "sea cucumber", 0.6)]);
 
   test("a list of buttons whose names read the whole row; unsure rows say so", () => {
-    render(<ResultList finds={finds} ranks={{}} active={null} pin={null} onHover={() => {}} onPin={() => {}} />);
+    render(<ResultList finds={finds} active={null} pin={null} onHover={() => {}} onPin={() => {}} />);
     const list = screen.getByRole("list", { name: copy.findsLabel });
     const rows = within(list).getAllByRole("button");
     expect(rows.map((r) => r.getAttribute("aria-label"))).toEqual([
@@ -203,10 +204,20 @@ describe("ResultList (US2.4, DS 9.17)", () => {
     expect(rows[2]!.textContent).toContain("unsure · 0.5% of photo");
   });
 
+  test("each row's dot carries its own find colour, even within one class (DS 8)", () => {
+    render(<ResultList finds={finds} active={null} pin={null} onHover={() => {}} onPin={() => {}} />);
+    const rows = within(screen.getByRole("list", { name: copy.findsLabel })).getAllByRole("button");
+    expect(rows.map((r) => r.style.getPropertyValue("--c"))).toEqual([
+      "var(--ds-class-1)",
+      "var(--ds-class-2)",
+      "var(--ds-class-3)",
+    ]);
+  });
+
   test("hover and focus report the find; click pins; the pinned row is pressed", () => {
     const onHover = vi.fn();
     const onPin = vi.fn();
-    render(<ResultList finds={finds} ranks={{}} active="c" pin="c" onHover={onHover} onPin={onPin} />);
+    render(<ResultList finds={finds} active="c" pin="c" onHover={onHover} onPin={onPin} />);
     const rows = screen.getAllByRole("button");
     fireEvent.pointerEnter(rows[0]!);
     expect(onHover).toHaveBeenLastCalledWith("a");

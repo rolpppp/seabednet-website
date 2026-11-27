@@ -30,13 +30,9 @@ export type PredictModel = {
   miou: MetricRef | null;
 };
 
-/** Class name → frequency rank (1 = most instances), which picks the overlay colour (DS §8). */
-export type ClassRanks = Record<string, number>;
-
 export type PredictData = {
   /** Sorted by `menuOrder`. */
   models: PredictModel[];
-  classRanks: ClassRanks;
 };
 
 // ---------------------------------------------------------------------------------------------------------------

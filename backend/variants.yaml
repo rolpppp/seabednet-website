@@ -7,8 +7,8 @@
 # Each variant is its own trained checkpoint (constitution Art. IV.6). checkpoint_id stays null until Rolf registers
 # the checkpoint; a variant without one is reported as `status: pending` by the API.
 #
-# what_changed and component are required by 002's schema but aren't stated in the specs yet. They are left as
-# TODO(Rolf) comments, not invented; 002's export stops until they are written.
+# what_changed and component (002's schema) are drafted from WEBSITE_PLAN_2026-10-27.md §3.3 and the handoff, with
+# the source on each line. Lines marked CHECK(Rolf) need Rolf's confirmation.
 #
 # Paths below are relative to the thesis repo (SEABEDNET_REPO). checkpoint_id is a run name: the service loads
 # $SEABEDNET_REPO/<checkpoint_id>.pth in place, read-only (003 plan D3).
@@ -29,8 +29,8 @@ variants:
     draws_boxes: true
     draws_masks: true
     checkpoint_id: ab_vitl_acc_s3   # B0 seed 0, VITL_ACC; strict-loads with 0 skipped tensors (eval sidecar)
-    # what_changed: TODO(Rolf)
-    # component: TODO(Rolf)
+    what_changed: Nothing; this is the full model.   # source: WEBSITE_PLAN §3.3 row "Full model (B0)"
+    component: all
 
   - id: rgb_only
     name: RGB-only
@@ -40,8 +40,8 @@ variants:
     draws_boxes: true
     draws_masks: true
     checkpoint_id: null
-    # what_changed: TODO(Rolf)
-    # component: TODO(Rolf)
+    what_changed: All three colour stems see the plain RGB photo; capacity kept, colour processing removed.   # source: WEBSITE_PLAN §3.3 row "RGB-only stems"; CHECK(Rolf): or "No colour stems"?
+    component: colour processing
 
   - id: cnn_only
     name: CNN-only
@@ -51,8 +51,8 @@ variants:
     draws_boxes: true
     draws_masks: true
     checkpoint_id: null
-    # what_changed: TODO(Rolf)
-    # component: TODO(Rolf)
+    what_changed: The DINOv2 ViT-L branch and the fusion are removed.   # source: WEBSITE_PLAN §3.3 row "CNN-only"
+    component: hybrid backbone
 
   - id: vit_only
     name: ViT-only
@@ -62,8 +62,8 @@ variants:
     draws_boxes: true
     draws_masks: true
     checkpoint_id: null
-    # what_changed: TODO(Rolf)
-    # component: TODO(Rolf)
+    what_changed: The ConvNeXt-T branch and the fusion are removed.   # source: WEBSITE_PLAN §3.3 row "ViT-only"
+    component: hybrid backbone
 
   - id: det_only
     name: Detection-only
@@ -73,8 +73,8 @@ variants:
     draws_boxes: true
     draws_masks: false
     checkpoint_id: null
-    # what_changed: TODO(Rolf)
-    # component: TODO(Rolf)
+    what_changed: The SOLOv2 mask head is removed; only the TOOD box head is trained.   # source: handoff §2 heads; CHECK(Rolf): component label
+    component: dual-task heads
 
   - id: seg_only
     name: Segmentation-only
@@ -84,5 +84,5 @@ variants:
     draws_boxes: false
     draws_masks: true
     checkpoint_id: null
-    # what_changed: TODO(Rolf)
-    # component: TODO(Rolf)
+    what_changed: The TOOD box head is removed; only the SOLOv2 mask head is trained.   # source: handoff §2 heads; CHECK(Rolf): component label
+    component: dual-task heads

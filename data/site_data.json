@@ -1,0 +1,1230 @@
+{
+  "schema_version": "1.1.0",
+  "generated_at": "2026-11-27T12:57:48Z",
+  "generator_version": "002-1.0.0",
+  "thesis_repo_commit": "42a42e3bc0ba117e9926ed1ac8d62b7b8a05b13f",
+  "headline": {
+    "model": {
+      "id": "b0",
+      "name": "Final model",
+      "config": "VITL_ACC",
+      "params_m": 352.3
+    },
+    "box": {
+      "AP": {
+        "value": 0.645266,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "sd": 0.005563,
+        "per_seed": [
+          0.6406188799264766,
+          0.6514296290276248,
+          0.6437486812519269
+        ],
+        "per_seed_runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "tta": false,
+        "source": {
+          "file": "ab_vitl_acc_s3.pth.test_eval_verified.json",
+          "mtime": "2026-10-17T19:26:11Z",
+          "locator": "results.bbox.AP",
+          "ground_truth": "data/jodd/annotations/test_merged_2026-09-14.json"
+        }
+      },
+      "AP50": {
+        "value": 0.842754,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "sd": 0.007767,
+        "per_seed": [
+          0.8344227450381788,
+          0.8497937376986622,
+          0.8440467997145231
+        ],
+        "per_seed_runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "tta": false,
+        "source": {
+          "file": "ab_vitl_acc_s3.pth.test_eval_verified.json",
+          "mtime": "2026-10-17T19:26:11Z",
+          "locator": "results.bbox.AP50",
+          "ground_truth": "data/jodd/annotations/test_merged_2026-09-14.json"
+        }
+      },
+      "AP75": {
+        "value": 0.71253,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "sd": 0.007707,
+        "per_seed": [
+          0.7064935859542117,
+          0.7212108899484279,
+          0.7098867037889431
+        ],
+        "per_seed_runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "tta": false,
+        "source": {
+          "file": "ab_vitl_acc_s3.pth.test_eval_verified.json",
+          "mtime": "2026-10-17T19:26:11Z",
+          "locator": "results.bbox.AP75",
+          "ground_truth": "data/jodd/annotations/test_merged_2026-09-14.json"
+        }
+      },
+      "AP_S": {
+        "value": 0.615951,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "sd": 0.018496,
+        "per_seed": [
+          0.6004409159317942,
+          0.6109899313846827,
+          0.6364213133851115
+        ],
+        "per_seed_runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "tta": false,
+        "source": {
+          "file": "ab_vitl_acc_s3.pth.test_eval_verified.json",
+          "mtime": "2026-10-17T19:26:11Z",
+          "locator": "results.bbox.AP_S",
+          "ground_truth": "data/jodd/annotations/test_merged_2026-09-14.json"
+        }
+      },
+      "AP_M": {
+        "value": 0.669212,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "sd": 0.008367,
+        "per_seed": [
+          0.6643541062120816,
+          0.6788727665185302,
+          0.6644088659032208
+        ],
+        "per_seed_runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "tta": false,
+        "source": {
+          "file": "ab_vitl_acc_s3.pth.test_eval_verified.json",
+          "mtime": "2026-10-17T19:26:11Z",
+          "locator": "results.bbox.AP_M",
+          "ground_truth": "data/jodd/annotations/test_merged_2026-09-14.json"
+        }
+      },
+      "AP_L": {
+        "value": 0.676822,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "sd": 0.007449,
+        "per_seed": [
+          0.6813795236555777,
+          0.6808597821160595,
+          0.6682252124108286
+        ],
+        "per_seed_runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "tta": false,
+        "source": {
+          "file": "ab_vitl_acc_s3.pth.test_eval_verified.json",
+          "mtime": "2026-10-17T19:26:11Z",
+          "locator": "results.bbox.AP_L",
+          "ground_truth": "data/jodd/annotations/test_merged_2026-09-14.json"
+        }
+      }
+    },
+    "mask": {
+      "AP": {
+        "value": 0.637962,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "sd": 0.001674,
+        "per_seed": [
+          0.6398605380786646,
+          0.6366973528933199,
+          0.6373273690612856
+        ],
+        "per_seed_runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "tta": false,
+        "source": {
+          "file": "ab_vitl_acc_s3.pth.test_eval_verified.json",
+          "mtime": "2026-10-17T19:26:11Z",
+          "locator": "results.segm.AP",
+          "ground_truth": "data/jodd/annotations/test_merged_2026-09-14.json"
+        }
+      },
+      "AP50": {
+        "value": 0.835696,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "sd": 0.003832,
+        "per_seed": [
+          0.8353234753619557,
+          0.8320643224924343,
+          0.8397003184010089
+        ],
+        "per_seed_runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "tta": false,
+        "source": {
+          "file": "ab_vitl_acc_s3.pth.test_eval_verified.json",
+          "mtime": "2026-10-17T19:26:11Z",
+          "locator": "results.segm.AP50",
+          "ground_truth": "data/jodd/annotations/test_merged_2026-09-14.json"
+        }
+      },
+      "AP75": {
+        "value": 0.703246,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "sd": 0.007589,
+        "per_seed": [
+          0.7043325244790178,
+          0.695172250332089,
+          0.7102328855558017
+        ],
+        "per_seed_runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "tta": false,
+        "source": {
+          "file": "ab_vitl_acc_s3.pth.test_eval_verified.json",
+          "mtime": "2026-10-17T19:26:11Z",
+          "locator": "results.segm.AP75",
+          "ground_truth": "data/jodd/annotations/test_merged_2026-09-14.json"
+        }
+      },
+      "AP_S": {
+        "value": 0.544105,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "sd": 0.00579,
+        "per_seed": [
+          0.5418818247385102,
+          0.5397553498877781,
+          0.5506767773073562
+        ],
+        "per_seed_runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "tta": false,
+        "source": {
+          "file": "ab_vitl_acc_s3.pth.test_eval_verified.json",
+          "mtime": "2026-10-17T19:26:11Z",
+          "locator": "results.segm.AP_S",
+          "ground_truth": "data/jodd/annotations/test_merged_2026-09-14.json"
+        }
+      },
+      "AP_M": {
+        "value": 0.667652,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "sd": 0.001999,
+        "per_seed": [
+          0.6668864345499527,
+          0.666149042860689,
+          0.6699206553734608
+        ],
+        "per_seed_runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "tta": false,
+        "source": {
+          "file": "ab_vitl_acc_s3.pth.test_eval_verified.json",
+          "mtime": "2026-10-17T19:26:11Z",
+          "locator": "results.segm.AP_M",
+          "ground_truth": "data/jodd/annotations/test_merged_2026-09-14.json"
+        }
+      },
+      "AP_L": {
+        "value": 0.723467,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "sd": 0.007928,
+        "per_seed": [
+          0.7326166364503804,
+          0.7186499154342263,
+          0.7191333715698913
+        ],
+        "per_seed_runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "tta": false,
+        "source": {
+          "file": "ab_vitl_acc_s3.pth.test_eval_verified.json",
+          "mtime": "2026-10-17T19:26:11Z",
+          "locator": "results.segm.AP_L",
+          "ground_truth": "data/jodd/annotations/test_merged_2026-09-14.json"
+        }
+      }
+    }
+  },
+  "tta": {
+    "box": {
+      "AP": {
+        "value": 0.650378,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "sd": 0.002071,
+        "per_seed": [
+          0.6502053061691012,
+          0.6525303844799576,
+          0.6483991970926656
+        ],
+        "per_seed_runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "tta": true,
+        "source": {
+          "file": "tta_flip_test_results.json",
+          "mtime": "2026-10-27T07:23:00Z",
+          "locator": "checkpoints.<checkpoint>.tta.bbox.AP",
+          "ground_truth": "data/jodd/annotations/test_merged_2026-09-14.json"
+        }
+      },
+      "AP50": {
+        "value": 0.845778,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "sd": 0.002402,
+        "per_seed": [
+          0.843056323680975,
+          0.8466750381413041,
+          0.8476024017858658
+        ],
+        "per_seed_runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "tta": true,
+        "source": {
+          "file": "tta_flip_test_results.json",
+          "mtime": "2026-10-27T07:23:00Z",
+          "locator": "checkpoints.<checkpoint>.tta.bbox.AP50",
+          "ground_truth": "data/jodd/annotations/test_merged_2026-09-14.json"
+        }
+      }
+    },
+    "mask": {
+      "AP": {
+        "value": 0.64389,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "sd": 0.0041,
+        "per_seed": [
+          0.6479518196566654,
+          0.6439637831300526,
+          0.6397530625922612
+        ],
+        "per_seed_runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "tta": true,
+        "source": {
+          "file": "tta_flip_test_results.json",
+          "mtime": "2026-10-27T07:23:00Z",
+          "locator": "checkpoints.<checkpoint>.tta.segm.AP",
+          "ground_truth": "data/jodd/annotations/test_merged_2026-09-14.json"
+        }
+      },
+      "AP50": {
+        "value": 0.847337,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "sd": 0.002701,
+        "per_seed": [
+          0.8502934218920775,
+          0.8449984672051764,
+          0.8467176198234749
+        ],
+        "per_seed_runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "tta": true,
+        "source": {
+          "file": "tta_flip_test_results.json",
+          "mtime": "2026-10-27T07:23:00Z",
+          "locator": "checkpoints.<checkpoint>.tta.segm.AP50",
+          "ground_truth": "data/jodd/annotations/test_merged_2026-09-14.json"
+        }
+      }
+    }
+  },
+  "benchmarks": [
+    {
+      "benchmark": "RUOD",
+      "task": "box",
+      "protocol": "UDINO",
+      "ours": {
+        "value": 0.652208811656376,
+        "unit": "fraction",
+        "split": "test",
+        "n": 1,
+        "runs": [
+          "sota_ruod_od_vitl_s0"
+        ],
+        "sd": null,
+        "per_seed": [
+          0.652208811656376
+        ],
+        "per_seed_runs": [
+          "sota_ruod_od_vitl_s0"
+        ],
+        "tta": false,
+        "source": {
+          "file": "sota_ruod_od_vitl_s0.pth.test_eval_verified.json",
+          "mtime": "2026-10-24T22:40:32Z",
+          "locator": "results.bbox.AP",
+          "ground_truth": "data/ruod/annotations/test_clean.json"
+        }
+      },
+      "ours_params_m": 352.3,
+      "best_published": {
+        "model": "UDINO",
+        "value": 62.0,
+        "unit": "percent",
+        "params_m": 69.5,
+        "citation": "Wang et al., Front. Mar. Sci. 2025, doi 10.3389/fmars.2025.1544839, Table 1",
+        "source": {
+          "file": "SOTA_COMPARISON_2026-09-22.md",
+          "mtime": "2026-11-26T16:56:06Z",
+          "locator": "line 72: | **UDINO** | DINO, ResNet-50 | **62.0** |",
+          "ground_truth": null
+        }
+      },
+      "notes": "One training run of ours, as for every published row. Our own recipe at 640 × 480."
+    },
+    {
+      "benchmark": "RUOD",
+      "task": "box",
+      "protocol": "EDB-Net",
+      "ours": {
+        "value": 0.6267868791396172,
+        "unit": "fraction",
+        "split": "test",
+        "n": 1,
+        "runs": [
+          "sota_ruod_edb_vitl_s0"
+        ],
+        "sd": null,
+        "per_seed": [
+          0.6267868791396172
+        ],
+        "per_seed_runs": [
+          "sota_ruod_edb_vitl_s0"
+        ],
+        "tta": false,
+        "source": {
+          "file": "sota_ruod_edb_vitl_s0.pth.test_eval_verified.json",
+          "mtime": "2026-10-26T23:41:35Z",
+          "locator": "results.bbox.AP",
+          "ground_truth": "data/ruod/annotations/test_clean.json"
+        }
+      },
+      "ours_params_m": 352.3,
+      "best_published": {
+        "model": "EDB-Net",
+        "value": 58.3,
+        "unit": "percent",
+        "params_m": 80.67,
+        "citation": "Frontiers in Marine Science 2026, fmars.2026.1819925, Table 3",
+        "source": {
+          "file": "SOTA_COMPARISON_2026-09-22.md",
+          "mtime": "2026-11-26T16:56:06Z",
+          "locator": "line 73: | **EDB-Net** | dual-branch + grayscale | 58.3 |",
+          "ground_truth": null
+        }
+      },
+      "notes": "EDB-Net's protocol (12 epochs, SGD), one training run of ours."
+    },
+    {
+      "benchmark": "UIIS10K",
+      "task": "box",
+      "protocol": "official",
+      "ours": {
+        "value": 0.50022,
+        "unit": "fraction",
+        "split": "test",
+        "n": 2,
+        "runs": [
+          "sota_uiis10k_is_vitl_s0",
+          "sota_uiis10k_is_vitl_s1"
+        ],
+        "sd": 0.001537,
+        "per_seed": [
+          0.4991329176924979,
+          0.5013064303373235
+        ],
+        "per_seed_runs": [
+          "sota_uiis10k_is_vitl_s0",
+          "sota_uiis10k_is_vitl_s1"
+        ],
+        "tta": false,
+        "source": {
+          "file": "sota_uiis10k_is_vitl_s0.pth.test_eval_verified.json",
+          "mtime": "2026-10-25T08:06:00Z",
+          "locator": "results.bbox.AP",
+          "ground_truth": "data/uiis/annotations/multiclass_test.json"
+        }
+      },
+      "ours_params_m": 352.3,
+      "best_published": {
+        "model": "UWSAM-Teacher",
+        "value": 45.8,
+        "unit": "percent",
+        "params_m": 632.3,
+        "citation": "Li et al., UWSAM, arXiv:2505.15581, Table III",
+        "source": {
+          "file": "SOTA_COMPARISON_2026-09-22.md",
+          "mtime": "2026-11-26T16:56:06Z",
+          "locator": "line 10: UWSAM-Teacher 45.8 (60.2, 50.6)",
+          "ground_truth": null
+        }
+      },
+      "notes": "Mean of two training runs of ours; the published row is one run."
+    },
+    {
+      "benchmark": "UIIS10K",
+      "task": "mask",
+      "protocol": "official",
+      "ours": {
+        "value": 0.477018,
+        "unit": "fraction",
+        "split": "test",
+        "n": 2,
+        "runs": [
+          "sota_uiis10k_is_vitl_s0",
+          "sota_uiis10k_is_vitl_s1"
+        ],
+        "sd": 0.000591,
+        "per_seed": [
+          0.47660012851680705,
+          0.47743574043640624
+        ],
+        "per_seed_runs": [
+          "sota_uiis10k_is_vitl_s0",
+          "sota_uiis10k_is_vitl_s1"
+        ],
+        "tta": false,
+        "source": {
+          "file": "sota_uiis10k_is_vitl_s0.pth.test_eval_verified.json",
+          "mtime": "2026-10-25T08:06:00Z",
+          "locator": "results.segm.AP",
+          "ground_truth": "data/uiis/annotations/multiclass_test.json"
+        }
+      },
+      "ours_params_m": 352.3,
+      "best_published": {
+        "model": "UWSAM-Teacher",
+        "value": 44.6,
+        "unit": "percent",
+        "params_m": 632.3,
+        "citation": "Li et al., UWSAM, arXiv:2505.15581, Table III",
+        "source": {
+          "file": "SOTA_COMPARISON_2026-09-22.md",
+          "mtime": "2026-11-26T16:56:06Z",
+          "locator": "line 107: | UWSAM-Teacher | ViT-Huge (LoRA) | 24 | **44.6** |",
+          "ground_truth": null
+        }
+      },
+      "notes": "Mean of two training runs of ours; the published row is one run."
+    }
+  ],
+  "config_changes": [
+    {
+      "id": "c2f_mdual",
+      "change": "Semi-final C2F_MDUAL (n=1, 50 ep)",
+      "control": null,
+      "runs": [
+        "C2F_MDUAL"
+      ],
+      "is_baseline": true,
+      "split": "val",
+      "n": 1,
+      "delta_unit": "fraction",
+      "delta_box_ap": null,
+      "delta_mask_ap": null,
+      "reading": "baseline",
+      "source": {
+        "file": "RUNS_2026-09-28_TO_2026-10-09.md",
+        "mtime": "2026-10-13T11:01:11Z",
+        "locator": "reference table, row Semi-final C2F_MDUAL (n=1, 50 ep)",
+        "ground_truth": null
+      }
+    },
+    {
+      "id": "c2f_mdual_xyc",
+      "change": "stems RGB‖XYZ‖YCbCr (vs RGB‖RedComp‖SoG)",
+      "control": "C2F_MDUAL",
+      "runs": [
+        "C2F_MDUAL_XYC",
+        "C2F_MDUAL"
+      ],
+      "is_baseline": false,
+      "split": "val",
+      "n": 1,
+      "delta_unit": "fraction",
+      "delta_box_ap": 0.0091,
+      "delta_mask_ap": 0.0003,
+      "reading": "no_detectable_difference",
+      "evidence": [
+        "F95"
+      ],
+      "source": {
+        "file": "RUNS_2026-09-28_TO_2026-10-09.md",
+        "mtime": "2026-10-13T11:01:11Z",
+        "locator": "§1 · Colour: what the CNN colour stems see (Component 1, colour at C2), row C2F_MDUAL_XYC, column Δ vs control",
+        "ground_truth": null
+      }
+    },
+    {
+      "id": "c2f_rgb3",
+      "change": "stems RGB‖RGB‖RGB: capacity control, no colour",
+      "control": "C2F_MDUAL",
+      "runs": [
+        "C2F_RGB3",
+        "C2F_MDUAL"
+      ],
+      "is_baseline": false,
+      "split": "val",
+      "n": 1,
+      "delta_unit": "fraction",
+      "delta_box_ap": 0.0049,
+      "delta_mask_ap": -0.0059,
+      "reading": "no_detectable_difference",
+      "evidence": [
+        "F104"
+      ],
+      "source": {
+        "file": "RUNS_2026-09-28_TO_2026-10-09.md",
+        "mtime": "2026-10-13T11:01:11Z",
+        "locator": "§1 · Colour: what the CNN colour stems see (Component 1, colour at C2), row C2F_RGB3, column Δ vs control",
+        "ground_truth": null
+      }
+    },
+    {
+      "id": "c2f_gated",
+      "change": "gated residual C2 merge (EDB/GCC-Net style) instead of the 1×1 merge",
+      "control": "C2F_MDUAL",
+      "runs": [
+        "C2F_GATED",
+        "C2F_MDUAL"
+      ],
+      "is_baseline": false,
+      "split": "val",
+      "n": 1,
+      "delta_unit": "fraction",
+      "delta_box_ap": 0.0061,
+      "delta_mask_ap": 0.0026,
+      "reading": "no_detectable_difference",
+      "evidence": [
+        "F104"
+      ],
+      "source": {
+        "file": "RUNS_2026-09-28_TO_2026-10-09.md",
+        "mtime": "2026-10-13T11:01:11Z",
+        "locator": "§1 · Colour: what the CNN colour stems see (Component 1, colour at C2), row C2F_GATED, column Δ vs control",
+        "ground_truth": null
+      }
+    },
+    {
+      "id": "c2f_local",
+      "change": "stems RGB‖Retinex‖CLAHE (local, non-affine)",
+      "control": "C2F_MDUAL",
+      "runs": [
+        "C2F_LOCAL",
+        "C2F_MDUAL"
+      ],
+      "is_baseline": false,
+      "split": "val",
+      "n": 1,
+      "delta_unit": "fraction",
+      "delta_box_ap": 0.0,
+      "delta_mask_ap": 0.0021,
+      "reading": "no_detectable_difference",
+      "evidence": [
+        "F104"
+      ],
+      "source": {
+        "file": "RUNS_2026-09-28_TO_2026-10-09.md",
+        "mtime": "2026-10-13T11:01:11Z",
+        "locator": "§1 · Colour: what the CNN colour stems see (Component 1, colour at C2), row C2F_LOCAL, column Δ vs control",
+        "ground_truth": null
+      }
+    },
+    {
+      "id": "b7front",
+      "change": "MarineNet B7 front end + B7's gated_bidir (output-only extract)",
+      "control": "C2F_MDUAL",
+      "runs": [
+        "B7FRONT",
+        "C2F_MDUAL"
+      ],
+      "is_baseline": false,
+      "split": "val",
+      "n": 1,
+      "delta_unit": "fraction",
+      "delta_box_ap": -0.0001,
+      "delta_mask_ap": 0.003,
+      "reading": "no_detectable_difference",
+      "evidence": [
+        "F92",
+        "F93"
+      ],
+      "source": {
+        "file": "RUNS_2026-09-28_TO_2026-10-09.md",
+        "mtime": "2026-10-13T11:01:11Z",
+        "locator": "§2 · CNN–ViT coupling (Component 2), row B7FRONT, column Δ vs control",
+        "ground_truth": null
+      }
+    },
+    {
+      "id": "c2f_vitb",
+      "change": "DINOv2 ViT-B/14 (exact ViT grad checkpointing, LR not retuned)",
+      "control": "C2F_MDUAL",
+      "runs": [
+        "C2F_VITB",
+        "C2F_MDUAL"
+      ],
+      "is_baseline": false,
+      "split": "val",
+      "n": 1,
+      "delta_unit": "fraction",
+      "delta_box_ap": 0.0555,
+      "delta_mask_ap": 0.0401,
+      "reading": "improved",
+      "evidence": [
+        "F108"
+      ],
+      "source": {
+        "file": "RUNS_2026-09-28_TO_2026-10-09.md",
+        "mtime": "2026-10-13T11:01:11Z",
+        "locator": "§3 · ViT branch, row C2F_VITB, column Δ vs control",
+        "ground_truth": null
+      }
+    },
+    {
+      "id": "c2f_reg",
+      "change": "DINOv2 ViT-S/14 + 4 registers",
+      "control": "C2F_MDUAL",
+      "runs": [
+        "C2F_REG",
+        "C2F_MDUAL"
+      ],
+      "is_baseline": false,
+      "split": "val",
+      "n": 1,
+      "delta_unit": "fraction",
+      "delta_box_ap": 0.0128,
+      "delta_mask_ap": 0.0315,
+      "reading": "improved",
+      "evidence": [
+        "F108"
+      ],
+      "source": {
+        "file": "RUNS_2026-09-28_TO_2026-10-09.md",
+        "mtime": "2026-10-13T11:01:11Z",
+        "locator": "§3 · ViT branch, row C2F_REG, column Δ vs control",
+        "ground_truth": null
+      }
+    },
+    {
+      "id": "c2f_sfp",
+      "change": "ViTDet Simple Feature Pyramid instead of our ViT pyramid",
+      "control": "C2F_MDUAL",
+      "runs": [
+        "C2F_SFP",
+        "C2F_MDUAL"
+      ],
+      "is_baseline": false,
+      "split": "val",
+      "n": 1,
+      "delta_unit": "fraction",
+      "delta_box_ap": 0.0277,
+      "delta_mask_ap": 0.0109,
+      "reading": "no_detectable_difference",
+      "evidence": [
+        "F108"
+      ],
+      "source": {
+        "file": "RUNS_2026-09-28_TO_2026-10-09.md",
+        "mtime": "2026-10-13T11:01:11Z",
+        "locator": "§3 · ViT branch, row C2F_SFP, column Δ vs control",
+        "ground_truth": null
+      }
+    },
+    {
+      "id": "d13_c2f_mdual",
+      "change": "D13 on the C2F_MDUAL architecture",
+      "control": "C2F_MDUAL",
+      "runs": [
+        "D13_C2F_MDUAL",
+        "C2F_MDUAL"
+      ],
+      "is_baseline": false,
+      "split": "val",
+      "n": 1,
+      "delta_unit": "fraction",
+      "delta_box_ap": 0.0205,
+      "delta_mask_ap": 0.0043,
+      "reading": "dropped",
+      "evidence": [
+        "F29",
+        "F33",
+        "F116",
+        "F121",
+        "F99"
+      ],
+      "source": {
+        "file": "RUNS_2026-09-28_TO_2026-10-09.md",
+        "mtime": "2026-10-13T11:01:11Z",
+        "locator": "§4 · Head-first DAPFT, D13 (Component 3), row D13_C2F_MDUAL, column Δ vs control",
+        "ground_truth": null
+      }
+    }
+  ],
+  "config_changes_rule": {
+    "mde": 0.03,
+    "applies_when_n": 1,
+    "source": {
+      "file": "RUNS_2026-09-28_TO_2026-10-09.md",
+      "mtime": "2026-10-13T11:01:11Z",
+      "locator": "line 43: below the 0.03 MDE",
+      "ground_truth": null
+    }
+  },
+  "variants": [
+    {
+      "id": "b0",
+      "name": "Final model",
+      "what_changed": "Nothing; this is the full model.",
+      "component": "all",
+      "status": "trained",
+      "checkpoint_id": "ab_vitl_acc_s3",
+      "test_box_ap": {
+        "value": 0.645266,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "sd": 0.005563,
+        "per_seed": [
+          0.6406188799264766,
+          0.6514296290276248,
+          0.6437486812519269
+        ],
+        "per_seed_runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "tta": false,
+        "source": {
+          "file": "ab_vitl_acc_s3.pth.test_eval_verified.json",
+          "mtime": "2026-10-17T19:26:11Z",
+          "locator": "results.bbox.AP",
+          "ground_truth": "data/jodd/annotations/test_merged_2026-09-14.json"
+        }
+      },
+      "test_mask_ap": {
+        "value": 0.637962,
+        "unit": "fraction",
+        "split": "test",
+        "n": 3,
+        "runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "sd": 0.001674,
+        "per_seed": [
+          0.6398605380786646,
+          0.6366973528933199,
+          0.6373273690612856
+        ],
+        "per_seed_runs": [
+          "ab_vitl_acc_s3",
+          "ab_vitl_acc_seed1_s3",
+          "ab_vitl_acc_seed2_s3"
+        ],
+        "tta": false,
+        "source": {
+          "file": "ab_vitl_acc_s3.pth.test_eval_verified.json",
+          "mtime": "2026-10-17T19:26:11Z",
+          "locator": "results.segm.AP",
+          "ground_truth": "data/jodd/annotations/test_merged_2026-09-14.json"
+        }
+      },
+      "test_miou": null,
+      "group": null,
+      "description": "Multicolor input, hybrid CNN–ViT, boxes and outlines together.",
+      "draws_boxes": true,
+      "draws_masks": true,
+      "menu_order": 1
+    },
+    {
+      "id": "rgb_only",
+      "name": "RGB-only",
+      "what_changed": "All three colour stems see the plain RGB photo; capacity kept, colour processing removed.",
+      "component": "colour processing",
+      "status": "pending",
+      "checkpoint_id": null,
+      "test_box_ap": null,
+      "test_mask_ap": null,
+      "test_miou": null,
+      "group": "Without multicolor input",
+      "description": "Sees only the plain photo, without the two color-corrected versions.",
+      "draws_boxes": true,
+      "draws_masks": true,
+      "menu_order": 2
+    },
+    {
+      "id": "cnn_only",
+      "name": "CNN-only",
+      "what_changed": "The DINOv2 ViT-L branch and the fusion are removed.",
+      "component": "hybrid backbone",
+      "status": "pending",
+      "checkpoint_id": null,
+      "test_box_ap": null,
+      "test_mask_ap": null,
+      "test_miou": null,
+      "group": "One branch only",
+      "description": "Only the ConvNeXt-T branch, without the ViT.",
+      "draws_boxes": true,
+      "draws_masks": true,
+      "menu_order": 3
+    },
+    {
+      "id": "vit_only",
+      "name": "ViT-only",
+      "what_changed": "The ConvNeXt-T branch and the fusion are removed.",
+      "component": "hybrid backbone",
+      "status": "pending",
+      "checkpoint_id": null,
+      "test_box_ap": null,
+      "test_mask_ap": null,
+      "test_miou": null,
+      "group": "One branch only",
+      "description": "Only the DINOv2 ViT-L branch, without the CNN.",
+      "draws_boxes": true,
+      "draws_masks": true,
+      "menu_order": 4
+    },
+    {
+      "id": "det_only",
+      "name": "Detection-only",
+      "what_changed": "The SOLOv2 mask head is removed; only the TOOD box head is trained.",
+      "component": "dual-task heads",
+      "status": "pending",
+      "checkpoint_id": null,
+      "test_box_ap": null,
+      "test_mask_ap": null,
+      "test_miou": null,
+      "group": "One task only",
+      "description": "Trained only to draw boxes. No outlines.",
+      "draws_boxes": true,
+      "draws_masks": false,
+      "menu_order": 5
+    },
+    {
+      "id": "seg_only",
+      "name": "Segmentation-only",
+      "what_changed": "The TOOD box head is removed; only the SOLOv2 mask head is trained.",
+      "component": "dual-task heads",
+      "status": "pending",
+      "checkpoint_id": null,
+      "test_box_ap": null,
+      "test_mask_ap": null,
+      "test_miou": null,
+      "group": "One task only",
+      "description": "Trained only to trace outlines. No boxes.",
+      "draws_boxes": false,
+      "draws_masks": true,
+      "menu_order": 6
+    }
+  ],
+  "classes": [
+    {
+      "id": 1,
+      "name": "machine",
+      "frequency_rank": 1,
+      "instances": 2449,
+      "reviewed_fraction": null
+    },
+    {
+      "id": 2,
+      "name": "shrimp",
+      "frequency_rank": 8,
+      "instances": 357,
+      "reviewed_fraction": null
+    },
+    {
+      "id": 3,
+      "name": "crab",
+      "frequency_rank": 5,
+      "instances": 592,
+      "reviewed_fraction": null
+    },
+    {
+      "id": 4,
+      "name": "squat-lobster",
+      "frequency_rank": 11,
+      "instances": 175,
+      "reviewed_fraction": null
+    },
+    {
+      "id": 5,
+      "name": "sea-spider",
+      "frequency_rank": 18,
+      "instances": 36,
+      "reviewed_fraction": null
+    },
+    {
+      "id": 6,
+      "name": "fish",
+      "frequency_rank": 2,
+      "instances": 1733,
+      "reviewed_fraction": null
+    },
+    {
+      "id": 7,
+      "name": "shark",
+      "frequency_rank": 17,
+      "instances": 37,
+      "reviewed_fraction": null
+    },
+    {
+      "id": 8,
+      "name": "ray",
+      "frequency_rank": 19,
+      "instances": 29,
+      "reviewed_fraction": null
+    },
+    {
+      "id": 9,
+      "name": "squid",
+      "frequency_rank": 12,
+      "instances": 115,
+      "reviewed_fraction": null
+    },
+    {
+      "id": 10,
+      "name": "octopus",
+      "frequency_rank": 14,
+      "instances": 96,
+      "reviewed_fraction": null
+    },
+    {
+      "id": 11,
+      "name": "coral/sea-anemone",
+      "frequency_rank": 3,
+      "instances": 1025,
+      "reviewed_fraction": null
+    },
+    {
+      "id": 12,
+      "name": "jellyfish",
+      "frequency_rank": 9,
+      "instances": 254,
+      "reviewed_fraction": null
+    },
+    {
+      "id": 13,
+      "name": "comb-jelly",
+      "frequency_rank": 13,
+      "instances": 101,
+      "reviewed_fraction": null
+    },
+    {
+      "id": 14,
+      "name": "sea-cucumber",
+      "frequency_rank": 7,
+      "instances": 416,
+      "reviewed_fraction": null
+    },
+    {
+      "id": 15,
+      "name": "urchin",
+      "frequency_rank": 15,
+      "instances": 62,
+      "reviewed_fraction": null
+    },
+    {
+      "id": 16,
+      "name": "starfish",
+      "frequency_rank": 4,
+      "instances": 993,
+      "reviewed_fraction": null
+    },
+    {
+      "id": 17,
+      "name": "crinoid",
+      "frequency_rank": 10,
+      "instances": 239,
+      "reviewed_fraction": null
+    },
+    {
+      "id": 18,
+      "name": "ragworm",
+      "frequency_rank": 20,
+      "instances": 19,
+      "reviewed_fraction": null
+    },
+    {
+      "id": 19,
+      "name": "tunicate",
+      "frequency_rank": 16,
+      "instances": 42,
+      "reviewed_fraction": null
+    },
+    {
+      "id": 20,
+      "name": "sponge",
+      "frequency_rank": 6,
+      "instances": 435,
+      "reviewed_fraction": null
+    }
+  ],
+  "object_size": {
+    "bins": "COCO: S < 32^2, M < 96^2, L >= 96^2 px"
+  }
+}

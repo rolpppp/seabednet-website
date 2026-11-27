@@ -104,11 +104,10 @@ const CB_SWATCHES = [
 
 // Placeholder finds for the result list: made-up classes and scores, not model output (Art. I).
 const SAMPLE_FINDS: Find[] = [
-  { id: "a", kind: "mask", className: "example class a", score: 0.9, polygon: [], bbox: [0, 0, 1, 1], areaPct: 1.2, unsure: false, label: "Example class a 1" },
-  { id: "b", kind: "box", className: "example class b", score: 0.7, polygon: null, bbox: [0, 0, 1, 1], areaPct: null, unsure: false, label: "Example class b 1" },
-  { id: "c", kind: "mask", className: "example class a", score: 0.4, polygon: [], bbox: [0, 0, 1, 1], areaPct: 0.5, unsure: true, label: "Example class a 2" },
+  { id: "a", kind: "mask", className: "example class a", score: 0.9, polygon: [], bbox: [0, 0, 1, 1], areaPct: 1.2, unsure: false, label: "Example class a 1", colour: "var(--ds-class-1)" },
+  { id: "b", kind: "box", className: "example class b", score: 0.7, polygon: null, bbox: [0, 0, 1, 1], areaPct: null, unsure: false, label: "Example class b 1", colour: "var(--ds-class-2)" },
+  { id: "c", kind: "mask", className: "example class a", score: 0.4, polygon: [], bbox: [0, 0, 1, 1], areaPct: 0.5, unsure: true, label: "Example class a 2", colour: "var(--ds-class-3)" },
 ];
-const SAMPLE_RANKS = { "example class a": 0, "example class b": 1 };
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -329,7 +328,7 @@ export default function Page() {
             <ResultSkeleton breathing={false} />
           </span>
           <span data-demo="predict-list">
-            <ResultList finds={SAMPLE_FINDS} ranks={SAMPLE_RANKS} active={null} pin={null} onHover={() => {}} onPin={() => {}} />
+            <ResultList finds={SAMPLE_FINDS} active={null} pin={null} onHover={() => {}} onPin={() => {}} />
           </span>
         </div>
       </Section>

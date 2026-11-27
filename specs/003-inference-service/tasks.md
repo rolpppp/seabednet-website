@@ -104,7 +104,7 @@
   files: `backend/app/logging.py`, `backend/tests/test_logging.py` — satisfies: FR-014
 - [x] T026 [P] Test that importing `app.main` with `ENGINE=fake` imports no torch, and that `app/engine/seabednet.py`
   contains no write-mode `open(` — files: `backend/tests/test_engine_import.py` — satisfies: C-Art. IV.1, plan §1
-- [ ] T027 Smoke test against the frontend: run the API with `ENGINE=fake` on port 8000, build the frontend with
+- [x] T027 Smoke test against the frontend: run the API with `ENGINE=fake` on port 8000, build the frontend with
   `API_BASE_URL=http://127.0.0.1:8000` and the fixture data, and check one prediction renders through the proxy; note
   the result in the hand-over (manual, not part of `pnpm check`) — files: none — satisfies: FR-001
 - [x] T028 `pnpm check` green; hand-over block for phase B — files: `GIT_COMMIT.md`
@@ -127,38 +127,38 @@
 - [x] T035 Write the GPU tests: strict load of B0 passes with `skipped == 0`; a state dict with one key removed fails
   and the message has the count; `DEVICE=cuda` with no visible GPU refuses to start; LRU never evicts B0; a zero
   image gives valid empty-or-not lists — files: `backend/tests/test_engine_gpu.py` — satisfies: US2 AS2, FR-006, FR-010
-- [ ] T036 Run T035 in the container **(GPU, Rolf)** (container) — files: none — satisfies: US2 AS2
-- [ ] T037 Run `serve.sh`; check `/api/v1/health` goes `starting` → `ok` with `loaded_variants: ["b0"]`; record the
+- [x] T036 Run T035 in the container **(GPU, Rolf)** (container) — files: none — satisfies: US2 AS2
+- [x] T037 Run `serve.sh`; check `/api/v1/health` goes `starting` → `ok` with `loaded_variants: ["b0"]`; record the
   start time and GPU memory after warm-up in the hand-over **(GPU, Rolf)** — files: none — satisfies: FR-015, R1
-- [ ] T038 Confirm the read-only hub cache works with the network unplugged or GitHub unreachable (plan R3); if not,
+- [x] T038 Confirm the read-only hub cache works with the network unplugged or GitHub unreachable (plan R3); if not,
   apply the fallback in plan §6.9 and update the plan — files: `scripts/serve.sh` (if needed) — satisfies: C-Art. IV.4
 - [x] T039 `pnpm check` green; hand-over block for phase C — files: `GIT_COMMIT.md`
 
 ## Phase D — Parity
 
-- [ ] T050 [P] Write `parity_images.json`: the rule, the GT file, and the 20 images of plan §6.10 with id, file name,
+- [x] T050 [P] Write `parity_images.json`: the rule, the GT file, and the 20 images of plan §6.10 with id, file name,
   size and tier. Add a unit test that recomputes the selection from the annotation file when `SEABEDNET_REPO` is set
   (skipped otherwise) and must equal the file — files: `scripts/parity_images.json`,
   `backend/tests/test_parity_images.py` — satisfies: FR-011, D4
-- [ ] T051 [P] Write `parity_reference.py` (plan §6.10): the evaluation loop with `build_loader(batch_size=4,
+- [x] T051 [P] Write `parity_reference.py` (plan §6.10): the evaluation loop with `build_loader(batch_size=4,
   train=False)`, the control against the stored sidecar (1e-6), 640 × 480 masks via `decode_masks` without `out_hw`,
   output to `data/parity/` only — files: `scripts/parity_reference.py` — satisfies: FR-011, C-Art. IV.7
-- [ ] T052 Write failing tests for the parity matcher with synthetic predictions (exact match passes; a score off by
+- [x] T052 Write failing tests for the parity matcher with synthetic predictions (exact match passes; a score off by
   2e-3, a swapped label, a box IoU of 0.98, a missing mask each fail), then `parity_check.py` (POST, poll, match, table,
   timing p50/p95, exit code) and `parity.sh` — files: `backend/tests/test_parity_match.py`, `scripts/parity_check.py`,
   `scripts/parity.sh` — satisfies: FR-011
-- [ ] T053 Run `scripts/parity.sh b0`: the control must reproduce B0's stored box and mask AP, then 20/20 must pass.
+- [x] T053 Run `scripts/parity.sh b0`: the control must reproduce B0's stored box and mask AP, then 20/20 must pass.
   Paste the table into the hand-over. On a failure, stop and report to Rolf; don't change tolerances (plan R2)
   **(GPU, Rolf)** — files: none — satisfies: US2 AS1, SC-001, C-Art. IV.7
-- [ ] T054 From T053's timings, check SC-002 (≤ 1 s p95 for B0 single image); report the numbers — files: none —
+- [x] T054 From T053's timings, check SC-002 (≤ 1 s p95 for B0 single image); report the numbers — files: none —
   satisfies: SC-002
 - [ ] T055 `pnpm check` green; hand-over block for phase D — files: `GIT_COMMIT.md`
 
 ## Phase E — End to end for the demo
 
-- [ ] T060 Check `serve.sh` is the one command that starts everything, and Ctrl-C stops it cleanly with nothing left
+- [x] T060 Check `serve.sh` is the one command that starts everything, and Ctrl-C stops it cleanly with nothing left
   on disk (`data/` unchanged) **(GPU, Rolf)** — files: none — satisfies: FR-015, SC-004
-- [ ] T061 Check the API listens only on `127.0.0.1:8000` (`ss -ltnp`) and sends no CORS headers — files: none —
+- [x] T061 Check the API listens only on `127.0.0.1:8000` (`ss -ltnp`) and sends no CORS headers — files: none —
   satisfies: FR-013
 - [ ] T062 Rolf dry-runs `quickstart.md` from his laptop, including the SSH forward; fix any step that is wrong
   **(Rolf)** — files: `specs/003-inference-service/quickstart.md` — satisfies: FR-016

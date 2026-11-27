@@ -1,8 +1,13 @@
 #!/bin/sh
-# Refuses while the GPU is in use (constitution Art. IV.8; 003 plan §6.9, FR-012). Host only. No override flag:
-# to use the GPU, stop the training queue first.
+# Refuses while the GPU is in use (constitution Art. IV.8; 003 plan §6.9, FR-012). Host only. To use the GPU, stop
+# the training queue first.
 #
-#   sh scripts/gpu_guard.sh        # exit 0 = free, 1 = busy (prints what it found), 2 = can't tell
+#   sh scripts/gpu_guard.sh                  # exit 0 = free, 1 = busy (prints what it found), 2 = can't tell
+#   QUEUE_PAUSED=1 sh scripts/gpu_guard.sh   # Rolf paused the queue on purpose (runner and training stopped)
+#
+# eta.py reads the run's files, so a deliberately paused run still reads [RUNNING]. QUEUE_PAUSED=1 accepts that only
+# when the GPU has no compute processes AND the training container has no queue_runner.py or run_*.py process.
+# Nothing else is relaxed. Restart the queue afterwards with `docker exec seabednet sh /workspace/2nd_sem/queue_boot.sh`.
 set -eu
 
 TRAINING_CONTAINER=${TRAINING_CONTAINER:-seabednet}
@@ -27,9 +32,17 @@ if docker inspect -f '{{.State.Running}}' "$TRAINING_CONTAINER" 2>/dev/null | gr
   fi
   running=$(echo "$eta" | grep -E '\[RUNNING\]' || true)
   if [ -n "$running" ]; then
-    echo "gpu_guard: a training row is running in $TRAINING_CONTAINER:"
-    echo "$eta" | sed -n '1,4p' | sed 's/^/  /'
-    busy=1
+    procs=$(docker exec "$TRAINING_CONTAINER" sh -c \
+      'ps -eo pid,cmd | grep -E "python3? (queue_runner|run_[A-Za-z0-9_]+)\.py" | grep -v grep' || true)
+    if [ "${QUEUE_PAUSED:-0}" = 1 ] && [ -z "$procs" ] && [ "$busy" -eq 0 ]; then
+      echo "gpu_guard: QUEUE_PAUSED=1 and no queue or training process in $TRAINING_CONTAINER; eta.py says:"
+      echo "$running" | sed 's/^/  /'
+    else
+      echo "gpu_guard: a training row is running in $TRAINING_CONTAINER:"
+      echo "$eta" | sed -n '1,4p' | sed 's/^/  /'
+      [ -n "$procs" ] && echo "$procs" | sed 's/^/  process: /'
+      busy=1
+    fi
   fi
 fi
 

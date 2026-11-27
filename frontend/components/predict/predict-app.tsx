@@ -23,7 +23,7 @@ import {
   step,
   visibleLayers,
 } from "@/lib/predict/state";
-import type { ClassRanks, PredictModel } from "@/lib/predict/types";
+import type { PredictModel } from "@/lib/predict/types";
 import { FileRow } from "./file-row";
 import { ImageWellPredict } from "./image-well-predict";
 import { ModelPicker } from "./model-picker";
@@ -42,7 +42,6 @@ const ModelMenu = lazy(() => loadMenu().then((m) => ({ default: m.ModelMenu })))
 
 type Props = {
   models: PredictModel[];
-  classRanks: ClassRanks;
   /** Each model's headline score, rendered on the server through <Num>. */
   scores: Record<string, ReactNode>;
   /** Sidebar title and tagline. */
@@ -53,7 +52,7 @@ type Props = {
 
 const MENU_ID = "model-menu";
 
-export function PredictApp({ models, classRanks, scores, head, about }: Props) {
+export function PredictApp({ models, scores, head, about }: Props) {
   const [state, dispatch] = useReducer(reducer, models, initialState);
   const pickerRef = useRef<HTMLButtonElement>(null);
 
@@ -171,14 +170,12 @@ export function PredictApp({ models, classRanks, scores, head, about }: Props) {
                       boxes={resultModel.drawsMasks ? view.boxes : []}
                       showFinds={resultModel.drawsMasks ? shown.masks : shown.boxes}
                       showBoxes={shown.boxes}
-                      ranks={classRanks}
                       active={active}
                       onHover={hover}
                       onPin={pin}
                     />
                     <OverlayLabels
                       finds={view.finds}
-                      ranks={classRanks}
                       active={active}
                       shown={resultModel.drawsMasks ? shown.masks : shown.boxes}
                     />
@@ -248,7 +245,6 @@ export function PredictApp({ models, classRanks, scores, head, about }: Props) {
                   key={state.runs}
                   view={view}
                   model={resultModel}
-                  ranks={classRanks}
                   showUnsure={state.showUnsure}
                   active={active}
                   pin={state.pin}

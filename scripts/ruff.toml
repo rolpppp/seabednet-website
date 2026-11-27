@@ -6,4 +6,4 @@ extend = "../backend/pyproject.toml"
 "tests/sitedata_repo.py" = ["E501"]
 
 [lint.isort]
-known-first-party = ["site_data", "sitedata_repo"]
+known-first-party = ["site_data", "sitedata_repo", "parity_lib"]

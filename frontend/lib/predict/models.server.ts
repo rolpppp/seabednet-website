@@ -1,4 +1,4 @@
-// site_data.json → the predict page's models and class colour ranks (010 plan §6.3, FR-012, FR-013).
+// site_data.json → the predict page's models (010 plan §6.3, FR-012, FR-013).
 // Runs at build time. A problem the page can't work around fails the build with the JSON path.
 import "server-only";
 import { loadSiteData, type SiteData } from "@/lib/site-data/load";
@@ -63,8 +63,7 @@ export function buildPredictData(data: SiteData): PredictData {
     fail(`variants[${index}].menu_order`, `"${id}" has no menu_order; the predict page opens with it`);
   }
 
-  const classRanks = Object.fromEntries(data.classes.map((c) => [c.name, c.frequency_rank]));
-  return { models, classRanks };
+  return { models };
 }
 
 /** The predict page's data, read from site_data.json at build time. */

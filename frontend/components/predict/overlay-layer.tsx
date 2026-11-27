@@ -1,10 +1,10 @@
 import { clsx } from "clsx";
 import type { CSSProperties } from "react";
-import { classColour } from "@/lib/predict/colours";
+import { BOX_COLOUR } from "@/lib/predict/colours";
 import { FRAME, UNSURE_THRESHOLD } from "@/lib/predict/config";
 import type { Find } from "@/lib/predict/finds";
 import { cornerPath, boxBounds, polygonArea, polygonPath } from "@/lib/predict/geometry";
-import type { ClassRanks, Detection } from "@/lib/predict/types";
+import type { Detection } from "@/lib/predict/types";
 
 type Props = {
   /** The finds in the list (masks, or boxes for Detection-only), highest score first. */
@@ -13,7 +13,6 @@ type Props = {
   boxes: Detection[];
   showFinds: boolean;
   showBoxes: boolean;
-  ranks: ClassRanks;
   active: string | null;
   onHover: (id: string | null) => void;
   onPin: (id: string) => void;
@@ -26,10 +25,10 @@ const rectPath = ([x1, y1, x2, y2]: Find["bbox"]) => `M${x1} ${y1}H${x2}V${y2}H$
  * DS 8, FR-006, FR-009: one model's outlines and boxes on the photo, in the 640 × 480 frame. The SVG covers exactly
  * the photo's displayed rectangle (preserveAspectRatio "none"), so the frame maps back onto any photo shape.
  * On arrival each find traces in, then its fill and box corners follow (staggered by --i); unsure finds, shown on
- * request, and layers turned back on appear at once (DS 12). Hit paths let the photo drive the list.
+ * request, and layers turned back on appear at once (DS 12). Hit paths let the photo drive the list. Each find draws
+ * in its own colour; the separate boxes share the neutral box colour (DS 8).
  */
-export function OverlayLayer({ finds, boxes, showFinds, showBoxes, ranks, active, onHover, onPin }: Props) {
-  const colour = (name: string) => classColour(name, ranks);
+export function OverlayLayer({ finds, boxes, showFinds, showBoxes, active, onHover, onPin }: Props) {
   const dim = (id: string) => active !== null && active !== id;
   const masks = finds.filter((f) => f.kind === "mask");
   const boxFinds = finds.filter((f) => f.kind === "box");
@@ -50,7 +49,7 @@ export function OverlayLayer({ finds, boxes, showFinds, showBoxes, ranks, active
             const on = active === f.id;
             const enter = !f.unsure;
             return (
-              <g key={f.id} data-find={f.id} data-dim={dim(f.id) || undefined} className={clsx(dim(f.id) && "find-dim")} style={style(colour(f.className), i)}>
+              <g key={f.id} data-find={f.id} data-dim={dim(f.id) || undefined} className={clsx(dim(f.id) && "find-dim")} style={style(f.colour, i)}>
                 <path d={d} data-active={on || undefined} className={clsx("mask-fill", on && "mask-fill-active", enter && "animate-fill-in")} />
                 <path d={d} pathLength={1} className={clsx("mask-halo", enter && "animate-trace")} />
                 <path d={d} pathLength={1} className={clsx("mask-line", on && "mask-line-active", enter && "animate-trace")} />
@@ -63,14 +62,14 @@ export function OverlayLayer({ finds, boxes, showFinds, showBoxes, ranks, active
       {boxFinds.length > 0 || boxes.length > 0 ? (
         <g data-layer="boxes" className={clsx(!(boxFinds.length ? showFinds : showBoxes) && "invisible")}>
           {boxFinds.map((f, i) => (
-            <g key={f.id} data-find={f.id} data-dim={dim(f.id) || undefined} className={clsx(dim(f.id) && "find-dim", !f.unsure && "animate-box-only-in")} style={style(colour(f.className), i)}>
+            <g key={f.id} data-find={f.id} data-dim={dim(f.id) || undefined} className={clsx(dim(f.id) && "find-dim", !f.unsure && "animate-box-only-in")} style={style(f.colour, i)}>
               <path d={cornerPath(f.bbox)} className="box-halo" />
               <path d={cornerPath(f.bbox)} data-active={active === f.id || undefined} className="box-line" />
             </g>
           ))}
           {boxes.map((b, i) => (
             // The separate box layer: no box is the active find, so all dim while one is active.
-            <g key={b.id} className={clsx(active !== null && "find-dim", b.score >= UNSURE_THRESHOLD && "animate-box-in")} style={style(colour(b.class_name), i)}>
+            <g key={b.id} className={clsx(active !== null && "find-dim", b.score >= UNSURE_THRESHOLD && "animate-box-in")} style={style(BOX_COLOUR, i)}>
               <path d={cornerPath(boxBounds(b.box))} className="box-halo" />
               <path d={cornerPath(boxBounds(b.box))} className="box-line" />
             </g>

@@ -18,14 +18,13 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  const { models, classRanks } = loadPredictData();
+  const { models } = loadPredictData();
   // The loader fails the build when the final model is missing, so this always finds it.
   const finalModel = models.find((m) => m.id === DEFAULT_MODEL_IDS[0])!;
   const scores = Object.fromEntries(models.map((m) => [m.id, <HeadlineScore key={m.id} model={m} />]));
   return (
     <PredictApp
       models={models}
-      classRanks={classRanks}
       scores={scores}
       head={<SidebarHead />}
       about={<SidebarAbout model={finalModel} />}

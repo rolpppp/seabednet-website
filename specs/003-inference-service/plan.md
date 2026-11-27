@@ -101,7 +101,7 @@ named sections change.
 | IV.1 thesis repo read-only | Mounted `:ro` into the container. The service and the scripts open checkpoints, the notebook and the annotation file for reading only. Every output path (`data/parity/`) is in this repo. After `qa_full_smoke` is imported the working directory is the read-only mount, so the code writes nothing through relative paths. A test asserts that the engine module contains no `open(…, "w")`. |
 | IV.2 rebuild exactly | `engine/seabednet.py` follows `eval_test_verified.evaluate_checkpoint` lines 133–181 line for line: `load_ns("seabednet_v5_run.ipynb")`, `torch.load(map_location="cpu", weights_only=False)`, `setdefault("fusion_mode", "fcu_residual")`, `Config(**saved_cfg)`, `build_branches(pretrained=False, cnn_arch=…, vit_arch=getattr(cfg, "vit_arch", "vits14"))`, `SeaBedNetV2`, `transfer_weights`, `assert skipped == 0` with the count in the message. |
 | IV.3 decode unmodified | Calls `ns["decode_detections"](model, out, (480, 640), cfg)` and `ns["decode_masks"](out, (480, 640), cfg)`. Nothing is re-implemented. Score floor 0.05 is the checkpoint's `cfg.score_thr`, not a constant of ours. |
-| IV.4 precision and hub fallback | fp32 per D1, **pending Rolf's amendment**. The hub fallback is imported from `eval_test_verified._hub_offline_fallback` (in the container, `/workspace/2nd_sem` exists, so the import works) and applied before the first `build_branches`. |
+| IV.4 precision and hub fallback | fp32 per D1; Rolf amended IV.4 to fp32 on 2026-11-27 (constitution 2.0.0). The hub fallback is imported from `eval_test_verified._hub_offline_fallback` (in the container, `/workspace/2nd_sem` exists, so the import works) and applied before the first `build_branches`. |
 | IV.5 decoupled heads | `detections` and `masks` are built from the two decoder outputs separately. No field links them. Counts are per list. |
 | IV.6 one checkpoint per variant | A variant is a checkpoint. The engine has no switch that disables a branch. |
 | IV.7 parity first | Phase D must pass before phase E turns on the real API for the frontend. `quickstart.md` makes the parity run a step of every recording session. |
@@ -110,7 +110,7 @@ named sections change.
 | VII simplicity | One process, one thread, a dict, an LRU. The written reason for Docker is D2. |
 | VIII privacy | JPEG/PNG only, ≤ 10 MB, checked by magic bytes and decode. Pixels are kept in memory only (D5). The upload and result are deleted when the finished response is built, or by the TTL (D8). Logs carry no image data and no file names. EXIF is never kept: only decoded pixels are held, and no file is written. |
 
-**Needs Rolf:** C-Art. IV.4 amendment (D1). FR-005 and FR-009 edits (D1, D5) are spec changes in phase A, made after
+**Needs Rolf:** ~~C-Art. IV.4 amendment (D1)~~ done 2026-11-27. FR-005 and FR-009 edits (D1, D5) are spec changes in phase A, made after
 approval.
 
 ## 6. Design
@@ -321,8 +321,9 @@ and batching are the evaluation's own. For each batch it also calls `decode_mask
 - **Control.** It scores the native-size predictions with COCOeval exactly as lines 316–324 do, and requires box AP
   and mask AP to equal `<run>.pth.test_eval_verified.json` within 1e-6. Otherwise it exits 1 and writes nothing.
   This shows the reference loop is the evaluation. It costs one test-split pass, about 4 minutes.
-- **Output.** `data/parity/reference_<run>.json` holds, for the 20 images: raw `xyxy` boxes, scores and labels in
-  the 640 × 480 frame (before the `sx, sy` scaling), and 640 × 480 masks as RLE. It also records the control
+- **Output.** `data/parity/reference_<run>.json` holds, for the 20 images, from a second pass at **batch 1** (the
+  service's batch size) through the same `build_loader` on the test file cut down to the 20 images: raw `xyxy` boxes,
+  scores and labels in the 640 × 480 frame (before the `sx, sy` scaling), and 640 × 480 masks as RLE. It also records the control
   numbers, the notebook, the checkpoint's size and mtime, and the torch version. Nothing is written into the thesis
   repo. The output directory is a read-write mount of this repo's `data/parity/`.
 
@@ -330,15 +331,20 @@ and batching are the evaluation's own. For each batch it also calls `decode_mask
 bytes from `$SEABEDNET_REPO/data/jodd/images/` to `POST /predict` and polls until done. Then it compares with the
 reference:
 
-- detections: same count; greedy matching by descending score within each label; label exact; `|Δscore| ≤ 1e-3`;
+- detections: same count; greedy matching by highest IoU within each label (amended 2026-11-27, see below); label exact; `|Δscore| ≤ 1e-3`;
   box IoU ≥ 0.99 (API `[x, y, w, h]` converted to `xyxy`).
 - masks: same count; the same matching; label exact; `|Δscore| ≤ 1e-3`; mask IoU ≥ 0.98 on the decoded RLEs.
 - It prints one row per image (n boxes, n masks, worst score Δ, min box IoU, min mask IoU, PASS/FAIL) and a summary.
   It exits 0 only when 20/20 pass. It also records each image's `timing_ms.total` and prints p50/p95 for SC-002.
 
-The service runs batch 1 and the reference runs batch 4 (the evaluation's). Under fp32 the difference should be far
-inside 1e-3. If parity fails only on tiny score differences, section 9 R2 applies, and the tolerances stay as they
-are until Rolf decides.
+**Amended 2026-11-27 (Rolf, after the first T053 run, 15/20).** Two flaws in the method, not in the API:
+(1) pairing by descending score swapped same-label predictions whose scores differ by less than 1e-3 between the
+runs (images 1877, 1190, 1655, 236; IoU-paired they pass); (2) the per-image reference ran at batch 4, and batch 4 vs
+batch 1 moves a box by up to ~1.7 px in fp32 (image 375, box IoU 0.982). At batch 1 the evaluation's own loader gives
+the API's box to 0.01 px, and the API's input tensor equals the loader's exactly. So pairing is by IoU within each
+label, and the per-image reference is made at batch 1; the control stays at batch 4. Tolerances are unchanged.
+If parity fails only on tiny score differences, section 9 R2 applies, and the tolerances stay as they are until Rolf
+decides.
 
 `scripts/parity.sh` runs both inside the `seabed-lens-api` image, after the host guard. The reference step runs only
 when `data/parity/reference_<run>.json` is missing or its checkpoint mtime changed.

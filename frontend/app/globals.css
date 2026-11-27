@@ -88,6 +88,8 @@
   --ds-class-18: #F5F5A3;
   --ds-class-19: #8FE36B;
   --ds-class-20: #FFA8E0;
+  /* DS 8: the separate box layer, one neutral colour (boxes are never linked to a find, C-Art. IV.5) */
+  --ds-box: #E8EEF1;
   --ds-cb-1: #F5A623;
   --ds-cb-2: #5DB8F0;
   --ds-cb-3: #2FC59A;
@@ -589,7 +591,7 @@
 
 /* DS 8 overlays on the photo, drawn in the 640 × 480 frame. Strokes keep their width on screen (non-scaling) and
    scale with the displayed photo: one frame px is 100cqw / 640 of the photo box, which is a size container
-   (`overlay-frame`). Each find sets --c to its class colour (lib/predict/colours.ts). */
+   (`overlay-frame`). Each find sets --c to its own colour; separate boxes to --ds-box (lib/predict/colours.ts). */
 @utility overlay-frame {
   container-type: size;
 }

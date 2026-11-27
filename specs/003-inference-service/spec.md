@@ -77,7 +77,7 @@ defence, when training has finished, so the GPU belongs to the site.
 - **FR-003** Model loading follows C-Art. IV.2 exactly and asserts zero skipped tensors; config is never hand-written.
 - **FR-004** Decoding uses the namespace's `decode_detections` / `decode_masks` unchanged (C-Art. IV.3).
 - **FR-005** Inference on the GPU at the evaluation's precision: fp32, as `eval_test_verified.py` runs (plan F3, D1;
-  needs C-Art. IV.4 amended from "bf16 autocast"). The DINOv2 hub offline fallback is included (C-Art. IV.4). A CPU
+  C-Art. IV.4 as amended 2026-11-27). The DINOv2 hub offline fallback is included (C-Art. IV.4). A CPU
   path exists for development on machines without CUDA only; it is never used in deployment.
 - **FR-006** An in-process job queue with a single worker; an LRU cache holds at most 2–3 loaded variants (configurable).
 - **FR-007** Masks are returned as COCO RLE and as simplified polygons (for the SVG overlay); boxes as `[x, y, w, h]` in
@@ -92,7 +92,7 @@ defence, when training has finished, so the GPU belongs to the site.
   start if CUDA is unavailable, rather than silently falling back to CPU.
 - **FR-011** `scripts/parity_check.py`: 20 fixed test image IDs; compares per image the sorted detections (label exact,
   score |Δ| ≤ 1e-3, box IoU ≥ 0.99) and masks (label exact, score |Δ| ≤ 1e-3, mask IoU ≥ 0.98) against the reference
-  dump; prints a table and exits non-zero on any mismatch. It runs on the deployment device and precision (CUDA, bf16),
+  dump; prints a table and exits non-zero on any mismatch. It runs on the deployment device and precision (CUDA, fp32),
   the same as the reference evaluation.
 - **FR-012** `scripts/precompute.py` writes results for samples × trained variants × TTA to `data/precomputed/`
   (git-ignored) and is resumable. During development, while training may still be running, it refuses to start when

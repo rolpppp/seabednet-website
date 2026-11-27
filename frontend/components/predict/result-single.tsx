@@ -1,12 +1,11 @@
 import { copy } from "@/lib/predict/copy";
 import type { ResultView } from "@/lib/predict/finds";
-import type { ClassRanks, PredictModel } from "@/lib/predict/types";
+import type { PredictModel } from "@/lib/predict/types";
 import { ResultList } from "./result-list";
 
 type Props = {
   view: ResultView;
   model: PredictModel;
-  ranks: ClassRanks;
   showUnsure: boolean;
   active: string | null;
   pin: string | null;
@@ -19,7 +18,7 @@ type Props = {
  * US2.3–2.7, US3.3, FR-009: the count as a sentence headline (no tile), the kinds, the caption on separate boxes or
  * the note on a one-task model, the list, the unsure toggle and the note on the numbers.
  */
-export function ResultSingle({ view, model, ranks, showUnsure, active, pin, onHover, onPin, onToggleUnsure }: Props) {
+export function ResultSingle({ view, model, showUnsure, active, pin, onHover, onPin, onToggleUnsure }: Props) {
   const modelNote = !model.drawsMasks ? copy.boxOnlyNote(model.name) : !model.drawsBoxes ? copy.maskOnlyNote(model.name) : null;
   return (
     <div className="flex flex-col gap-5">
@@ -33,7 +32,7 @@ export function ResultSingle({ view, model, ranks, showUnsure, active, pin, onHo
         {modelNote ? <p className="text-caption text-muted-foreground">{modelNote}</p> : null}
       </div>
       {view.finds.length > 0 ? (
-        <ResultList finds={view.finds} ranks={ranks} active={active} pin={pin} onHover={onHover} onPin={onPin} />
+        <ResultList finds={view.finds} active={active} pin={pin} onHover={onHover} onPin={onPin} />
       ) : null}
       <div className="flex flex-col items-start gap-2">
         {view.unsureCount > 0 ? (

@@ -1,30 +1,51 @@
-// 010 T048: a class's overlay colour comes from its frequency rank in site_data.json (DS 8, C-Art. IV.9).
+// DS 8 (amended 2026-11-27): every find has its own colour, by its place in the list; separate boxes are neutral.
 import { describe, expect, test } from "vitest";
-import { classColour, classColourIndex, PALETTE_SIZE } from "@/lib/predict/colours";
+import { BOX_COLOUR, findColour, generatedHue, PALETTE_SIZE } from "@/lib/predict/colours";
+import { numberFinds, type Find } from "@/lib/predict/finds";
 
-const ranks = { "sea cucumber": 1, "brittle star": 2, "sea anemone": 3, crab: 4, rare: 21, rarer: 40 };
+const find = (id: string, className: string, score: number): Find => ({
+  id,
+  kind: "mask",
+  className,
+  score,
+  polygon: [],
+  bbox: [0, 0, 1, 1],
+  areaPct: 1,
+  unsure: score < 0.5,
+  label: "",
+  colour: "",
+});
 
-describe("class colours", () => {
-  test("the most common class gets colour 1, and so on by rank", () => {
-    expect(classColourIndex("sea cucumber", ranks)).toBe(1);
-    expect(classColourIndex("crab", ranks)).toBe(4);
-  });
-
-  test("ranks past 20 wrap around the palette", () => {
+describe("find colours", () => {
+  test("finds 1–20 take the palette tokens in order, never literals", () => {
     expect(PALETTE_SIZE).toBe(20);
-    expect(classColourIndex("rare", ranks)).toBe(1);
-    expect(classColourIndex("rarer", ranks)).toBe(20);
+    expect(findColour(0)).toBe("var(--ds-class-1)");
+    expect(findColour(19)).toBe("var(--ds-class-20)");
   });
 
-  test("a class missing from site_data gets a stable colour from its name", () => {
-    const a = classColourIndex("unknown thing", ranks);
-    expect(a).toBeGreaterThanOrEqual(1);
-    expect(a).toBeLessThanOrEqual(20);
-    expect(classColourIndex("unknown thing", ranks)).toBe(a);
-    expect(classColourIndex("unknown thing", {})).toBe(a);
+  test("from find 21 on, colours are generated and never repeat", () => {
+    const generated = Array.from({ length: 300 }, (_, i) => findColour(PALETTE_SIZE + i));
+    expect(generated[0]).toMatch(/^oklch\(0\.82 0\.14 [\d.]+\)$/);
+    expect(new Set(generated).size).toBe(generated.length);
   });
 
-  test("the colour is the palette token, never a literal", () => {
-    expect(classColour("brittle star", ranks)).toBe("var(--ds-class-2)");
+  test("generated hues stay out of the water's blue-green (165°–235°)", () => {
+    for (let n = 0; n < 500; n++) {
+      const h = generatedHue(n);
+      expect(h >= 165 && h < 235, `hue ${h} for n=${n}`).toBe(false);
+    }
+  });
+
+  test("two finds of the same class get different colours; colours follow the score order", () => {
+    const numbered = numberFinds([find("a", "crab", 0.6), find("b", "crab", 0.9), find("c", "fish", 0.3)]);
+    expect(numbered.map((f) => [f.id, f.label, f.colour])).toEqual([
+      ["b", "Crab 1", "var(--ds-class-1)"],
+      ["a", "Crab 2", "var(--ds-class-2)"],
+      ["c", "Fish 1", "var(--ds-class-3)"],
+    ]);
+  });
+
+  test("the separate box layer is one neutral token", () => {
+    expect(BOX_COLOUR).toBe("var(--ds-box)");
   });
 });

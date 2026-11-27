@@ -1,4 +1,4 @@
-// 010 T031: site_data.json → the predict page's models and class colour ranks (plan §6.3; FR-012, FR-013).
+// 010 T031: site_data.json → the predict page's models (plan §6.3; FR-012, FR-013).
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
@@ -75,13 +75,6 @@ describe("buildPredictData", () => {
     expect(byId.det_only!.boxAp).not.toBeNull();
     expect(byId.seg_only!.boxAp).toBeNull();
     expect(byId.vit_only!.miou).toBeNull();
-  });
-
-  test("builds the class → frequency rank map", () => {
-    const data = fixture();
-    const { classRanks } = buildPredictData(data);
-    expect(classRanks).toEqual(Object.fromEntries(data.classes.map((c) => [c.name, c.frequency_rank])));
-    expect(classRanks["sea cucumber"]).toBe(1);
   });
 
   test("returns plain, serialisable objects for the client island", () => {

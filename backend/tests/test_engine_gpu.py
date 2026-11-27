@@ -50,22 +50,37 @@ def test_zero_image_gives_valid_lists(engine) -> None:
     assert all(0.05 <= s <= 1 for s in raw.box_scores)
 
 
-def test_one_missing_tensor_refuses(engine) -> None:
+def _patched_build(engine, change):
     b0 = engine.registry.variants["b0"]
     real = engine.read_checkpoint
 
-    def drop_one(path):
+    def patched(path):
         saved = real(path)
-        state = saved["model"] if "model" in saved else saved
-        state.pop(next(iter(state)))
+        change(saved["model"] if "model" in saved else saved)
         return saved
 
-    engine.read_checkpoint = drop_one
+    engine.read_checkpoint = patched
     try:
-        with pytest.raises(RuntimeError, match=r"strict load failed .* 1 tensors skipped"):
-            engine.build(b0)
+        engine.build(b0)
     finally:
         engine.read_checkpoint = real
+
+
+def test_one_wrong_shape_tensor_refuses(engine) -> None:
+    """What the evaluation's own assertion catches: a checkpoint tensor that doesn't fit (skipped == 1)."""
+
+    def reshape_one(state):
+        k = next(k for k, v in state.items() if v.ndim >= 1 and v.shape[0] > 1)
+        state[k] = state[k][:-1].clone()
+
+    with pytest.raises(RuntimeError, match=r"strict load failed .* 1 tensors skipped"):
+        _patched_build(engine, reshape_one)
+
+
+def test_one_missing_tensor_refuses(engine) -> None:
+    """transfer_weights doesn't count a tensor the checkpoint lacks; the engine's completeness check does."""
+    with pytest.raises(RuntimeError, match=r"strict load failed .* 1 model tensors missing"):
+        _patched_build(engine, lambda state: state.pop(next(iter(state))))
 
 
 def test_lru_never_evicts_b0(engine) -> None:

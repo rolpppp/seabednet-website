@@ -155,7 +155,8 @@ downloads and the threshold slider return in later specs.
   asking the visitor again; the server keeps nothing (FR-016).
 - **FR-006** Overlays follow DS §8 in the 640 × 480 inference frame. The photo in the well is shown in exactly the
   geometry the model received (the resize rule comes from 003), so outlines and boxes line up with the animals for any
-  aspect ratio.
+  aspect ratio. Each find has its own colour, by its number in the list, and the same colour marks its outline, its
+  label and its list row; separate boxes are one neutral colour (DS §8, amended 2026-11-27).
 - **FR-007** The result list, count and sentence are built from the finds at or above the unsure threshold, in
   descending score, numbered per class ("Sea cucumber 1", "Sea cucumber 2"). The kinds sentence lists classes in order
   of first appearance with counts and plurals. Class names come from the result (C-Art. IV.9).

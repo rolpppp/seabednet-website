@@ -104,14 +104,14 @@
 - [x] T034 Write `test_real_repo.py` (skipped unless `SEABEDNET_REPO` is absolute): export succeeds; headline equals
   the table in the thesis's `WEBSITE_HANDOFF_SEABED_LENS.md` at its precision (SC-003); runs in < 10 s (SC-002) —
   files: `scripts/tests/test_real_repo.py` — satisfies: SC-002, SC-003
-- [ ] T035 After G3: run the export against the thesis repo; run it twice and diff (only `generated_at` may differ);
+- [x] T035 After G3: run the export against the thesis repo; run it twice and diff (only `generated_at` may differ);
   open `data/site_data.json` and spot-check five numbers against their source files; report any export error to Rolf
   rather than working around it **(thesis)** — files: `data/site_data.json` — satisfies: US1 AS1, US1 AS3, US2
 - [x] T036 `pnpm check` green; hand-over block for phase C (the sources files) — files: `GIT_COMMIT.md`
 
 ## Phase D — Real data in use
 
-- [ ] T037 Production build with the real file: `pnpm --filter frontend build` succeeds and
+- [x] T037 Production build with the real file: `pnpm --filter frontend build` succeeds and
   `check-no-fixture.mjs` passes; `/` shows B0's scores and five "Pending ablation" models — files: none —
   satisfies: US3 AS1, 010 FR-017
 - [ ] T038 Add the `--check` run to `check:backend` — files: `package.json` — satisfies: FR-007

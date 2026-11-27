@@ -2,6 +2,7 @@
 //
 // A find is a mask (SOLOv2). Boxes (TOOD) are their own layer with their own scores and are never linked to a find
 // (C-Art. IV.5): nothing here pairs a detection with a mask. Only Detection-only lists its boxes as finds.
+import { findColour } from "./colours";
 import { FRAME, UNSURE_THRESHOLD } from "./config";
 import { copy, joinAnd, plural, sentenceCase } from "./copy";
 import { boxBounds, polygonArea, polygonBounds, type Bounds } from "./geometry";
@@ -23,6 +24,8 @@ export type Find = {
   unsure: boolean;
   /** "Sea cucumber 2" once numbered; "" before. */
   label: string;
+  /** Its own colour (DS 8), by its place in the score order; "" before numbering. */
+  colour: string;
 };
 
 const FRAME_AREA = FRAME.width * FRAME.height;
@@ -35,6 +38,7 @@ export function buildFinds(result: PredictionResult, model: Draws): Find[] {
     score,
     unsure: score < UNSURE_THRESHOLD,
     label: "",
+    colour: "",
   });
   if (model.drawsMasks) {
     return result.masks.map((m) => ({
@@ -59,15 +63,18 @@ export function splitUnsure<T extends { score: number }>(finds: T[], threshold =
   return { sure: finds.filter((f) => f.score >= threshold), unsure: finds.filter((f) => f.score < threshold) };
 }
 
-/** Sorted by score, highest first, and numbered per class in that order ("Sea cucumber 1", "Sea cucumber 2"). */
+/**
+ * Sorted by score, highest first, and numbered per class in that order ("Sea cucumber 1", "Sea cucumber 2"). Each
+ * find also gets its own colour by its place in that order (DS 8), so sure finds keep theirs when unsure ones show.
+ */
 export function numberFinds(finds: Find[]): Find[] {
   const seen = new Map<string, number>();
   return [...finds]
     .sort((a, b) => b.score - a.score)
-    .map((f) => {
+    .map((f, i) => {
       const n = (seen.get(f.className) ?? 0) + 1;
       seen.set(f.className, n);
-      return { ...f, label: `${sentenceCase(f.className)} ${n}` };
+      return { ...f, label: `${sentenceCase(f.className)} ${n}`, colour: findColour(i) };
     });
 }
 
