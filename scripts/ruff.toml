@@ -1,0 +1,9 @@
+# scripts/ follows backend/pyproject.toml; only the import roots and one fixture differ.
+extend = "../backend/pyproject.toml"
+
+[lint.per-file-ignores]
+# The synthetic RUNS table must carry the thesis file's header row verbatim, which is wider than 120 columns.
+"tests/sitedata_repo.py" = ["E501"]
+
+[lint.isort]
+known-first-party = ["site_data", "sitedata_repo"]

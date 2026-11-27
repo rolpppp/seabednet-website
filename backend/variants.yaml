@@ -8,7 +8,17 @@
 # the checkpoint; a variant without one is reported as `status: pending` by the API.
 #
 # what_changed and component are required by 002's schema but aren't stated in the specs yet. They are left as
-# TODO(Rolf) comments, not invented.
+# TODO(Rolf) comments, not invented; 002's export stops until they are written.
+#
+# Paths below are relative to the thesis repo (SEABEDNET_REPO). checkpoint_id is a run name: the service loads
+# $SEABEDNET_REPO/<checkpoint_id>.pth in place, read-only (003 plan D3).
+
+# The run-notebook whose namespace rebuilds every checkpoint (constitution Art. IV.2; 003 plan F5).
+notebook: seabednet_v5_run.ipynb
+
+# The annotation file whose `categories` name the classes (Art. IV.9). 003 names classes in results from it and 002
+# exports site_data.classes from it, so both always agree. It is also B0's recorded test GT (003 plan F5).
+annotations: data/jodd/annotations/test_merged_2026-09-14.json
 
 variants:
   - id: b0
@@ -18,7 +28,7 @@ variants:
     description: Multicolor input, hybrid CNN–ViT, boxes and outlines together.
     draws_boxes: true
     draws_masks: true
-    checkpoint_id: null
+    checkpoint_id: ab_vitl_acc_s3   # B0 seed 0, VITL_ACC; strict-loads with 0 skipped tensors (eval sidecar)
     # what_changed: TODO(Rolf)
     # component: TODO(Rolf)
 

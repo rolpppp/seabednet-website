@@ -1,0 +1,43 @@
+# Published benchmark rows (002 plan E2). These numbers are not thesis results, so each one carries the verbatim line
+# of the thesis repo that records it: `value_quote` must contain `value`, `params_quote` must contain `params_m`, and
+# both must occur in `file` exactly as written here, or the export fails. Copy quotes from the file; never type them.
+
+udino_ruod_box:
+  model: UDINO
+  value: 62.0
+  unit: percent
+  params_m: 69.5
+  citation: Wang et al., Front. Mar. Sci. 2025, doi 10.3389/fmars.2025.1544839, Table 1
+  file: SOTA_COMPARISON_2026-09-22.md
+  value_quote: "| **UDINO** | DINO, ResNet-50 | **62.0** |"
+  params_quote: against UDINO's 69.5 M
+
+edbnet_ruod_box:
+  model: EDB-Net
+  value: 58.3
+  unit: percent
+  params_m: 80.67
+  citation: Frontiers in Marine Science 2026, fmars.2026.1819925, Table 3
+  file: SOTA_COMPARISON_2026-09-22.md
+  value_quote: "| **EDB-Net** | dual-branch + grayscale | 58.3 |"
+  params_quote: EDB-Net (RUOD 58.3; 80.67 M, ResNet-50 × 2;
+
+uwsam_teacher_uiis10k_box:
+  model: UWSAM-Teacher
+  value: 45.8
+  unit: percent
+  params_m: 632.3
+  citation: Li et al., UWSAM, arXiv:2505.15581, Table III
+  file: SOTA_COMPARISON_2026-09-22.md
+  value_quote: UWSAM-Teacher 45.8 (60.2, 50.6)
+  params_quote: "| UWSAM-Teacher | ViT-Huge (LoRA) | 24 | **44.6** | 58.9 | 49.2 | 632.30 M |"
+
+uwsam_teacher_uiis10k_mask:
+  model: UWSAM-Teacher
+  value: 44.6
+  unit: percent
+  params_m: 632.3
+  citation: Li et al., UWSAM, arXiv:2505.15581, Table III
+  file: SOTA_COMPARISON_2026-09-22.md
+  value_quote: "| UWSAM-Teacher | ViT-Huge (LoRA) | 24 | **44.6** |"
+  params_quote: "| UWSAM-Teacher | ViT-Huge (LoRA) | 24 | **44.6** | 58.9 | 49.2 | 632.30 M |"

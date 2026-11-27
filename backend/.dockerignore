@@ -1,0 +1,4 @@
+# The image needs only these two files; backend/ is mounted read-only at run time (scripts/serve.sh).
+*
+!Dockerfile
+!requirements-container.txt

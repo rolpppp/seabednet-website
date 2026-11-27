@@ -1,0 +1,87 @@
+# Every source scripts/export_site_data.py reads (002 plan E1). Paths are relative to the thesis repo
+# (SEABEDNET_REPO). The export fails on any key it doesn't know, any missing file, and any table whose shape changed.
+# Reviewed like code: adding a seed or a row is one line here.
+
+# The JODD test GT the site reports (002 plan E9). Every JODD metric must have been scored on this file.
+ground_truth: data/jodd/annotations/test_merged_2026-09-14.json
+
+# eval_test_verified.py writes one sidecar per run with this name.
+sidecar: "{run}.pth.test_eval_verified.json"
+
+headline:
+  config:
+    value: VITL_ACC
+    file: WEBSITE_HANDOFF_SEABED_LENS.md
+    quote: 'Deployed model = B0, "VITL_ACC"'
+  params: # 002 plan F6: the checkpoint count
+    value: 352.3
+    file: PREREG_2026-10-26_SOTA_RUOD_EDBNET.md
+    quote: 352.3 M parameters (304.4 M of them the ViT-L)
+  runs: [ab_vitl_acc_s3, ab_vitl_acc_seed1_s3, ab_vitl_acc_seed2_s3]
+
+tta:
+  file: tta_flip_test_results.json
+  checkpoints: [ab_vitl_acc_s3.pth, ab_vitl_acc_seed1_s3.pth, ab_vitl_acc_seed2_s3.pth]
+
+benchmarks: # published rows: scripts/published_results.yaml
+  - benchmark: RUOD
+    task: box
+    protocol: UDINO
+    dataset: ruod
+    runs: [sota_ruod_od_vitl_s0] # add sota_ruod_od_vitl_s1 when its sidecar exists
+    published: udino_ruod_box
+    note: One training run of ours, as for every published row. Our own recipe at 640 × 480.
+  - benchmark: RUOD
+    task: box
+    protocol: EDB-Net
+    dataset: ruod
+    runs: [sota_ruod_edb_vitl_s0] # add sota_ruod_edb_vitl_s1 when its sidecar exists
+    published: edbnet_ruod_box
+    note: EDB-Net's protocol (12 epochs, SGD), one training run of ours.
+  - benchmark: UIIS10K
+    task: box
+    protocol: official
+    dataset: uiis10k
+    runs: [sota_uiis10k_is_vitl_s0, sota_uiis10k_is_vitl_s1]
+    published: uwsam_teacher_uiis10k_box
+    note: Mean of two training runs of ours; the published row is one run.
+  - benchmark: UIIS10K
+    task: mask
+    protocol: official
+    dataset: uiis10k
+    runs: [sota_uiis10k_is_vitl_s0, sota_uiis10k_is_vitl_s1]
+    published: uwsam_teacher_uiis10k_mask
+    note: Mean of two training runs of ours; the published row is one run.
+
+config_changes: # 002 plan E4: one change from the C2F_MDUAL baseline
+  file: RUNS_2026-09-28_TO_2026-10-09.md
+  rule:
+    mde: 0.03
+    applies_when_n: 1
+    quote: below the 0.03 MDE
+  baseline:
+    id: c2f_mdual
+    label: Semi-final C2F_MDUAL (n=1, 50 ep)
+    run: C2F_MDUAL
+    n: 1
+  rows:
+    - { section: 1, label: C2F_MDUAL_XYC, n: 1 }
+    - { section: 1, label: C2F_RGB3, n: 1 }
+    - { section: 1, label: C2F_GATED, n: 1 }
+    - { section: 1, label: C2F_LOCAL, n: 1 }
+    - { section: 2, label: B7FRONT, n: 1 }
+    - { section: 3, label: C2F_VITB, n: 1 }
+    - { section: 3, label: C2F_REG, n: 1 }
+    - { section: 3, label: C2F_SFP, n: 1 }
+    - { section: 4, label: D13_C2F_MDUAL, n: 1, reading: dropped, evidence: [F29, F33, F116, F121] }
+
+variants:
+  # 002 plan E6: B0's scores are the same three seeds as the headline. Other trained variants default to their own
+  # checkpoint_id.
+  metric_runs:
+    b0: [ab_vitl_acc_s3, ab_vitl_acc_seed1_s3, ab_vitl_acc_seed2_s3]
+  miou: {} # 002 plan E5: no mIoU on this GT yet
+
+classes: # 002 plan E7
+  names_from: data/jodd/annotations/test_merged_2026-09-14.json # must equal backend/variants.yaml `annotations`
+  rank_from: data/jodd/annotations/train_merged_2026-09-14.json

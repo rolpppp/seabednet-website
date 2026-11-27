@@ -1,0 +1,10 @@
+# Installed into the API image on top of seabednet:v2 with `pip install --no-deps --require-hashes` (003 plan §6.9, D2).
+# Only these are added. Torch, NumPy, OpenCV, pycocotools, pydantic, anyio, PyYAML and the rest come from the
+# training image unchanged, so the model runs on exactly the libraries it was evaluated with. Versions and hashes
+# match backend/uv.lock; keep them in step when uv.lock changes.
+fastapi==0.162.0 --hash=sha256:3785963de305dd09912426cb81f2d230fce98ab3521cdfe97265c8d14983128c
+starlette==1.10.0 --hash=sha256:478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4
+uvicorn==0.54.0 --hash=sha256:505bdb0f318731d45f1f712071fc781a8981f6847a31c902c9f5e652d4f67faf
+python-multipart==0.0.33 --hash=sha256:8f16c07b36add9da6b2ee87d3efcaf0a45a6de9c3d0a5dd94e9ccf7675a7bc45
+annotated-doc==0.0.5 --hash=sha256:117bac03a25ede5df5440e855b32d556049ca169ead221505badf432fed4b101
+opentelemetry-api==1.45.1 --hash=sha256:b31553efa588ae44bc306f863c785c5333a9ecc091248c6ee68b4b6c87fdedfb

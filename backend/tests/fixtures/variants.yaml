@@ -1,0 +1,9 @@
+# Test registry (003 tests). Shaped like backend/variants.yaml; the ids and checkpoints are invented.
+notebook: seabednet_v5_run.ipynb
+annotations: ann/test.json
+variants:
+  - { id: b0, draws_boxes: true, draws_masks: true, checkpoint_id: ckpt_b0 }
+  - { id: rgb_only, draws_boxes: true, draws_masks: true, checkpoint_id: ckpt_rgb }
+  - { id: det_only, draws_boxes: true, draws_masks: false, checkpoint_id: ckpt_det }
+  - { id: seg_only, draws_boxes: false, draws_masks: true, checkpoint_id: ckpt_seg }
+  - { id: cnn_only, draws_boxes: true, draws_masks: true, checkpoint_id: null }

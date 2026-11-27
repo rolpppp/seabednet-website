@@ -46,6 +46,7 @@ __pycache__/
 *.safetensors
 data/uploads/
 data/precomputed/
+data/parity/
 
 # Test output
 frontend/test-results/

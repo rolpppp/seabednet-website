@@ -8,7 +8,9 @@
   "scripts": {
     "check": "pnpm check:frontend && pnpm check:backend",
     "check:frontend": "pnpm --filter frontend check:frontend",
-    "check:backend": "uv run --directory backend ruff check . && uv run --directory backend ruff format --check . && uv run --directory backend pytest",
+    "check:backend": "uv run --directory backend ruff check . ../scripts && uv run --directory backend ruff format --check . ../scripts && uv run --directory backend pytest",
+    "export:site-data": "uv run --directory backend python ../scripts/export_site_data.py",
+    "check:site-data-export": "uv run --directory backend python ../scripts/export_site_data.py --check",
     "setup": "pnpm install && uv sync --directory backend",
     "setup:browsers": "pnpm --filter frontend exec playwright install chromium",
     "setup:browsers:ci": "pnpm --filter frontend exec playwright install --with-deps chromium"
