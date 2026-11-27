@@ -274,23 +274,32 @@ A small palette. Nothing is coloured for decoration.
 ## 8. Overlay palette (image annotations)
 
 Masks and boxes are the one place colour carries data. Hues are high-luminance and kept away from the water's
-blue-green. Assign by class frequency (most common class gets colour 1). Never hard-code class names; read them from the
-annotation file (see constitution).
+blue-green. **Each find has its own colour** (amended 2026-11-27, Rolf): the finds are numbered by score, highest first
+(the list's order, sure finds before unsure ones), and find *k* gets colour *k*, so the outline, its label dot and its
+list dot always match, and the same result always gets the same colours. Colour no longer says the class; the label
+and the list name it. Finds 1–20 take the default palette below; from find 21 on, colours are generated in OKLCH
+(L 0.82, C 0.14) by golden-angle hue steps (137.5°) over the hues outside the water's blue-green (165°–235°), so no two
+finds share a colour, though past about 20 neighbouring ones can look alike. Never hard-code class names; read them
+from the annotation file (see constitution).
+
+**Separate boxes** (a model that draws both boxes and outlines) are all one neutral colour, `--ds-box`
+(`#E8EEF1`). They are separate predictions (C-Art. IV.5), and an instance colour on a box would suggest it belongs to
+the outline of the same colour. Detection-only lists its boxes as its finds, so there each box takes its find colour.
 
 **Default (20):**
 `#FF7A6B` `#FFD25C` `#5CE1A0` `#FF9F43` `#C89BFF` `#FF86C8` `#B6F05A` `#6FD3FF` `#F25F8B` `#E8E06A`
 `#9AA8FF` `#FFB3A0` `#4FE3E3` `#D7A6FF` `#FFC28A` `#A6F0C6` `#FF6FE0` `#F5F5A3` `#8FE36B` `#FFA8E0`
 
-**Colour-blind preset (Okabe–Ito, lightened for dark water; cycles, so labels carry identity):**
+**Colour-blind preset (Okabe–Ito, lightened for dark water; cycles by find number, so labels carry identity):**
 `#F5A623` `#5DB8F0` `#2FC59A` `#F2E35C` `#4F9BE0` `#F07D3C` `#E58BC2` `#FFFFFF`
 
 Coordinates are drawn in the 640 × 480 inference frame and scaled with the photo.
 
 | Element | Spec (at 640-px image scale) |
 |---|---|
-| Mask | Fill in class colour at 24 % (46 % when active); 2 px outline in class colour (3 px when active) over a 4.5 px `--halo` at 65 % |
-| Box | Corner brackets only, not a full rectangle: each corner arm min(14 px, ¼ of the side), 2.25 px in class colour over a 4.5 px `--halo` at 60 %, round caps. No fill |
-| Label | `--chrome` fill, `--r-tag`, 3 × 8 px padding, `micro` 500 in `--chrome-text`: a 7 px dot in class colour, "{Class} {n}", then the score in `--chrome-text-2`. Placed above the object's top-left (flipped below when near the top edge; right-aligned when near the right edge); kept inside the image |
+| Mask | Fill in find colour at 24 % (46 % when active); 2 px outline in find colour (3 px when active) over a 4.5 px `--halo` at 65 % |
+| Box | Corner brackets only, not a full rectangle: each corner arm min(14 px, ¼ of the side), 2.25 px in find colour (separate boxes: `--ds-box`) over a 4.5 px `--halo` at 60 %, round caps. No fill |
+| Label | `--chrome` fill, `--r-tag`, 3 × 8 px padding, `micro` 500 in `--chrome-text`: a 7 px dot in find colour, "{Class} {n}", then the score in `--chrome-text-2`. Placed above the object's top-left (flipped below when near the top edge; right-aligned when near the right edge); kept inside the image |
 | Label visibility | The top 3 finds by score while nothing is active; only the active find while one is hovered or pinned. Never all labels at once. No labels in Compare (the side captions name the models) |
 | Selection | Hovering or pinning a find dims every other find to 16 % opacity |
 | Unsure finds | Drawn the same way, but only when "Show unsure finds" is on (§9.17) |
