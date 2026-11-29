@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { BOX_COLOUR } from "@/lib/predict/colours";
 import { FRAME, UNSURE_THRESHOLD } from "@/lib/predict/config";
 import type { Find } from "@/lib/predict/finds";
-import { cornerPath, boxBounds, polygonArea, polygonPath } from "@/lib/predict/geometry";
+import { cornerPath, boxBounds, insetToFrame, polygonArea, polygonPath } from "@/lib/predict/geometry";
 import type { Detection } from "@/lib/predict/types";
 
 type Props = {
@@ -45,7 +45,8 @@ export function OverlayLayer({ finds, boxes, showFinds, showBoxes, active, onHov
       {masks.length > 0 ? (
         <g data-layer="masks" className={clsx(!showFinds && "invisible")}>
           {masks.map((f, i) => {
-            const d = polygonPath(f.polygon ?? []);
+            // Drawn 1 frame px inside the photo, so an outline along its edge isn't half clipped.
+            const d = polygonPath(insetToFrame(f.polygon ?? []));
             const on = active === f.id;
             const enter = !f.unsure;
             return (

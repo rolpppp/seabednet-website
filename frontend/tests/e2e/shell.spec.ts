@@ -28,7 +28,7 @@ test.describe("shell", () => {
       const footer = page.locator("footer");
       await expect(footer).toContainText("J-EDI Organism Detection Dataset (JODD)");
       await expect(footer).toContainText("JODD-Seg");
-      await expect(footer).toContainText("ConvNeXt-T (ImageNet)");
+      await expect(footer).toContainText("ConvNeXt-S (ImageNet)");
       await expect(footer).toContainText("CC BY-NC-SA 4.0, JAMSTEC, scientific and educational use");
       await expect(footer).toContainText("10.1016/j.dib.2026.112462");
       await expect(footer).toContainText("10.17596/0004035");

@@ -139,8 +139,15 @@ export function PredictApp({ models, scores, head, about }: Props) {
   const description = view ? copy.wellResult(view.count, view.sentence) : copy.wellPhoto(file?.name ?? "");
 
   return (
-    <div className="grid min-h-dvh grid-cols-1 @min-[45rem]:grid-cols-[minmax(18.125rem,1fr)_minmax(0,3fr)] @min-[45rem]:grid-rows-[auto_1fr]">
-      <div className="side flex flex-col gap-2 px-5 pt-7 pb-6 @min-[45rem]:col-start-1 @min-[45rem]:row-start-1 @min-[45rem]:gap-3 @min-[45rem]:px-9 @min-[45rem]:pt-11 @min-[45rem]:pb-0">
+    // data-intro-*: where the intro (011, DS 12.1) hides the page, lands the title and staggers the entrances.
+    <div
+      data-intro-page=""
+      className="grid min-h-dvh grid-cols-1 @min-[45rem]:grid-cols-[minmax(18.125rem,1fr)_minmax(0,3fr)] @min-[45rem]:grid-rows-[auto_1fr]"
+    >
+      <div
+        data-intro-side=""
+        className="side flex flex-col gap-2 px-5 pt-7 pb-6 @min-[45rem]:col-start-1 @min-[45rem]:row-start-1 @min-[45rem]:gap-3 @min-[45rem]:px-9 @min-[45rem]:pt-11 @min-[45rem]:pb-0"
+      >
         {head}
       </div>
 
@@ -152,7 +159,7 @@ export function PredictApp({ models, scores, head, about }: Props) {
           <p className="rounded-control bg-notice px-3.5 py-3 text-small text-notice-foreground">{copy.noScript}</p>
         </noscript>
         <div className="flex flex-wrap items-start gap-x-14 gap-y-8">
-          <div className="flex min-w-0 max-w-180 flex-[1.55_1_27.5rem] flex-col gap-3.5">
+          <div data-intro-work="" className="flex min-w-0 max-w-180 flex-[1.55_1_27.5rem] flex-col gap-3.5">
             <ImageWellPredict
               file={file}
               size={result ? [result.data.image.original_width, result.data.image.original_height] : null}
@@ -236,6 +243,7 @@ export function PredictApp({ models, scores, head, about }: Props) {
 
           <section
             data-testid="results"
+            data-intro-work=""
             aria-live="polite"
             className="flex min-w-0 max-w-100 flex-[1_1_18.75rem] flex-col gap-5"
           >
@@ -277,6 +285,7 @@ export function PredictApp({ models, scores, head, about }: Props) {
       </main>
 
       <aside
+        data-intro-side=""
         aria-label={copy.sidebarLabel}
         className="side flex flex-col gap-11 px-5 pt-9 pb-10 @min-[45rem]:col-start-1 @min-[45rem]:row-start-2 @min-[45rem]:px-9 @min-[45rem]:pt-11 @min-[45rem]:pb-9"
       >

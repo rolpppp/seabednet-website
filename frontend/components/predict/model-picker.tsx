@@ -35,7 +35,7 @@ export function ModelPicker({ ref, slot, name, score, open, menuId, onToggle, on
         <span className="text-micro text-muted-foreground">{slot}</span>
         <span className="truncate text-body font-medium">{name}</span>
       </span>
-      <span className="shrink-0 text-micro num text-muted-foreground">{score}</span>
+      {score != null ? <span className="shrink-0 text-micro num text-muted-foreground">{score}</span> : null}
       <ChevronIcon className="size-4 shrink-0 text-text-2 transition-transform duration-chevron ease-out group-aria-expanded:rotate-180" />
     </button>
   );

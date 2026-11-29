@@ -83,7 +83,9 @@ export function ModelMenu({ id, label = copy.menuLabel, models, value, scores, i
                   {enabled ? m.description : copy.pending}
                 </span>
               </span>
-              <span className="pt-0.5 text-micro num text-muted-foreground">{scores[m.id]}</span>
+              {scores[m.id] != null ? (
+                <span className="pt-0.5 text-micro num text-muted-foreground">{scores[m.id]}</span>
+              ) : null}
             </button>
           </div>
         );

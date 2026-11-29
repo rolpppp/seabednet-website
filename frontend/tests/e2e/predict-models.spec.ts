@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { copy } from "../../lib/predict/copy";
+import { SHOW_MODEL_SCORES } from "../../lib/site";
 import { choose, countPredictRequests, photo } from "./helpers/photos";
 
 // 010 US3 (try another model from the study), FR-013, C-Art. I.6.
@@ -22,9 +23,9 @@ test.describe("predict: models", () => {
       await expect(menu(page).getByText(heading, { exact: true })).toBeVisible();
     }
     await expect(menu(page).getByRole("radio", { checked: true })).toContainText("Final model");
-    await expect(menu(page).getByRole("radio", { name: /CNN-only/ })).toContainText("Only the ConvNeXt-T branch, without the ViT.");
-    // Each option carries its headline score from site_data.json.
-    await expect(options.locator("[data-metric]")).toHaveCount(6);
+    await expect(menu(page).getByRole("radio", { name: /CNN-only/ })).toContainText("Only the ConvNeXt-S branch, without the ViT.");
+    // Each option carries its headline score from site_data.json, unless scores are hidden for now (FR-012a).
+    await expect(options.locator("[data-metric]")).toHaveCount(SHOW_MODEL_SCORES ? 6 : 0);
 
     await page.keyboard.press("Escape");
     await expect(menu(page)).toHaveCount(0);
@@ -61,7 +62,7 @@ test.describe("predict: models", () => {
     await menu(page).getByRole("radio", { name: /CNN-only/ }).click();
     await job;
     await expect(menu(page)).toHaveCount(0);
-    await expect(page.getByTestId("results")).toContainText(/animals? found/);
+    await expect(page.getByTestId("results")).toContainText(/objects? found/);
     await expect(picker(page)).toContainText("CNN-only");
     expect(requests.count).toBe(1);
   });
@@ -79,7 +80,7 @@ test.describe("predict: models", () => {
     const count = await rows(page).count();
     expect(count).toBeGreaterThan(0);
     for (const row of await rows(page).all()) await expect(row).toContainText(copy.boxOnly);
-    await expect(results).not.toContainText("Boxes are found separately");
+    await expect(results).not.toContainText("found separately");
   });
 
   test("US3.3: Segmentation-only: no boxes, Boxes off, and a note", async ({ page }) => {

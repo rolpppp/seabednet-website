@@ -38,8 +38,11 @@ export function joinAnd(parts: string[]): string {
 
 export const copy = {
   // Sidebar (FR-002)
-  title: "SeaBed-Net",
-  tagline: "Finds every animal in a deep-sea photo and traces the outline of each one.",
+  title: "SeaBed Lens",
+  tagline: "Finds every object in a deep-sea photo and traces the outline of each one.",
+  // The intro (011 FR-002, DS 12.1): the short slogan, and the word the outline traces around.
+  introSlogan: "Finds every object in a deep-sea photo",
+  introHighlight: "object",
   sidebarLabel: "About this tool",
   howItWorks: "How it works",
   steps: [
@@ -47,12 +50,12 @@ export const copy = {
     { title: "Press Predict", text: "The final model is chosen for you. You can pick another one from the study." },
     {
       title: "See what it found",
-      text: "Each animal is outlined, boxed and named. Use Compare to put two models side by side.",
+      text: "Each object is outlined, boxed and named. Use Compare to put two models side by side.",
     },
   ],
   stepDone: "done",
   architecture:
-    "A multicolor hybrid CNN–ViT: ConvNeXt-T beside DINOv2 ViT-L, with TOOD for boxes and SOLOv2 for masks. Trained on JODD-Seg.",
+    "A multicolor hybrid CNN–ViT: ConvNeXt-S beside DINOv2 ViT-L, with TOOD for boxes and SOLOv2 for masks. Trained on JODD-Seg.",
   metric: { boxAp: "box AP", maskAp: "mask AP", miou: "mIoU", testPhotos: "on held-out test photos" },
   byline: "R. G. L. Garces · UP Tacloban, 2026",
   links: { results: "Results", about: "About", github: "GitHub" },
@@ -67,7 +70,7 @@ export const copy = {
   chooseAnother: "Choose another photo",
   fileLabel: "Photo",
   wellPhoto: (name: string) => `Your photo, ${name}.`,
-  wellResult: (n: number, sentence: string) => `Your photo with ${count(n, "animal", "animals")} marked. ${sentence}`,
+  wellResult: (n: number, sentence: string) => `Your photo with ${count(n, "object", "objects")} marked. ${sentence}`,
   layers: { label: "Show on the photo", masks: "Outlines", boxes: "Boxes" },
 
   // Problems (US1.3–1.4, FR-015, edge cases)
@@ -86,29 +89,28 @@ export const copy = {
   predict: "Predict",
   predicting: "Predicting…",
   hintNoPhoto: "Add a photo to turn on Predict.",
-  hintPrivacy: "Your photo is deleted as soon as the result is sent. Nothing is stored.",
+  hintPrivacy: "Photos aren’t stored.",
 
   // Run status (FR-014, DS 9.15)
-  looking: "Looking for animals…",
+  looking: "Looking for objects…",
   slowSuffix: (elapsedMs: number, estimateMs: number | null) =>
     ` · ${Math.floor(elapsedMs / 1000)} s` + (estimateMs == null ? "" : ` · usually about ${Math.round(estimateMs / 1000)} s`),
 
   // Results column (US1.1, US2)
   resultsEmptyTitle: "Nothing found yet",
-  resultsEmptyText: "Add a photo, then press Predict. Every animal the model finds will be outlined and listed here.",
-  resultsRunningTitle: "Looking for animals…",
+  resultsEmptyText: "Add a photo, then press Predict. Every object the model finds will be outlined and listed here.",
+  resultsRunningTitle: "Looking for objects…",
   resultsRunningText: "This takes a few seconds.",
-  headline: (n: number) => `${count(n, "animal", "animals")} found`,
-  headlineUnit: (n: number) => `${n === 1 ? "animal" : "animals"} found`,
+  headline: (n: number) => `${count(n, "object", "objects")} found`,
+  headlineUnit: (n: number) => `${n === 1 ? "object" : "objects"} found`,
   nothingSure: "Nothing it was sure about.",
-  boxesCaption: (n: number) =>
-    `Boxes are found separately from outlines, so their count can differ: ${count(n, "box", "boxes")} on this photo.`,
+  // C-Art. IV.5: boxes are their own predictions, so the page says their count is separate.
+  boxesCaption: (n: number) => `${count(n, "box", "boxes")}, found separately`,
   showUnsure: (n: number) => `Show ${count(n, "unsure find", "unsure finds")}`,
   hideUnsure: "Hide unsure finds",
-  resultsNote: "The percentage is how sure the model is. Size is how much of the photo the outline covers.",
   boxOnlyNote: (model: string) => `${model} draws boxes only, so there are no outlines.`,
   maskOnlyNote: (model: string) => `${model} traces outlines only, so there are no boxes.`,
-  findsLabel: "Animals found",
+  findsLabel: "Objects found",
 
   // Rows (DS 9.17)
   boxOnly: "box only",

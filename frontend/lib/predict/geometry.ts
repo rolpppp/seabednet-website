@@ -36,6 +36,15 @@ export function frameToPhoto([x, y]: [number, number], photoW: number, photoH: n
 
 const r1 = (v: number) => String(Math.round(v * 10) / 10);
 
+/**
+ * Points pulled at least `margin` frame px inside the frame, for drawing only. A mask that touches the photo's edge has
+ * its outline on the edge itself, where the photo's box would clip half the stroke and the outline would look open.
+ */
+export function insetToFrame(points: [number, number][], margin = 1): [number, number][] {
+  const clamp = (v: number, max: number) => Math.min(Math.max(v, margin), max - margin);
+  return points.map(([x, y]) => [clamp(x, FRAME.width), clamp(y, FRAME.height)]);
+}
+
 /** A closed SVG path through the points, one decimal. */
 export function polygonPath(points: [number, number][]): string {
   if (points.length === 0) return "";

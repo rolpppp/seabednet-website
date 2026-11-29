@@ -6,6 +6,7 @@ import {
   containRect,
   cornerPath,
   frameToPhoto,
+  insetToFrame,
   labelPlacement,
   photoRectInWell,
   polygonArea,
@@ -82,6 +83,24 @@ describe("shapes", () => {
     // 100 × 100: arms 14. 40 × 20: arms 10 horizontally, 5 vertically.
     expect(cornerPath([0, 0, 100, 100])).toBe("M0 14V0H14M86 0H100V14M100 86V100H86M14 100H0V86");
     expect(cornerPath([10, 10, 50, 30])).toBe("M10 15V10H20M40 10H50V15M50 25V30H40M20 30H10V25");
+  });
+});
+
+describe("insetToFrame", () => {
+  test("pulls points on or past the frame's edge 1 px inside, and leaves inner points alone", () => {
+    expect(
+      insetToFrame([
+        [0, 0],
+        [640, 480],
+        [-3, 200],
+        [320, 240],
+      ]),
+    ).toEqual([
+      [1, 1],
+      [639, 479],
+      [1, 200],
+      [320, 240],
+    ]);
   });
 });
 

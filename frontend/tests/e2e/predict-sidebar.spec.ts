@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
 import { copy } from "../../lib/predict/copy";
+import { SHOW_MODEL_SCORES } from "../../lib/site";
 import { formatMetric } from "../../lib/results/format";
 import { resolvePath } from "../../lib/site-data/metric-paths";
 
@@ -28,8 +29,14 @@ test.describe("predict: sidebar", () => {
     await page.goto("/");
     const aside = page.getByRole("complementary", { name: copy.sidebarLabel });
     const line = aside.getByTestId("metric-line");
-    await expect(line).toHaveText(/^\S+ box AP · \S+ mask AP · \S+ mIoU on held-out test photos$/);
-    await expect(line.locator("[data-metric]")).toHaveCount(3);
+    if (SHOW_MODEL_SCORES) {
+      await expect(line).toHaveText(/^\S+ box AP · \S+ mask AP · \S+ mIoU on held-out test photos$/);
+      await expect(line.locator("[data-metric]")).toHaveCount(3);
+    } else {
+      // FR-012a: scores hidden for now; no metric line and no score in the picker.
+      await expect(line).toHaveCount(0);
+      await expect(page.getByTestId("model-picker").locator("[data-metric]")).toHaveCount(0);
+    }
     await expect(aside.getByRole("link", { name: copy.links.results })).toHaveAttribute("href", "/results");
     await expect(aside.getByRole("link", { name: copy.links.about })).toHaveAttribute("href", "/about");
     // GITHUB_URL is not public yet, so its link is left out (DS 9.13).
@@ -43,6 +50,11 @@ test.describe("predict: sidebar", () => {
     const metrics = await page.locator("[data-metric]").evaluateAll((els) =>
       els.map((el) => ({ path: el.getAttribute("data-metric")!, fmt: el.getAttribute("data-fmt")!, text: el.textContent })),
     );
+    // FR-012a: with scores hidden for now, the page prints no metric at all.
+    if (!SHOW_MODEL_SCORES) {
+      expect(metrics).toEqual([]);
+      return;
+    }
     expect(metrics.length).toBeGreaterThanOrEqual(3 + 1 + 6);
     for (const m of metrics) {
       const metric = resolvePath(fixture, m.path) as { value: number; unit: "fraction" | "percent" } | undefined;

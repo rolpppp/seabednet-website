@@ -159,10 +159,10 @@ describe("boxesCaption (FR-009)", () => {
 
   test("counts the boxes at or above the threshold", () => {
     expect(boxesCaption(result([], dets), both)).toBe(
-      "Boxes are found separately from outlines, so their count can differ: 2 boxes on this photo.",
+      "2 boxes, found separately",
     );
     expect(boxesCaption(result([], [det("d1", "crab", 0.9)]), both)).toBe(
-      "Boxes are found separately from outlines, so their count can differ: 1 box on this photo.",
+      "1 box, found separately",
     );
   });
 
@@ -191,12 +191,12 @@ describe("resultView", () => {
   test("B0's canned result: 7 sure finds, 2 unsure, 8 boxes", () => {
     const view = resultView(canned("b0"), both, false);
     expect(view.count).toBe(7);
-    expect(view.headline).toBe("7 animals found");
+    expect(view.headline).toBe("7 objects found");
     expect(view.sentence).toBe("3 sea cucumbers, 2 brittle stars, 1 sea anemone and 1 crab.");
     expect(view.unsureCount).toBe(2);
     expect(view.finds.map((f: Find) => f.id)).toHaveLength(7);
     expect(view.boxes.map((d) => d.id)).toHaveLength(8);
-    expect(view.caption).toMatch(/: 8 boxes on this photo\.$/);
+    expect(view.caption).toBe("8 boxes, found separately");
   });
 
   test("showing unsure finds adds them, marked, without changing the count", () => {
@@ -209,7 +209,7 @@ describe("resultView", () => {
 
   test("a result with nothing sure", () => {
     const view = resultView(canned("unsure"), both, false);
-    expect(view.headline).toBe("0 animals found");
+    expect(view.headline).toBe("0 objects found");
     expect(view.sentence).toBe("Nothing it was sure about.");
     expect(view.unsureCount).toBeGreaterThan(0);
   });
@@ -221,6 +221,6 @@ describe("resultView", () => {
   });
 
   test("headline singular", () => {
-    expect(copy.headline(1)).toBe("1 animal found");
+    expect(copy.headline(1)).toBe("1 object found");
   });
 });

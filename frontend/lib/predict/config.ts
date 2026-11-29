@@ -15,8 +15,8 @@ export const ACCEPT_ATTRIBUTE = [...ACCEPTED_EXTENSIONS, ...ACCEPTED_TYPES].join
 /** FR-014, DS 4: past this the run status adds the elapsed time and the API's estimate. */
 export const SLOW_RUN_MS = 10_000;
 
-/** DS 8, DS 4 (working memory): labels on the photo for the top finds only. */
-export const LABEL_LIMIT = 3;
+/** DS 8: how many sure finds are labelled on the photo while nothing is active. Every one (Rolf, 2026-11-29). */
+export const LABEL_LIMIT = Number.POSITIVE_INFINITY;
 
 /** The model's input frame (contract v2). Every coordinate in a result is in it. */
 export const FRAME = { width: 640, height: 480 } as const;

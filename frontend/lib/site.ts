@@ -9,6 +9,12 @@ export const SITE_NAME = "SeaBed Lens";
 /** Rolf has not supplied the repository URL yet (tasks T080). While null, GitHub is left out of the nav (DS 9.13). */
 export const GITHUB_URL: string | null = null;
 
+/**
+ * The predict page's model scores (sidebar metric line, picker and menu) are hidden for now (010 FR-012a). Set to
+ * true to show them again; the score code and its unit tests stay in place.
+ */
+export const SHOW_MODEL_SCORES = false;
+
 export type NavItem = { label: string; href: string };
 
 /** The wordmark goes to the predict page, the site's front door (DS 9.13, 10.1). */
@@ -32,7 +38,7 @@ export const credits = {
     'Paper: T. Nishio and Y. Kawae, "Deep-sea image dataset for organism detection," Data in Brief, vol. 65, p. 112462, 2026, doi:10.1016/j.dib.2026.112462.',
   joddSeg:
     "Instance masks: JODD-Seg, made for this thesis with SAM 3 pseudo-masks reviewed and corrected by three human reviewers.",
-  backbones: "Pretrained backbones: ConvNeXt-T (ImageNet), DINOv2 (Meta).",
+  backbones: "Pretrained backbones: ConvNeXt-S (ImageNet), DINOv2 (Meta).",
 } as const;
 
 /** Constitution Art. VIII.3 and DS section 16. */

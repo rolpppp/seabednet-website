@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1.0",
-  "generated_at": "2026-11-27T12:57:48Z",
+  "generated_at": "2026-11-29T00:05:34Z",
   "generator_version": "002-1.0.0",
   "thesis_repo_commit": "42a42e3bc0ba117e9926ed1ac8d62b7b8a05b13f",
   "headline": {
@@ -522,8 +522,8 @@
         "citation": "Wang et al., Front. Mar. Sci. 2025, doi 10.3389/fmars.2025.1544839, Table 1",
         "source": {
           "file": "SOTA_COMPARISON_2026-09-22.md",
-          "mtime": "2026-11-26T16:56:06Z",
-          "locator": "line 72: | **UDINO** | DINO, ResNet-50 | **62.0** |",
+          "mtime": "2026-11-28T19:24:47Z",
+          "locator": "line 84: | **UDINO** | DINO, ResNet-50 | **62.0** |",
           "ground_truth": null
         }
       },
@@ -565,8 +565,8 @@
         "citation": "Frontiers in Marine Science 2026, fmars.2026.1819925, Table 3",
         "source": {
           "file": "SOTA_COMPARISON_2026-09-22.md",
-          "mtime": "2026-11-26T16:56:06Z",
-          "locator": "line 73: | **EDB-Net** | dual-branch + grayscale | 58.3 |",
+          "mtime": "2026-11-28T19:24:47Z",
+          "locator": "line 85: | **EDB-Net** | dual-branch + grayscale | 58.3 |",
           "ground_truth": null
         }
       },
@@ -611,7 +611,7 @@
         "citation": "Li et al., UWSAM, arXiv:2505.15581, Table III",
         "source": {
           "file": "SOTA_COMPARISON_2026-09-22.md",
-          "mtime": "2026-11-26T16:56:06Z",
+          "mtime": "2026-11-28T19:24:47Z",
           "locator": "line 10: UWSAM-Teacher 45.8 (60.2, 50.6)",
           "ground_truth": null
         }
@@ -657,8 +657,8 @@
         "citation": "Li et al., UWSAM, arXiv:2505.15581, Table III",
         "source": {
           "file": "SOTA_COMPARISON_2026-09-22.md",
-          "mtime": "2026-11-26T16:56:06Z",
-          "locator": "line 107: | UWSAM-Teacher | ViT-Huge (LoRA) | 24 | **44.6** |",
+          "mtime": "2026-11-28T19:24:47Z",
+          "locator": "line 119: | UWSAM-Teacher | ViT-Huge (LoRA) | 24 | **44.6** |",
           "ground_truth": null
         }
       },
@@ -1028,7 +1028,7 @@
       "test_mask_ap": null,
       "test_miou": null,
       "group": "One branch only",
-      "description": "Only the ConvNeXt-T branch, without the ViT.",
+      "description": "Only the ConvNeXt-S branch, without the ViT.",
       "draws_boxes": true,
       "draws_masks": true,
       "menu_order": 3
@@ -1036,7 +1036,7 @@
     {
       "id": "vit_only",
       "name": "ViT-only",
-      "what_changed": "The ConvNeXt-T branch and the fusion are removed.",
+      "what_changed": "The ConvNeXt-S branch and the fusion are removed.",
       "component": "hybrid backbone",
       "status": "pending",
       "checkpoint_id": null,

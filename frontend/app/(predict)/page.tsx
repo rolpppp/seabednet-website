@@ -6,7 +6,7 @@ import { HeadlineScore } from "@/components/predict/score";
 import { SidebarAbout, SidebarHead } from "@/components/predict/sidebar";
 import { copy } from "@/lib/predict/copy";
 import { DEFAULT_MODEL_IDS, loadPredictData } from "@/lib/predict/models.server";
-import { SITE_NAME } from "@/lib/site";
+import { SHOW_MODEL_SCORES, SITE_NAME } from "@/lib/site";
 
 export const dynamic = "error";
 
@@ -21,7 +21,10 @@ export default function Page() {
   const { models } = loadPredictData();
   // The loader fails the build when the final model is missing, so this always finds it.
   const finalModel = models.find((m) => m.id === DEFAULT_MODEL_IDS[0])!;
-  const scores = Object.fromEntries(models.map((m) => [m.id, <HeadlineScore key={m.id} model={m} />]));
+  // FR-012a: no scores while SHOW_MODEL_SCORES is off; the picker and menu then leave the score slot out.
+  const scores = SHOW_MODEL_SCORES
+    ? Object.fromEntries(models.map((m) => [m.id, <HeadlineScore key={m.id} model={m} />]))
+    : {};
   return (
     <PredictApp
       models={models}

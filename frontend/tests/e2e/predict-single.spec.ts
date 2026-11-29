@@ -14,7 +14,7 @@ async function predict(page: Page, file = photo()) {
   await page.goto("/");
   await choose(page, file);
   await predictButton(page).click();
-  await expect(page.getByTestId("results")).toContainText(/animals? found/);
+  await expect(page.getByTestId("results")).toContainText(/objects? found/);
 }
 
 test.describe("predict: one model", () => {
@@ -60,22 +60,22 @@ test.describe("predict: one model", () => {
     await expect(page.getByRole("status")).toHaveText(`${copy.looking} · 12 s · usually about 9 s`);
   });
 
-  test("US2.3: the result: step 3, outlines and boxes, count, kinds, caption, list and note", async ({ page }) => {
+  test("US2.3: the result: step 3, outlines and boxes, count, caption and list; no kinds sentence or footnote", async ({ page }) => {
     await predict(page);
     await expect(page.locator('aside ol > li[aria-current="step"]')).toContainText(copy.steps[2].title);
     const results = page.getByTestId("results");
     await expect(results.getByRole("heading", { level: 2 })).toHaveText(copy.headline(7));
-    await expect(results).toContainText("3 sea cucumbers, 2 brittle stars, 1 sea anemone and 1 crab.");
+    await expect(results).not.toContainText("3 sea cucumbers, 2 brittle stars");
     await expect(results).toContainText(copy.boxesCaption(8));
-    await expect(results).toContainText(copy.resultsNote);
+    await expect(results).not.toContainText("The percentage is how sure");
     await expect(rows(page)).toHaveCount(7);
     await expect(rows(page).first()).toHaveAccessibleName(/^Sea cucumber 1, 94 percent sure, covers [\d.]+ percent of the photo$/);
     await expect(maskGroups(page)).toHaveCount(7);
     await expect(boxGroups(page)).toHaveCount(8);
-    // Labels for the top 3 finds only.
-    await expect(page.getByTestId("label").filter({ visible: true })).toHaveCount(3);
+    // A label for every sure find, without hovering (DS 8, amended 2026-11-29).
+    await expect(page.getByTestId("label").filter({ visible: true })).toHaveCount(7);
     await expect(page.getByTestId("photo")).toHaveAccessibleName(
-      "Your photo with 7 animals marked. 3 sea cucumbers, 2 brittle stars, 1 sea anemone and 1 crab.",
+      "Your photo with 7 objects marked. 3 sea cucumbers, 2 brittle stars, 1 sea anemone and 1 crab.",
     );
   });
 
@@ -146,11 +146,11 @@ test.describe("predict: one model", () => {
     await expect(boxGroups(page)).toHaveCount(8);
   });
 
-  test("US2.7: nothing sure: 0 animals, 'Nothing it was sure about.', and the unsure finds on request", async ({ page }) => {
+  test("US2.7: nothing sure: 0 objects and the unsure finds on request", async ({ page }) => {
     await predict(page, photo("unsure.jpg"));
     const results = page.getByTestId("results");
     await expect(results.getByRole("heading", { level: 2 })).toHaveText(copy.headline(0));
-    await expect(results).toContainText(copy.nothingSure);
+    await expect(results).not.toContainText(copy.nothingSure);
     await expect(rows(page)).toHaveCount(0);
     await expect(page.getByRole("button", { name: /^Show \d+ unsure finds?$/ })).toBeVisible();
   });

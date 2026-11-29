@@ -32,7 +32,7 @@ import type { Find } from "@/lib/predict/finds";
 
 // DS v5 section 5.1.
 const TYPES = [
-  ["count", "text-count", "7 animals found 44 / 44"],
+  ["count", "text-count", "7 objects found 44 / 44"],
   ["h1", "text-h1", "Heading 1 36 / 40"],
   ["title", "text-title", "Title 30 / 32"],
   ["h2", "text-h2", "Heading 2 26 / 30"],
@@ -335,7 +335,7 @@ export default function Page() {
 
       <Section title="Navy sidebar (.side) sample">
         <div data-demo="side" className="side flex flex-col gap-4 rounded-well p-6">
-          <p className="text-title text-side-heading">SeaBed-Net</p>
+          <p className="text-title text-side-heading">SeaBed Lens</p>
           <p className="text-lead text-text-2">The same tokens with the navy values: the sidebar and the dark reading theme.</p>
           <Row>
             <Button>Primary</Button>

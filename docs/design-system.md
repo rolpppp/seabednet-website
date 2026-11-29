@@ -46,7 +46,7 @@ lines, footnotes, nulls and pending, accessibility and copy rules.
 9. Components
 10. Page layouts
 11. Responsive behaviour
-12. Motion
+12. Motion (12.1 Intro)
 13. Accessibility
 14. Content and copy rules
 15. Build mapping (tokens for `globals.css`)
@@ -68,7 +68,8 @@ product or an over-designed portfolio.
 - Controls are obvious when needed and quiet otherwise.
 - A visitor should think about *the organisms → the model → the result → the research*, and almost never about the UI.
 - **The first screen is the instrument.** A visitor can add a photo and see what the model finds without reading
-  anything first. The sidebar explains, in three steps, what to do.
+  anything first. The sidebar explains, in three steps, what to do. The once-per-tab intro (§12.1) never stands in
+  the way: any input skips it.
 
 **Preserve from earlier versions:** swipe comparison; detection and segmentation visualisation; synchronized
 highlighting between image and list; a neutral well for every image; light reading surface for research content;
@@ -104,7 +105,7 @@ AI trying to demonstrate every modern UI pattern it knows.*
 | Dated academic site | dense paragraphs, Times-like type, paper clutter, footnotes on every sentence, walls of technical text |
 | Decoration | decorative gradients, glow, floating glass panels, blobs, illustrations that aren't data, shadows on things that neither float nor hold the image |
 
-The result count on the predict page ("7 animals found") is a sentence headline, not a metric tile: no box, no card,
+The result count on the predict page ("7 objects found") is a sentence headline, not a metric tile: no box, no card,
 no icon.
 
 ---
@@ -121,10 +122,10 @@ The visual layer may change; these findings do not. If a later choice conflicts 
 | **Position is decoded best** (Cleveland & McGill, 1984) | Dot plots on one shared axis with direct labels. No pie, radar, 3D or truncated bars. Confidence meters start at 0 and share one scale. |
 | **Pre-attentive pop-out** (Treisman & Gelade, 1980) | Inside the image, hue means class and nothing else. Selection dims everything else. The accent marks the one primary action per view. |
 | **Change blindness** (Simons & Rensink, 2005) | Compare in one place: two models share one photo under a swipe divider, never two photos side by side on the predict page. |
-| **Working memory ≈ 4 chunks** (Cowan, 2001) | Labels on the image: the top 3 finds only. The sidebar has three steps. Compare is fixed at two models. Unsure finds are hidden until asked for. |
+| **Working memory ≈ 4 chunks** (Cowan, 2001) | Labels on the image: every sure find, but only the active one while a find is hovered or pinned. The sidebar has three steps. Compare is fixed at two models. Unsure finds are hidden until asked for. |
 | **Fitts's law** | Targets ≥ 32 px with a pointer, ≥ 44 px on touch; the Predict button is the largest target in its column. |
 | **Response-time limits** — 0.1 s / 1 s / 10 s (Miller, 1968; Card et al., 1991) | Toggles and hover re-render in < 0.1 s without a request. While running, the old photo stays visible (dimmed) and a status says what is happening. Past 10 s the status shows the elapsed time and an estimate. |
-| **Peripheral motion captures attention** (Abrams & Christ, 2003) | Nothing moves unless the visitor caused it. Motion only reports a state change (a result arriving, a step completing). |
+| **Peripheral motion captures attention** (Abrams & Christ, 2003) | Nothing moves unless the visitor caused it. Motion only reports a state change (a result arriving, a step completing). The one exception is the intro on `/` (§12.1): once per browser tab, before the page is in use, and any input skips it. |
 | **Recognition over recall / Jakob's law** | The predict page follows the upload → run → result order of familiar tools, numbered in the sidebar; About follows a paper's first page. |
 
 ---
@@ -147,10 +148,10 @@ Headings use negative tracking; body text uses none.
 |---|---|---|---|
 | `count` | 44 / 44 | 500, −0.04em, tabular | The result count on the predict page only (40 in Compare) |
 | `h1` | 36 / 40 | 500, −0.035em | Page titles on reading pages (About, Results) |
-| `title` | 30 / 32 | 500, −0.035em | The sidebar title "SeaBed-Net" (the predict page's h1) |
+| `title` | 30 / 32 | 500, −0.035em | The sidebar title "SeaBed Lens" (the predict page's h1) |
 | `h2` | 26 / 30 | 500, −0.03em | Results-column heading before a result; lead claim on Results |
 | `h3` | 22 / 26 | 500, −0.025em | Compare heading, the drop-zone line, section headings |
-| `h4` | 17 / 24 | 500, −0.01em | Group labels (Abstract, Citation), result unit ("animals found") |
+| `h4` | 17 / 24 | 500, −0.01em | Group labels (Abstract, Citation), result unit ("objects found") |
 | `lead` | 16 / 24 | 400 | Sidebar tagline; primary button label (500) |
 | `body` | 15 / 23 | 400 | Running text and controls. Long-form paragraphs on reading pages use 17 / 28 |
 | `small` | 14 / 20 | 400 / 500 | List rows, menu options, step descriptions, nav |
@@ -297,10 +298,10 @@ Coordinates are drawn in the 640 × 480 inference frame and scaled with the phot
 
 | Element | Spec (at 640-px image scale) |
 |---|---|
-| Mask | Fill in find colour at 24 % (46 % when active); 2 px outline in find colour (3 px when active) over a 4.5 px `--halo` at 65 % |
+| Mask | Fill in find colour at 24 % (46 % when active); 2 px outline in find colour (3 px when active) over a 4.5 px `--halo` at 65 %. Always a closed stroke: the trace's dash is switched off when it ends, and points on the photo's edge are drawn 1 px inside it so the edge segment isn't clipped |
 | Box | Corner brackets only, not a full rectangle: each corner arm min(14 px, ¼ of the side), 2.25 px in find colour (separate boxes: `--ds-box`) over a 4.5 px `--halo` at 60 %, round caps. No fill |
 | Label | `--chrome` fill, `--r-tag`, 3 × 8 px padding, `micro` 500 in `--chrome-text`: a 7 px dot in find colour, "{Class} {n}", then the score in `--chrome-text-2`. Placed above the object's top-left (flipped below when near the top edge; right-aligned when near the right edge); kept inside the image |
-| Label visibility | The top 3 finds by score while nothing is active; only the active find while one is hovered or pinned. Never all labels at once. No labels in Compare (the side captions name the models) |
+| Label visibility | Every sure find while nothing is active, so the visitor sees all of the model's predictions without hovering (amended 2026-11-29, Rolf); only the active find while one is hovered or pinned. Unsure finds are never labelled. No labels in Compare (the side captions name the models) |
 | Selection | Hovering or pinning a find dims every other find to 16 % opacity |
 | Unsure finds | Drawn the same way, but only when "Show unsure finds" is on (§9.17) |
 | Ground truth (reserved) | Dashed outline (5/3), 25 % fill |
@@ -440,7 +441,7 @@ well yet.
 
 A `--chrome` pill (`999px`), 8 × 14 px padding, small 500 `--chrome-text`, `role="status"`, centred 18 px above the
 well's bottom edge. A 7 px dot in `--chrome-text` breathes (opacity 1 → 0.4, 1.2 s) while running. Text: "Looking for
-animals…" or "Running both models…"; after 10 s it adds the elapsed time and the estimate ("· 12 s · usually about
+objects…" or "Running both models…"; after 10 s it adds the elapsed time and the estimate ("· 12 s · usually about
 9 s"). The only pill on the site.
 
 ### 9.16 Step list (sidebar)
@@ -486,8 +487,8 @@ area** (`flex: 999 1 560px`). No top nav, no footer bar.
 ```
 ┌───────────────┬─────────────────────────────────────────────────────────────────┐
 │ SeaBed-Net    │ [ One model | Compare two models ]                              │
-│ Finds every   │ ┌────────────────────────────────────┐   7 animals found        │
-│ animal in a … │ │                                    │   3 sea cucumbers, 2 …   │
+│ Finds every   │ ┌────────────────────────────────────┐   7 objects found        │
+│ object in a … │ │                                    │   3 sea cucumbers, 2 …   │
 │               │ │        image well 4:3              │   ───────────────────    │
 │ How it works  │ │  (drop zone / photo + overlays)    │   ● Sea cucumber 1  94%  │
 │ ① Add a photo │ │                    [Outlines|Boxes]│   ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬     │
@@ -598,6 +599,50 @@ parallax, counting numbers, scroll-triggered effects, springs or bouncing.
 `prefers-reduced-motion: reduce`: every entrance becomes a plain fade of ≤ 120 ms; no transforms, no blur, no tracing
 (outlines appear drawn), meters appear filled, breathing and spinning stop, smooth scroll is off.
 
+### 12.1 Intro (the one exception to "nothing moves unless the visitor caused it")
+
+*Added 2026-11-29 (Rolf), spec 011.* The first time a visitor opens `/` in a browser tab, a short intro names the
+instrument before it is used: the title comes into focus like a lens, the slogan "Finds every object in a deep-sea
+photo" rises in, then the title glides into its place in the sidebar and the work area comes into focus behind it.
+It borrows the result motion (corners, outline tracing, focus in) so the first thing a visitor sees is what the tool
+does.
+
+- **When:** only on `/`, only the first load in a browser tab (`sessionStorage`; no cookie, C-Art. VIII.2). Never on
+  reading pages, never after a navigation back to `/` in the same tab.
+- **Never in the way:** any key, click, tap or scroll skips it. Before the glide, a skip starts the glide at double
+  speed; during the glide, a skip ends the intro at once. The page underneath is fully rendered and hydrated; the
+  overlay is `aria-hidden`, and the page's own h1 and tagline stay in the accessibility tree throughout.
+- **Without JavaScript or with reduced motion:** no intro; the page shows at once. If the page's script hasn't
+  started by `--d-intro-failsafe`, the intro is abandoned and the page shows.
+- **Surface:** the sidebar navy (`--side-bg`) full screen; title `--side-heading`, slogan `--side-text-2`; corners and
+  outline in `--cue` (allowed: navy surface, no photo). Title size `clamp(48px, 9vw, 120px)`, the `title` token's
+  tracking and line-height ratio, so it lands on the sidebar h1 exactly.
+
+| Time (from first paint) | What happens | Motion |
+|---|---|---|
+| 100 ms, +42 ms per letter | Title letters come into focus | opacity 0 → 1, blur 16 → 0 px, rise .12em; `--d-intro-letter` 1100 ms `--ease-expo`. The word settles from scale 1.05 over `--d-intro-settle` 1700 ms |
+| 420 ms | Detection corners close in on the title and lock | from .4em out to 0, then .03em further in; 1050 ms, `--ease-expo` then `--ease-out` |
+| 1130 ms | The lens racks a touch past focus and back | blur 0 → 1.8 px → 0 over 360 ms |
+| 820 ms, +60 ms per word | Slogan words rise in | opacity, blur 6 → 0 px, rise 10 px; 900 ms `--ease-expo` |
+| 1180 ms | An outline traces around "object", then its fill fades in | `trace` (`--d-trace`, `--ease-trace`), fill `--cue` at 12 % after `--d-fill` |
+| 2250 ms (`--d-intro-hold`) | Exit: slogan and corners leave; the title glides to the sidebar h1 | slogan fade, rise 8 px, blur 4 px over 380 ms; corners open .12em and fade over 260 ms; title translate + scale (measured) over `--d-intro-glide` 1150 ms `--ease-trace`, starting +120 ms |
+| exit + 200 ms | The navy pulls back to the sidebar's edge | `clip-path: inset()` to the sidebar's box over 1150 ms `--ease-trace` (from the right on wide screens, from the bottom on phones) |
+| exit + 420 ms, +70 ms per item | The work area comes into focus | opacity, blur 10 → 0 px, rise 14 px, scale 1.015 → 1; 900 ms `--ease-expo` |
+| exit + 1270 ms | The real h1 takes over | 200 ms cross-fade |
+| exit + 1320 ms, +80 ms per item | The rest of the sidebar rises in | opacity, rise 8 px; 700 ms `--ease-expo` |
+
+**Tokens:** `--d-intro-letter: 1100ms` · `--d-intro-letter-stagger: 42ms` · `--d-intro-letter-start: 100ms` ·
+`--d-intro-settle: 1700ms` · `--d-intro-corners: 1050ms` · `--d-intro-corners-start: 420ms` · `--d-intro-rack: 360ms`
+· `--d-intro-rack-start: 1130ms` · `--d-intro-word: 900ms` · `--d-intro-word-stagger: 60ms` ·
+`--d-intro-word-start: 820ms` · `--d-intro-trace-start: 1180ms` · `--d-intro-hold: 2250ms` · `--d-intro-out: 380ms` ·
+`--d-intro-corners-out: 260ms` · `--d-intro-glide: 1150ms` · `--d-intro-glide-start: 120ms` ·
+`--d-intro-wipe-start: 200ms` · `--d-intro-work: 900ms` · `--d-intro-work-start: 420ms` · `--d-intro-work-stagger: 70ms`
+· `--d-intro-side: 700ms` · `--d-intro-side-start: 1320ms` · `--d-intro-side-stagger: 80ms` ·
+`--d-intro-handoff: 200ms` · `--d-intro-failsafe: 6s`. After a skip, every exit duration and delay is halved.
+
+`clip-path` is allowed here only (it animates the overlay's mask, not layout). The whole intro lasts about 3.5 s
+and ends with the page exactly as it is without the intro.
+
 ---
 
 ## 13. Accessibility
@@ -614,7 +659,7 @@ Target **WCAG 2.2 AA**. Accessibility is part of the visual design, not a separa
   `<main>`), one `<h1>` per page.
 - Keyboard: every control in visual order; the swipe divider is a range input (arrow keys); the model menu is a radio
   group; Escape closes the menu and returns focus to its picker; the drop zone opens the file picker with Enter/Space.
-- Images: the well has a text alternative that describes the result ("Your photo with 7 animals marked. 3 sea
+- Images: the well has a text alternative that describes the result ("Your photo with 7 objects marked. 3 sea
   cucumbers, 2 brittle stars, …"; in Compare, both sides' counts). Overlay SVGs are `aria-hidden`.
 - Live regions: run status is `role="status"`; the result column is `aria-live="polite"`; problem messages are
   `role="alert"`.
@@ -624,7 +669,7 @@ Target **WCAG 2.2 AA**. Accessibility is part of the visual design, not a separa
 
 ## 14. Content and copy rules
 
-- Sentence case everywhere. Plain words a non-specialist understands on the predict page ("animals", "outline", "how
+- Sentence case everywhere. Plain words a non-specialist understands on the predict page ("objects", "outline", "how
   sure"); technical terms (AP, mIoU, TOOD) only where the reader chose to look deeper (sidebar footer, Compare's score
   table, Results, About).
 - No "AI-powered", "revolutionary", "unlock", sparkles.
@@ -633,7 +678,7 @@ Target **WCAG 2.2 AA**. Accessibility is part of the visual design, not a separa
   footnote or note. A number not yet exported shows the `.ph` placeholder.
 - "test" and "val" are always written out; TTA is always "with flip TTA (test-time augmentation)" on first mention.
 - Ablations that changed nothing say "No detectable difference".
-- Describe the model as built (B0: colour stems on RGB · RedComp · Shades-of-Gray, ConvNeXt-T ‖ DINOv2 ViT-L, TOOD for
+- Describe the model as built (B0: colour stems on RGB · RedComp · Shades-of-Gray, ConvNeXt-S ‖ DINOv2 ViT-L, TOOD for
   boxes, SOLOv2 for masks), not as in the proposal-era abstract.
 
 ---

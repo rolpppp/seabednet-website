@@ -111,7 +111,7 @@ test.describe("about", () => {
     const expected: RegExp[][] = [
       [/RGB/],
       [/RedComp/, /Shades-of-Gray/],
-      [/ConvNeXt-T/, /DINOv2 ViT-L\/14/],
+      [/ConvNeXt-S/, /DINOv2 ViT-L\/14/],
       [/convex/i],
       [/FPN/],
       [/TOOD/, /SOLOv2/],
@@ -161,7 +161,7 @@ test.describe("about", () => {
     await expect(ack).toContainText(/SAM 3/);
     await expect(ack).toContainText(/three human reviewers/);
     await expect(ack).toContainText(/same licence/);
-    await expect(ack).toContainText("ConvNeXt-T");
+    await expect(ack).toContainText("ConvNeXt-S");
     await expect(ack).toContainText("DINOv2");
     await expect(ack.locator('a[href="https://doi.org/10.17596/0004035"]')).toHaveCount(1);
     await expect(ack.locator('a[href="https://doi.org/10.1016/j.dib.2026.112462"]')).toHaveCount(1);

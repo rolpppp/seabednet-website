@@ -712,7 +712,7 @@
         }
       },
       "group": "One branch only",
-      "description": "Only the ConvNeXt-T branch, without the ViT.",
+      "description": "Only the ConvNeXt-S branch, without the ViT.",
       "draws_boxes": true,
       "draws_masks": true,
       "menu_order": 3

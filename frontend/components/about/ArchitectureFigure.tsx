@@ -19,7 +19,7 @@ type Block = {
 const BLOCKS: Block[] = [
   { id: "input", x: 4.5, y: 62.5, w: 80, h: 45, label: "RGB image", subs: ["640 × 480"] },
   { id: "stems", x: 108.5, y: 54.5, w: 104, h: 61, label: "Colour stems", subs: ["RGB · RedComp", "Shades-of-Gray"] },
-  { id: "cnn", x: 236.5, y: 24.5, w: 132, h: 41, label: "ConvNeXt-T", subs: ["CNN branch"] },
+  { id: "cnn", x: 236.5, y: 24.5, w: 132, h: 41, label: "ConvNeXt-S", subs: ["CNN branch"] },
   { id: "vit", x: 236.5, y: 104.5, w: 132, h: 41, label: "DINOv2 ViT-L/14", subs: ["ViT branch"] },
   { id: "fusion", x: 392.5, y: 54.5, w: 112, h: 61, label: "Fusion", subs: ["convex gated,", "per pyramid level"] },
   { id: "fpn", x: 528.5, y: 62.5, w: 56, h: 45, label: "FPN" },
@@ -44,7 +44,7 @@ const LINE = 15;
 const TEXT_ALTERNATIVE = [
   "Input: RGB image, 640 by 480.",
   "Colour stems: three shallow ConvNeXt stems on RGB, RedComp and Shades-of-Gray, merged at stride 4.",
-  "Two branches run in parallel with no mid-network exchange: ConvNeXt-T (CNN branch) and DINOv2 ViT-L/14 (ViT branch).",
+  "Two branches run in parallel with no mid-network exchange: ConvNeXt-S (CNN branch) and DINOv2 ViT-L/14 (ViT branch).",
   "Convex gated late fusion, once per pyramid level.",
   "FPN.",
   "Two decoupled heads, neither using the other's output: TOOD for detection (class and box) and SOLOv2 for instance masks, without boxes.",

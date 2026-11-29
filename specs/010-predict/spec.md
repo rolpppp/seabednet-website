@@ -9,7 +9,7 @@ Predict UI" (boards *First visit*, *Result*, *Compare two models*) ·
 
 ## Summary
 
-The site opens on the instrument. A visitor adds a seafloor photo, presses Predict, and sees every animal the model
+The site opens on the instrument. A visitor adds a seafloor photo, presses Predict, and sees every object the model
 found outlined, boxed and named on the photo, with a plain list beside it. A navy sidebar says what to do in three
 steps and who made it. The visitor can pick any of the study's six trained models, or put two of them on one photo
 under a swipe divider to see what each one finds that the other misses. It is upload-only in v1; samples, ground truth,
@@ -20,15 +20,15 @@ downloads and the threshold slider return in later specs.
 ### US1 — A first-time visitor understands the page and adds a photo (P1)
 
 **Acceptance scenarios**
-1. **Given** `/`, **When** it loads, **Then** the sidebar shows "SeaBed-Net" (the page's only h1), the tagline, and
+1. **Given** `/`, **When** it loads, **Then** the sidebar shows "SeaBed Lens" (the page's only h1), the tagline, and
    "How it works" with step 1 current; the image well is an empty drop zone reading "Drop a seafloor photo here" with
    "Choose a photo"; the model picker shows "Final model"; Predict is disabled with the hint "Add a photo to turn on
-   Predict."; the results column reads "Nothing found yet" and "Add a photo, then press Predict. Every animal the model
+   Predict."; the results column reads "Nothing found yet" and "Add a photo, then press Predict. Every object the model
    finds will be outlined and listed here."
 2. **Given** the drop zone, **When** the visitor chooses a JPEG or PNG ≤ 10 MB (file picker, or dropped on the well),
    **Then** the photo comes into focus in the well, the file row shows its name and size with "Choose another photo",
-   step 1 shows a check and step 2 is current, Predict is enabled, and the hint reads "Your photo is deleted as soon as
-   the result is sent. Nothing is stored."
+   step 1 shows a check and step 2 is current, Predict is enabled, and the hint reads "Photos aren’t stored." (C-Art.
+   VIII.1; shortened 2026-11-27)
 3. **Given** a file that is not a JPEG or PNG, **When** chosen, **Then** a problem message reads "That file isn’t a JPG
    or PNG photo. Please choose another one." and nothing else changes.
 4. **Given** a file over 10 MB, **When** chosen, **Then** a problem message reads "That photo is larger than 10 MB.
@@ -40,15 +40,15 @@ downloads and the threshold slider return in later specs.
 
 **Acceptance scenarios**
 1. **Given** a chosen photo, **When** the visitor presses Predict, **Then** the button reads "Predicting…" with a
-   spinner and is disabled, the photo dims, a status on the photo reads "Looking for animals…" (`role="status"`), and
-   the results column reads "Looking for animals…" / "This takes a few seconds." over a breathing skeleton.
+   spinner and is disabled, the photo dims, a status on the photo reads "Looking for objects…" (`role="status"`), and
+   the results column reads "Looking for objects…" / "This takes a few seconds." over a breathing skeleton.
 2. **Given** a run past 10 s, **When** still running, **Then** the status adds the elapsed seconds and the estimate
    from the API ("· 12 s · usually about 9 s").
 3. **Given** the result arrives, **When** shown, **Then** step 3 is current; each find's outline traces in on the photo,
-   then its fill, its box corners and (for the top 3) its label; the results column shows the count headline ("7
-   animals found", "1 animal found"), one sentence naming the kinds ("3 sea cucumbers, 2 brittle stars, 1 sea anemone
-   and 1 crab."), the caption on separate boxes (FR-009), the result list (DS §9.17) and the note "The percentage is how sure the model is. Size is how much of
-   the photo the outline covers."
+   then its fill, its box corners and (for every sure find, without hovering; amended 2026-11-29) its label; the results column shows the count headline ("7
+   objects found", "1 object found"), the caption on separate boxes (FR-009) and the result list (DS §9.17). No kinds
+   sentence and no footnote on the page (Rolf, 2026-11-27: show only what matters); the kinds sentence stays in the
+   photo's text alternative.
 4. **Given** a result, **When** the visitor hovers or focuses a row, **Then** that find is highlighted and labelled on
    the photo and every other find dims; hovering a find on the photo highlights its row; clicking either pins it until
    clicked again.
@@ -57,7 +57,7 @@ downloads and the threshold slider return in later specs.
    marked "unsure" with grey meters, and it then reads "Hide unsure finds". No new request is made.
 6. **Given** a result, **When** the visitor toggles "Outlines" or "Boxes" on the photo, **Then** that layer hides or
    shows instantly; the last visible layer can't be turned off.
-7. **Given** a result where nothing is at or above 50 %, **When** shown, **Then** the count reads "0 animals found", the
+7. **Given** a result where nothing is at or above 50 %, **When** shown, **Then** the count reads "0 objects found", the
    sentence reads "Nothing it was sure about.", and "Show {n} unsure finds" appears if there are any.
 
 ### US3 — Try another model from the study (P2)
@@ -90,7 +90,7 @@ downloads and the threshold slider return in later specs.
    divider continuously.
 4. **Given** both results, **When** shown, **Then** the results column shows "{A} vs {B}", each model's count ("found
    by {A}"), "Different on this photo" listing every find that only one model made ("Only {A}" / "Only {B}"), or "Both
-   models found the same animals." when there are none; and "Scores in the study": Box AP, Mask AP and mIoU for both
+   models found the same objects." when there are none; and "Scores in the study": Box AP, Mask AP and mIoU for both
    models and the change from left to right, from `site_data.json`.
 5. **Given** a row in "Different on this photo", **When** hovered, **Then** that find is highlighted; **When** clicked,
    **Then** it is pinned and the divider moves fully to that model's side so the find is visible.
@@ -122,8 +122,8 @@ downloads and the threshold slider return in later specs.
 - **API unreachable or error** → problem message with the API's plain-language text (or "The model can’t be reached
   right now. Please try again in a minute."); the photo stays; no partial result is shown.
 - **One of the two Compare runs fails** → no comparison is shown; the problem message names which model failed.
-- **Photo not 4:3** → outlines still line up with the animals (FR-006).
-- **Very many finds (≥ 50)** → the list stays a plain list (no virtualisation needed at that size); labels stay at 3.
+- **Photo not 4:3** → outlines still line up with the objects (FR-006).
+- **Very many finds (≥ 50)** → the list stays a plain list (no virtualisation needed at that size); every sure find keeps its label (labels may overlap; hovering a find shows only its label).
 - **Number not yet exported** → the `.ph` placeholder (DS §9.8) in the sidebar metric line, picker, menu and score
   table; the change column shows "—".
 - **A model that can't do a task** (Detection-only: no mask AP or mIoU; Segmentation-only: no box AP) → "—", and the
@@ -136,11 +136,11 @@ downloads and the threshold slider return in later specs.
   route is removed. The reading pages' nav becomes wordmark (→ `/`) · Results · About · GitHub · Thesis (DS §9.13);
   Try it and Explore leave the nav.
 - **FR-002** Sidebar copy, exactly:
-  - Tagline: "Finds every animal in a deep-sea photo and traces the outline of each one."
+  - Tagline: "Finds every object in a deep-sea photo and traces the outline of each one."
   - Steps: "Add a photo" / "JPG or PNG, up to 10 MB." · "Press Predict" / "The final model is chosen for you. You can
-    pick another one from the study." · "See what it found" / "Each animal is outlined, boxed and named. Use Compare to
+    pick another one from the study." · "See what it found" / "Each object is outlined, boxed and named. Use Compare to
     put two models side by side."
-  - Architecture: "A multicolor hybrid CNN–ViT: ConvNeXt-T beside DINOv2 ViT-L, with TOOD for boxes and SOLOv2 for
+  - Architecture: "A multicolor hybrid CNN–ViT: ConvNeXt-S beside DINOv2 ViT-L, with TOOD for boxes and SOLOv2 for
     masks. Trained on JODD-Seg."
   - Metric line: "{box AP} box AP · {mask AP} mask AP · {mIoU} mIoU on held-out test photos", values from
     `site_data.json`.
@@ -154,10 +154,10 @@ downloads and the threshold slider return in later specs.
   request per model with the same photo. The browser keeps the file in memory so a model or mode change re-runs without
   asking the visitor again; the server keeps nothing (FR-016).
 - **FR-006** Overlays follow DS §8 in the 640 × 480 inference frame. The photo in the well is shown in exactly the
-  geometry the model received (the resize rule comes from 003), so outlines and boxes line up with the animals for any
+  geometry the model received (the resize rule comes from 003), so outlines and boxes line up with the objects for any
   aspect ratio. Each find has its own colour, by its number in the list, and the same colour marks its outline, its
   label and its list row; separate boxes are one neutral colour (DS §8, amended 2026-11-27).
-- **FR-007** The result list, count and sentence are built from the finds at or above the unsure threshold, in
+- **FR-007** The result list, count and kinds sentence (text alternative only) are built from the finds at or above the unsure threshold, in
   descending score, numbered per class ("Sea cucumber 1", "Sea cucumber 2"). The kinds sentence lists classes in order
   of first appearance with counts and plurals. Class names come from the result (C-Art. IV.9).
 - **FR-008** The unsure threshold is 50 %, held in one configuration value. Filtering, the Outlines/Boxes toggles,
@@ -165,10 +165,10 @@ downloads and the threshold slider return in later specs.
 - **FR-009** Detection and segmentation stay separate predictions (C-Art. IV.5). **A find is a mask** (from SOLOv2):
   the list, the count, the kinds sentence, labels, hover and pinning all follow the masks, with each mask's own score
   and size. Boxes (from TOOD) are drawn as their own layer with their own scores and are never linked to a row. When
-  the model draws both, a caption under the kinds sentence reads "Boxes are found separately from outlines, so their
-  count can differ: {n} boxes on this photo." ({n} = boxes at or above the unsure threshold; "1 box"). For
+  the model draws both, a caption under the count reads "{n} boxes, found separately" ({n} = boxes at or above the
+  unsure threshold; "1 box, found separately"). For
   Detection-only, a find is a box (rows note "box only", no size). The page never says a box and a mask belong to the
-  same animal.
+  same object.
 - **FR-010** Compare matching: two finds match when they have the same class and IoU ≥ 0.5 — mask IoU when both models
   produce masks; otherwise box IoU, taking a mask's tight bounding box when only one side has masks. Finds without a match are listed under "Different on this photo". Each model's
   count uses the same threshold as single view.
@@ -178,6 +178,10 @@ downloads and the threshold slider return in later specs.
   set." plus the dash note when needed, and a source line (DS §9.6).
 - **FR-012** Every number (sidebar metric line, picker and menu scores, score table) comes from `site_data.json` with
   its provenance (C-Art. I). Nothing is typed into the page. Until 002 exports them, each shows the `.ph` placeholder.
+- **FR-012a** For now, the sidebar metric line and the picker and menu scores are hidden: the page leaves them out
+  entirely (no placeholder, no empty slot). One switch, `SHOW_MODEL_SCORES` in `frontend/lib/site.ts`, brings them
+  back; while it is off, the parts of US3.1, US6 and FR-012 that call for these scores do not apply. Compare's score
+  table (FR-011) is not affected.
 - **FR-013** The model list (ids, names, groups, descriptions, which layers each draws, trained or pending) comes from
   data — `site_data.json` for scores and the API's `GET /variants` for what is deployed — not from page code. The
   expected six are listed under Key entities.
@@ -210,7 +214,7 @@ downloads and the threshold slider return in later specs.
   |---|---|---|---|---|
   | `b0` | Final model | — | Multicolor input, hybrid CNN–ViT, boxes and outlines together. | boxes, masks |
   | `rgb_only` | RGB-only | Without multicolor input | Sees only the plain photo, without the two color-corrected versions. | boxes, masks |
-  | `cnn_only` | CNN-only | One branch only | Only the ConvNeXt-T branch, without the ViT. | boxes, masks |
+  | `cnn_only` | CNN-only | One branch only | Only the ConvNeXt-S branch, without the ViT. | boxes, masks |
   | `vit_only` | ViT-only | One branch only | Only the DINOv2 ViT-L branch, without the CNN. | boxes, masks |
   | `det_only` | Detection-only | One task only | Trained only to draw boxes. No outlines. | boxes |
   | `seg_only` | Segmentation-only | One task only | Trained only to trace outlines. No boxes. | masks |

@@ -13,8 +13,9 @@ type Props = {
 };
 
 /**
- * DS 8: labels on the photo. The top 3 finds while nothing is active; only the active find while one is hovered or
- * pinned. The top 3 stay mounted (hidden while another find is active) so their entrance plays once per result.
+ * DS 8: labels on the photo. Every sure find (up to LABEL_LIMIT) while nothing is active; only the active find while
+ * one is hovered or pinned. They stay mounted (hidden while another find is active) so their entrance plays once per
+ * result.
  */
 export function OverlayLabels({ finds, active, shown }: Props) {
   const top = finds.filter((f) => !f.unsure).slice(0, LABEL_LIMIT);

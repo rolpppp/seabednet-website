@@ -23,7 +23,7 @@ works with the architecture diagram, a copyable citation, and acknowledgements. 
 
 **Acceptance scenarios**
 1. **Given** "How it works", **When** read, **Then** one paragraph and the architecture diagram describe the deployed
-   model B0 (colour stems RGB · RedComp · Shades-of-Gray, ConvNeXt-T ‖ DINOv2 ViT-L/14, convex fusion per pyramid
+   model B0 (colour stems RGB · RedComp · Shades-of-Gray, ConvNeXt-S ‖ DINOv2 ViT-L/14, convex fusion per pyramid
    level, FPN, TOOD detection head ‖ SOLOv2 mask head), not the proposal-era design.
 
 ### US3 — A researcher cites the thesis (P1)
@@ -48,7 +48,7 @@ works with the architecture diagram, a copyable citation, and acknowledgements. 
 - **FR-005** Acknowledgements as a paragraph with the credit lines: the JODD dataset citation "Takaki Nishio, Yuki Kawae (2025). J-EDI Organism Detection Dataset (JODD). JAMSTEC. https://doi.org/10.17596/0004035", its
   licence (CC BY-NC-SA 4.0, linked) and the data paper (Nishio & Kawae, *Data in Brief* 65, 112462, 2026,
   doi:10.1016/j.dib.2026.112462); JODD-Seg (SAM 3 pseudo-masks reviewed by three people, released under the same
-  licence); ConvNeXt-T; DINOv2.
+  licence); ConvNeXt-S; DINOv2.
 - **FR-006** Statically generated; structured data (`ScholarlyArticle` JSON-LD) for search engines.
 
 ## Success criteria

@@ -3,7 +3,7 @@
 import { MetricValue } from "@/components/predict/score";
 import { copy } from "@/lib/predict/copy";
 import type { PredictModel } from "@/lib/predict/types";
-import { GITHUB_URL } from "@/lib/site";
+import { GITHUB_URL, SHOW_MODEL_SCORES } from "@/lib/site";
 
 /** Title (the page's only h1) and tagline. */
 export function SidebarHead() {
@@ -25,10 +25,12 @@ export function SidebarAbout({ model }: { model: PredictModel }) {
   return (
     <div className="flex flex-col gap-4 text-caption">
       <p className="text-muted-foreground">{copy.architecture}</p>
-      <p data-testid="metric-line" className="num text-text-2">
-        <MetricValue m={model.boxAp} /> {copy.metric.boxAp} · <MetricValue m={model.maskAp} /> {copy.metric.maskAp} ·{" "}
-        <MetricValue m={model.miou} /> {copy.metric.miou} {copy.metric.testPhotos}
-      </p>
+      {SHOW_MODEL_SCORES ? (
+        <p data-testid="metric-line" className="num text-text-2">
+          <MetricValue m={model.boxAp} /> {copy.metric.boxAp} · <MetricValue m={model.maskAp} /> {copy.metric.maskAp} ·{" "}
+          <MetricValue m={model.miou} /> {copy.metric.miou} {copy.metric.testPhotos}
+        </p>
+      ) : null}
       <hr className="border-border" />
       <p className="text-muted-foreground">{copy.byline}</p>
       <p className="flex flex-wrap gap-x-4">

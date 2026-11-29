@@ -47,7 +47,7 @@ variants:
     name: CNN-only
     group: One branch only
     menu_order: 3
-    description: Only the ConvNeXt-T branch, without the ViT.
+    description: Only the ConvNeXt-S branch, without the ViT.
     draws_boxes: true
     draws_masks: true
     checkpoint_id: null
@@ -62,7 +62,7 @@ variants:
     draws_boxes: true
     draws_masks: true
     checkpoint_id: null
-    what_changed: The ConvNeXt-T branch and the fusion are removed.   # source: WEBSITE_PLAN §3.3 row "ViT-only"
+    what_changed: The ConvNeXt-S branch and the fusion are removed.   # source: WEBSITE_PLAN §3.3 row "ViT-only"
     component: hybrid backbone
 
   - id: det_only

@@ -144,6 +144,33 @@
   --ds-d-box-only-offset: 120ms;
   --ds-d-tag-offset: 620ms;
   --ds-d-chrome-delay: 900ms;
+  /* DS 12.1 intro on / (spec 011): acts 1-2 from first paint, then the exit from the hold */
+  --ds-d-intro-letter: 1100ms;
+  --ds-d-intro-letter-stagger: 42ms;
+  --ds-d-intro-letter-start: 100ms;
+  --ds-d-intro-settle: 1700ms;
+  --ds-d-intro-corners: 1050ms;
+  --ds-d-intro-corners-start: 420ms;
+  --ds-d-intro-rack: 360ms;
+  --ds-d-intro-rack-start: 1130ms;
+  --ds-d-intro-word: 900ms;
+  --ds-d-intro-word-stagger: 60ms;
+  --ds-d-intro-word-start: 820ms;
+  --ds-d-intro-trace-start: 1180ms;
+  --ds-d-intro-hold: 2250ms;
+  --ds-d-intro-out: 380ms;
+  --ds-d-intro-corners-out: 260ms;
+  --ds-d-intro-glide: 1150ms;
+  --ds-d-intro-glide-start: 120ms;
+  --ds-d-intro-wipe-start: 200ms;
+  --ds-d-intro-work: 900ms;
+  --ds-d-intro-work-start: 420ms;
+  --ds-d-intro-work-stagger: 70ms;
+  --ds-d-intro-side: 700ms;
+  --ds-d-intro-side-start: 1320ms;
+  --ds-d-intro-side-stagger: 80ms;
+  --ds-d-intro-handoff: 200ms;
+  --ds-d-intro-failsafe: 6s;
 
   /* Semantic layer, light (DS 15) */
   --background: var(--ds-bg);
@@ -479,11 +506,20 @@
     transform: scale(1.035);
   }
 }
+/* The trace draws the outline as one dash of the path's length (pathLength=1). The dash is switched off at the end,
+   so the finished outline is a plain closed stroke in every browser: with non-scaling-stroke, some engines measure the
+   dash in screen pixels and would otherwise leave the outline open. */
 @keyframes trace {
-  from {
+  0% {
+    stroke-dasharray: 1;
     stroke-dashoffset: 1;
   }
-  to {
+  99.9% {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dasharray: none;
     stroke-dashoffset: 0;
   }
 }
@@ -534,7 +570,6 @@
 }
 /* Result arrives, per find: outline (pathLength 1) traces, then fill, box corners and label follow. */
 @utility animate-trace {
-  stroke-dasharray: 1;
   animation: trace var(--ds-d-trace) var(--ds-ease-trace) both;
   animation-delay: calc(var(--ds-d-stagger-start) + var(--ds-d-stagger) * var(--i, 0));
 }
@@ -587,6 +622,276 @@
 }
 @utility animate-breathe-slow {
   animation: breathe var(--ds-d-skeleton) ease-in-out infinite;
+}
+
+/* DS 12.1 intro on / (spec 011). The overlay is server HTML, hidden until the gate script shows it
+   (lib/predict/intro.ts), so acts 1-2 run from first paint. For the exit the client sets data-phase on the overlay,
+   the measured --intro-dx/-dy/-s/-clip on it, --intro-i on the page items, and data-intro on <html>, whose value sets
+   --intro-speed (a skip halves every exit duration). */
+html[data-intro="exit"] {
+  --intro-speed: 1;
+}
+html[data-intro="exit-fast"] {
+  --intro-speed: .5;
+}
+[data-intro-overlay] {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+.intro-ground {
+  position: absolute;
+  inset: 0;
+  background: var(--ds-side-bg);
+}
+.intro-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 22px;
+  padding: 24px;
+  text-align: center;
+}
+/* The sidebar title's tracking and line-height ratio (text-title, 30 / 32), so the scaled title lands on it exactly. */
+.intro-title {
+  --fs: clamp(48px, 9vw, 120px);
+  position: relative;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs);
+  line-height: calc(var(--fs) * 32 / 30);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  color: var(--ds-side-heading);
+  white-space: nowrap;
+  animation:
+    intro-settle var(--ds-d-intro-settle) var(--ds-ease-expo) both,
+    intro-rack var(--ds-d-intro-rack) ease-in var(--ds-d-intro-rack-start);
+}
+.intro-ch {
+  display: inline-block;
+  animation: intro-letter var(--ds-d-intro-letter) var(--ds-ease-expo) both;
+  animation-delay: calc(var(--ds-d-intro-letter-start) + var(--ds-d-intro-letter-stagger) * var(--i, 0));
+}
+/* Detection corners, the same corners the model draws around a find. --cx/--cy point each one outward. */
+.intro-corner {
+  position: absolute;
+  width: .17em;
+  height: .17em;
+  border: 0 solid var(--ds-cue);
+  transform: translate(calc(var(--cx) * -.03em), calc(var(--cy) * -.03em));
+  animation: intro-corner var(--ds-d-intro-corners) both;
+  animation-delay: var(--ds-d-intro-corners-start);
+}
+.intro-corner[data-c="tl"] {
+  --cx: -1;
+  --cy: -1;
+  top: -.06em;
+  left: -.2em;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+.intro-corner[data-c="tr"] {
+  --cx: 1;
+  --cy: -1;
+  top: -.06em;
+  right: -.2em;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+.intro-corner[data-c="bl"] {
+  --cx: -1;
+  --cy: 1;
+  bottom: -.02em;
+  left: -.2em;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+.intro-corner[data-c="br"] {
+  --cx: 1;
+  --cy: 1;
+  bottom: -.02em;
+  right: -.2em;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+.intro-slogan {
+  margin: 0;
+  max-width: 26ch;
+  font-family: var(--font-sans);
+  font-size: clamp(17px, 1.9vw, 24px);
+  line-height: 1.4;
+  color: var(--ds-side-text-2);
+  text-wrap: balance;
+}
+.intro-w {
+  display: inline-block;
+  animation: intro-word var(--ds-d-intro-word) var(--ds-ease-expo) both;
+  animation-delay: calc(var(--ds-d-intro-word-start) + var(--ds-d-intro-word-stagger) * var(--i, 0));
+}
+.intro-w[data-hl] {
+  position: relative;
+  isolation: isolate;
+  margin-inline: .32em .22em;
+}
+/* The outline around "object": the result trace (pathLength 1), then a faint cue fill. */
+.intro-trace {
+  position: absolute;
+  z-index: -1;
+  left: -.5em;
+  top: -.24em;
+  width: calc(100% + 1em);
+  height: calc(100% + .48em);
+  overflow: visible;
+}
+.intro-trace path {
+  fill: var(--ds-cue);
+  fill-opacity: .12;
+  stroke: var(--ds-cue);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  animation:
+    trace var(--ds-d-trace) var(--ds-ease-trace) both,
+    intro-fill var(--ds-d-fill) linear both;
+  animation-delay: var(--ds-d-intro-trace-start), calc(var(--ds-d-intro-trace-start) + var(--ds-d-fill-offset));
+}
+/* Settled (and exit): acts 1-2 jump to their end state, which is each element's resting style. */
+[data-intro-overlay][data-phase] .intro-title,
+[data-intro-overlay][data-phase] .intro-ch,
+[data-intro-overlay][data-phase] .intro-w,
+[data-intro-overlay][data-phase] .intro-corner,
+[data-intro-overlay][data-phase] .intro-trace path {
+  animation: none;
+}
+[data-intro-overlay][data-phase="exit"] {
+  pointer-events: none;
+}
+[data-intro-overlay][data-phase="exit"] .intro-title {
+  transform-origin: 0 0;
+  animation:
+    intro-glide calc(var(--ds-d-intro-glide) * var(--intro-speed)) var(--ds-ease-trace)
+      calc(var(--ds-d-intro-glide-start) * var(--intro-speed)) both,
+    intro-out var(--ds-d-intro-handoff) linear
+      calc((var(--ds-d-intro-glide-start) + var(--ds-d-intro-glide)) * var(--intro-speed)) both;
+}
+[data-intro-overlay][data-phase="exit"] .intro-slogan {
+  animation: intro-slogan-out calc(var(--ds-d-intro-out) * var(--intro-speed)) var(--ds-ease-out) both;
+}
+[data-intro-overlay][data-phase="exit"] .intro-corner {
+  animation: intro-corner-out calc(var(--ds-d-intro-corners-out) * var(--intro-speed)) var(--ds-ease-out) both;
+}
+[data-intro-overlay][data-phase="exit"] .intro-ground {
+  animation:
+    intro-wipe calc(var(--ds-d-intro-glide) * var(--intro-speed)) var(--ds-ease-trace)
+      calc(var(--ds-d-intro-wipe-start) * var(--intro-speed)) both,
+    intro-out 1ms linear calc((var(--ds-d-intro-wipe-start) + var(--ds-d-intro-glide)) * var(--intro-speed)) both;
+}
+/* The page during the exit: the real h1 takes over from the title, the work area comes into focus, the rest of the
+   sidebar rises in. */
+html[data-intro] [data-intro-side] h1 {
+  animation: fade-in var(--ds-d-intro-handoff) linear both;
+  animation-delay: calc((var(--ds-d-intro-glide-start) + var(--ds-d-intro-glide)) * var(--intro-speed));
+}
+html[data-intro] [data-intro-side] > :not(h1) {
+  animation: intro-rise calc(var(--ds-d-intro-side) * var(--intro-speed)) var(--ds-ease-expo) both;
+  animation-delay: calc(
+    (var(--ds-d-intro-side-start) + var(--ds-d-intro-side-stagger) * var(--intro-i, 0)) * var(--intro-speed)
+  );
+}
+html[data-intro] [data-intro-work] > * {
+  animation: intro-work calc(var(--ds-d-intro-work) * var(--intro-speed)) var(--ds-ease-expo) both;
+  animation-delay: calc(
+    (var(--ds-d-intro-work-start) + var(--ds-d-intro-work-stagger) * var(--intro-i, 0)) * var(--intro-speed)
+  );
+}
+@keyframes intro-letter {
+  from {
+    opacity: 0;
+    filter: blur(16px);
+    transform: translateY(.12em);
+  }
+}
+@keyframes intro-settle {
+  from {
+    transform: scale(1.05);
+  }
+}
+/* The lens racks a touch past focus and back. */
+@keyframes intro-rack {
+  40% {
+    filter: blur(1.8px);
+    animation-timing-function: var(--ds-ease-out);
+  }
+}
+@keyframes intro-corner {
+  0% {
+    opacity: 0;
+    transform: translate(calc(var(--cx) * .4em), calc(var(--cy) * .4em));
+    animation-timing-function: var(--ds-ease-expo);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(0, 0);
+    animation-timing-function: var(--ds-ease-out);
+  }
+}
+@keyframes intro-word {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(10px);
+  }
+}
+@keyframes intro-fill {
+  from {
+    fill-opacity: 0;
+  }
+}
+@keyframes intro-glide {
+  to {
+    transform: translate(var(--intro-dx), var(--intro-dy)) scale(var(--intro-s));
+  }
+}
+@keyframes intro-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes intro-slogan-out {
+  to {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(-8px);
+  }
+}
+@keyframes intro-corner-out {
+  to {
+    opacity: 0;
+    transform: translate(calc(var(--cx) * .12em), calc(var(--cy) * .12em));
+  }
+}
+@keyframes intro-wipe {
+  from {
+    clip-path: inset(0px 0px 0px 0px);
+  }
+  to {
+    clip-path: var(--intro-clip);
+  }
+}
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes intro-work {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(14px) scale(1.015);
+  }
 }
 
 /* DS 8 overlays on the photo, drawn in the 640 × 480 frame. Strokes keep their width on screen (non-scaling) and
@@ -728,6 +1033,13 @@
     .animate-breathe-slow,
     .animate-spin {
       animation: none !important;
+    }
+    /* No intro (DS 12.1). The gate script already skips it; this holds if the setting changes mid-load. */
+    [data-intro-overlay] {
+      display: none !important;
+    }
+    [data-intro-page] {
+      visibility: visible !important;
     }
   }
 }

@@ -13,6 +13,7 @@ The layout follows GitHub Spec Kit's conventions, so its commands work here, but
 | 006 | [Results](006-results/spec.md) | 1 | 001, 002 | no | Results page renders every table and figure from `site_data.json` |
 | 007 | [About](007-about/spec.md) | 1 | 001 | no | About page with exact title, byline, BibTeX, credits |
 | 010 | [Predict (front door)](010-predict/spec.md) | 1→2 | 001, 002 (numbers), 003 (live) | 2 only | `/` takes a photo, runs any of the six trained models or two in Compare, and shows outlines, boxes and the list; built on a dev mock first |
+| 011 | [Intro](011-intro/spec.md) | 1 | 010 | no | `/` opens with a once-per-tab, skippable intro (DS §12.1); no intro with reduced motion or without JS |
 | 003 | [Inference service](003-inference-service/spec.md) | 2 | — | yes | Runs on the lab PC's GPU; `POST /predict` works for all six variants (contract v2); parity check passes on 20 test images |
 | 004 | [Home](004-home/spec.md) | — | — | — | **Superseded by 010** |
 | 005 | [Try it](005-try-it/spec.md) | later | 010 | yes | Partly superseded by 010; the rest (samples, threshold, ground truth, downloads) to be revised onto DS v5 |

@@ -27,7 +27,6 @@ export function ResultSingle({ view, model, showUnsure, active, pin, onHover, on
           <span className="text-count text-found">{view.count}</span>{" "}
           <span className="text-h4">{copy.headlineUnit(view.count)}</span>
         </h2>
-        <p className="text-body text-text-2">{view.sentence}</p>
         {view.caption ? <p className="text-caption text-muted-foreground">{view.caption}</p> : null}
         {modelNote ? <p className="text-caption text-muted-foreground">{modelNote}</p> : null}
       </div>
@@ -44,7 +43,6 @@ export function ResultSingle({ view, model, showUnsure, active, pin, onHover, on
             {showUnsure ? copy.hideUnsure : copy.showUnsure(view.unsureCount)}
           </button>
         ) : null}
-        <p className="text-caption text-muted-foreground">{copy.resultsNote}</p>
       </div>
     </div>
   );
